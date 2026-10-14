@@ -64,7 +64,7 @@ export default function Footer() {
           <div className="h-px w-full bg-white" />
 
           <p className="font-inter text-xs font-normal uppercase leading-[160%] tracking-[0.02em] text-white">
-            © 2024 THE HEDGE COLLECTIVE. ALL RIGHTS RESERVED.
+            © 2026 THE HEDGE COLLECTIVE. ALL RIGHTS RESERVED.
           </p>
         </div>
 
@@ -118,7 +118,7 @@ export default function Footer() {
         <div className="hidden h-px w-full bg-white lg:block lg:h-[4px]" />
 
         <p className="hidden whitespace-pre-line self-end text-right font-inter text-base font-normal uppercase leading-[121.325%] text-white lg:block">
-          © 2024 THE HEDGE COLLECTIVE.{"\n"}ALL RIGHTS RESERVED.
+          © 2026 THE HEDGE COLLECTIVE.{"\n"}ALL RIGHTS RESERVED.
         </p>
       </div>
     </footer>

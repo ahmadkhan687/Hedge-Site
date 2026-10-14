@@ -4,37 +4,37 @@ import Link from "next/link";
 const steps = [
   {
     number: "01",
-    title: "Detect",
-    body: "Identify anomalies across open signals and intercepted data.",
-    bodyMobile: "Spot anomalies across open and intercepted signals.",
+    title: "Discover",
+    body: "Notice what is changing across the sources you choose.",
+    bodyMobile: "Notice what is changing across your sources.",
     icon: "/Domains/search.png",
   },
   {
     number: "02",
     title: "Decode",
-    body: "Translate signals into intent and map the operational thread.",
-    bodyMobile: "Map signals to intent and operational threads.",
+    body: "Understand how accounts and conversations relate where information is available.",
+    bodyMobile: "Understand how activity may be linked.",
     icon: "/Domains/code.png",
   },
   {
     number: "03",
     title: "Decide",
-    body: "Validate confidence and choose the right response path.",
-    bodyMobile: "Validate confidence. Choose the response path.",
+    body: "Review clear findings and choose what deserves attention next.",
+    bodyMobile: "Review findings. Choose what to prioritise.",
     icon: "/Domains/shield-check.png",
   },
   {
     number: "04",
-    title: "Deploy",
-    body: "Move capability to the edge with speed and precision.",
-    bodyMobile: "Move capability to the edge with precision.",
+    title: "Deliver",
+    body: "Prepare a clear response with the right people informed.",
+    bodyMobile: "Prepare a clear, accurate response.",
     icon: "/Domains/Vector.png",
   },
   {
     number: "05",
     title: "Deepen",
-    body: "Refine the model and improve detection for the next cycle.",
-    bodyMobile: "Refine detection for the next cycle.",
+    body: "Compare with past findings so the next review builds on patterns already seen.",
+    bodyMobile: "Compare with patterns already seen.",
     icon: "/Domains/deepen.png",
   },
 ];
@@ -53,12 +53,11 @@ export default function DomainsMethodSection() {
             </p>
             <div className="h-px w-12 bg-[#6B665F] lg:w-16" />
           </div>
-          <h2 className="max-w-[340px] font-eb-garamond text-[clamp(2rem,8vw,2.5rem)] font-medium leading-[1.1] text-[#111] lg:max-w-none lg:text-[clamp(2rem,5vw,56px)] lg:leading-none">
-            Add a fourth threat. The method already holds.
+          <h2 className="max-w-[520px] font-eb-garamond text-[clamp(2rem,8vw,2.5rem)] font-medium leading-[1.1] text-[#111] lg:max-w-none lg:text-[clamp(2rem,5vw,56px)] lg:leading-none">
+            Discover, decode, decide, deliver, deepen.
           </h2>
         </div>
 
-        {/* —— Mobile: stacked cards —— */}
         <div className="flex flex-col gap-4 lg:hidden">
           {steps.map((step) => (
             <div
@@ -89,7 +88,6 @@ export default function DomainsMethodSection() {
           ))}
         </div>
 
-        {/* —— Desktop: 5-column grid —— */}
         <div className="hidden grid-cols-5 gap-6 lg:grid">
           {steps.map((step) => (
             <div
@@ -123,10 +121,10 @@ export default function DomainsMethodSection() {
         <div className="flex flex-col gap-5 lg:gap-4">
           <p className="font-inter text-base font-normal leading-[1.6] text-[#272521] lg:text-lg lg:text-[#272521]/90">
             <span className="lg:hidden">
-              The threat changes shape. The method does not.
+              The focus area changes. The method does not.
             </span>
             <span className="hidden lg:inline">
-              The threat changes shape. Detect, decode, decide, deploy, deepen
+              The focus area changes. Discover, decode, decide, deliver, deepen
               does not.
             </span>
           </p>
@@ -134,7 +132,7 @@ export default function DomainsMethodSection() {
             href="/sovereignty"
             className="inline-flex items-center gap-3 font-archivo-narrow text-sm font-semibold uppercase tracking-[0.04em] text-[#6B665F] transition-opacity hover:opacity-70 lg:text-base"
           >
-            The mind underneath
+            Technology you can control
             <span className="font-inter text-lg text-[#111] lg:text-xl">→</span>
           </Link>
         </div>

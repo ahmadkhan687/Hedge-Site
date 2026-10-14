@@ -26,7 +26,9 @@ export default function DomainsClosingSection() {
           <Char3DReveal
             as="h2"
             className="text-center font-eb-garamond text-[clamp(2.25rem,9vw,2.75rem)] font-medium leading-[1.12] text-[#F4F0EA]"
-            segments={[{ text: "A nation that sees for itself, governs itself." }]}
+            segments={[
+              { text: "Technology that puts you in control of your future." },
+            ]}
           />
 
           <div className="h-px w-full bg-[#F4F0EA]/15" />
@@ -57,7 +59,9 @@ export default function DomainsClosingSection() {
         <Char3DReveal
           as="h2"
           className="relative z-10 max-w-[1233px] text-center font-eb-garamond text-[clamp(2.5rem,7vw,96px)] font-medium leading-[1.1] text-[#F4F0EA]"
-          segments={[{ text: "A nation that sees for itself, governs itself." }]}
+          segments={[
+            { text: "Technology that puts you in control of your future." },
+          ]}
         />
 
         <div className="relative z-10 h-px w-full max-w-[480px] bg-[#F4F0EA]/20" />

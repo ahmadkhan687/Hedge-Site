@@ -60,8 +60,8 @@ export default function PerspectiveSection() {
           as="h2"
           className="w-full font-eb-garamond text-[clamp(2rem,9vw,96px)] font-medium leading-[1.05] text-[#111] lg:leading-[100%]"
           segments={[
-            { text: "A nation that secures itself keeps its " },
-            { text: "own counsel.", className: "italic" },
+            { text: "Better decisions start with a clearer " },
+            { text: "view of risk.", className: "italic" },
           ]}
         />
 

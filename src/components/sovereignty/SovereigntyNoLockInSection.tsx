@@ -13,15 +13,16 @@ const cards = [
       "No vendor lock-in. As better tools emerge, adopt them on your terms.",
   },
   {
-    title: "Sovereign Architecture",
-    body: "Designed for jurisdictions where data privacy isn't a policy, it's the physical reality.",
-    bodyMobile: "Designed for jurisdictions where data privacy is the law.",
+    title: "Independent Architecture",
+    body: "Designed around the privacy, security and data-governance rules that apply to you.",
+    bodyMobile:
+      "Designed around the privacy, security and data-governance rules that apply to you.",
   },
   {
     title: "Deep Capability",
-    body: "We don't just ship software. We train the teams that will maintain your digital borders for the next decade.",
+    body: "We help your team learn how to run and adapt its systems over time.",
     bodyMobile:
-      "We train the teams that maintain your capability after we leave.",
+      "We help your team learn how to run and adapt its systems over time.",
   },
 ];
 
@@ -38,11 +39,10 @@ export default function SovereigntyNoLockInSection() {
             No lock in
           </Link>
           <h2 className="font-eb-garamond text-[clamp(1.75rem,7vw,2.25rem)] font-medium leading-[1.15] text-[#111]">
-            When we leave, the sight stays.
+            Built to keep working after the project ends.
           </h2>
           <p className="font-inter text-base font-normal leading-[1.65] text-[#6B665F]">
-            Your infrastructure, your people — built to outlast any vendor or
-            platform.
+            More control. Less dependence on any single supplier.
           </p>
         </div>
 
@@ -81,7 +81,7 @@ export default function SovereigntyNoLockInSection() {
           </blockquote>
 
           <h2 className="text-center font-eb-garamond text-[clamp(2.25rem,9vw,2.75rem)] font-medium leading-[1.12] text-[#111]">
-            Sovereignty is not a
+            Independence is not a
             <br />
             feature. It is the
             <br />
@@ -103,14 +103,14 @@ export default function SovereigntyNoLockInSection() {
               No lock in
             </Link>
             <h2 className="font-eb-garamond text-[clamp(1.75rem,3.5vw,36px)] font-medium leading-normal text-[#111]">
-              When we leave, the sight
+              Built to keep working after
               <br />
-              stays.
+              the project ends.
             </h2>
             <p className="font-inter text-base font-normal leading-[1.6] text-[#6B665F]">
-              Your infrastructure, your data, your people, built to outlast any
-              vendor and any platform. Sovereignty isn&apos;t an add-on.
-              It&apos;s the architecture of everything we do.
+              More control. Less dependence on any single supplier.
+              Independence isn&apos;t an add-on. It&apos;s the architecture of
+              everything we do.
             </p>
           </div>
 
@@ -155,7 +155,7 @@ export default function SovereigntyNoLockInSection() {
           as="p"
           className="text-center font-eb-garamond text-[clamp(2rem,5vw,68px)] font-medium leading-[1.1] text-[#111]"
           segments={[
-            { text: "Sovereignty is not a feature. It is the " },
+            { text: "Independence is not a feature. It is the " },
             { text: "design.", className: "bg-[#D7A92C] px-2 text-[#F4F0EA]" },
           ]}
         />

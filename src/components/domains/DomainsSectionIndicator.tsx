@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 
 export const DOMAINS_SECTIONS = [
   { id: "domains-hero", label: "Hero" },
-  { id: "domains-threat-synthetic", label: "Synthetic Narrative Warfare" },
+  { id: "domains-threat-synthetic", label: "Synthetic Media and Brand Trust" },
   { id: "domains-editorial", label: "Editorial" },
-  { id: "domains-threat-networks", label: "Coordinated Networks" },
+  { id: "domains-threat-networks", label: "Coordinated Online Activity" },
   { id: "domains-precision", label: "Precision" },
-  { id: "domains-threat-radicalisation", label: "Engineered Radicalisation" },
+  { id: "domains-threat-emerging-risks", label: "Emerging Digital Risks" },
   { id: "domains-scale", label: "Scale" },
   { id: "domains-method", label: "Method" },
   { id: "domains-closing", label: "Closing" },

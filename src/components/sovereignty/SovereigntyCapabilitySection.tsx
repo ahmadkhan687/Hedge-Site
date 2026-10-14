@@ -20,7 +20,9 @@ export default function SovereigntyCapabilitySection() {
             as="h2"
             className="font-eb-garamond text-[clamp(2rem,4vw,56px)] font-medium leading-[1.2] text-[#111]"
             segments={[
-              { text: "Capability you own. Not capability you rent." },
+              {
+                text: "Lasting capability matters. Knowledge transfer, control and long-term independence.",
+              },
             ]}
           />
           <FadeUp
@@ -28,9 +30,8 @@ export default function SovereigntyCapabilitySection() {
             className="max-w-[800px] font-inter text-lg font-normal leading-[1.6] text-[#6B665F] sm:text-[22px]"
             delay={0.2}
           >
-            Model-agnostic by design. We build toward our own exit. When the
-            engagement ends, you walk away with the system, the data, the
-            methods, and the people trained to run it.
+            We help your team learn how to run and adapt its systems over time.
+            Built to keep working after the project ends.
           </FadeUp>
         </div>
 

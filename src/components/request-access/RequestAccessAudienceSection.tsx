@@ -1,18 +1,18 @@
 const audiences = [
   {
     number: "01",
-    title: "Nation-State Governments",
-    body: "Ministries, departments, and agencies building sovereign capability across policy, operations, and delivery.",
+    title: "Institutions",
+    body: "Organizations that want clearer insight, better-informed decisions and greater independence.",
   },
   {
     number: "02",
-    title: "Defense Institutions",
-    body: "Defense organizations and security agencies modernizing planning, readiness, and operational decision-making.",
+    title: "Global and Regional Brands",
+    body: "Brands working through complex markets, fast-moving online conversations, emerging technology and cross-border challenges.",
   },
   {
     number: "03",
-    title: "Critical Infrastructure",
-    body: "Operators of critical infrastructure and essential services strengthening resilience and strategic preparedness.",
+    title: "Enterprises",
+    body: "Focused on resilience, continuity and responsible technology adoption.",
   },
 ];
 
@@ -24,8 +24,12 @@ export default function RequestAccessAudienceSection() {
           Who it is for
         </p>
 
-        <h2 className="max-w-[996px] text-center font-eb-garamond text-[clamp(2rem,5vw,72px)] font-medium leading-[1.1] text-[#111]">
-          For governments and institutions building sovereign capability.
+        <h2 className="max-w-[1200px] text-center font-eb-garamond text-[clamp(2rem,5vw,72px)] font-medium leading-[1.1] text-[#111]">
+          For institutions and brands that
+          <br className="hidden lg:block" />{" "}
+          <span className="lg:inline-block lg:whitespace-nowrap">
+            want clearer insight and greater independence.
+          </span>
         </h2>
 
         <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">

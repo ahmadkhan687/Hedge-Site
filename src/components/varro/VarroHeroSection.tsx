@@ -21,10 +21,10 @@ export default function VarroHeroSection() {
 
             <FadeUp
               as="p"
-              className="mt-4 max-w-[320px] font-inter text-base font-normal leading-[1.5] text-[#4A4844]/80"
+              className="mt-4 max-w-[360px] font-inter text-base font-normal leading-[1.5] text-[#4A4844]/80"
               delay={0.3}
             >
-              A passage through the unrecorded tides of the northern straits.
+              A clearer view of a complicated information world.
             </FadeUp>
           </div>
         </div>
@@ -46,7 +46,7 @@ export default function VarroHeroSection() {
 
       {/* —— Desktop: intro —— */}
       <section className="hidden flex-col items-center bg-[#F5F0E8] px-20 pt-[140px] lg:flex lg:gap-[56px]">
-        <div className="flex w-full max-w-[647px] flex-col items-center gap-4 text-center">
+        <div className="flex w-full max-w-[720px] flex-col items-center gap-4 text-center">
           <p className="font-schibsted-grotesk text-base font-semibold uppercase leading-normal text-[#A38F75]">
             Chapter
           </p>
@@ -62,7 +62,7 @@ export default function VarroHeroSection() {
             className="font-inter text-[clamp(1.125rem,2.5vw,24px)] font-normal leading-normal text-[#4A4844]/80"
             delay={0.3}
           >
-            A passage through the unrecorded tides of the northern straits.
+            A clearer view of a complicated information world.
           </FadeUp>
         </div>
       </section>
@@ -76,16 +76,28 @@ export default function VarroHeroSection() {
 
           <WordReveal
             as="h2"
-            className="font-eb-garamond text-[clamp(2.5rem,12vw,3.5rem)] font-normal leading-[0.9] text-[#2C2A26]"
-            segments={[{ text: "A NATION'S\nOWN EYES." }]}
+            className="w-full font-eb-garamond text-[clamp(1.5rem,6.5vw,2.75rem)] font-normal leading-[1.15] text-[#2C2A26] sm:whitespace-nowrap"
+            segments={[{ text: "A clearer view of the information world." }]}
           />
 
           <FadeUp
             as="p"
-            className="font-inter text-base font-normal leading-normal text-[#4A4844]/80"
+            className="max-w-[420px] font-inter text-base font-normal leading-[1.5] text-[#4A4844]/80"
             delay={0.2}
           >
-            Awake when the country sleeps.
+            Ongoing analysis. Earlier awareness.
+          </FadeUp>
+
+          <FadeUp
+            as="p"
+            className="max-w-[540px] font-inter text-sm font-normal leading-[1.6] text-[#4A4844]/75"
+            delay={0.3}
+          >
+            Varro is a platform that brings together information from the
+            sources you choose, looks for patterns across them and surfaces
+            findings for your team to review.
+            <br />
+            People stay in charge of the conclusions.
           </FadeUp>
 
           <div className="mt-4 h-px w-16 bg-[#D9D7D2]" />
@@ -100,7 +112,7 @@ export default function VarroHeroSection() {
           </p>
           <div className="h-px w-8 bg-[#2C2A26]/25" />
           <p className="font-eb-garamond text-base font-normal leading-[1.35] text-[#4A4844]">
-            Sovereign intelligence
+            Technology you can control
           </p>
         </Link>
       </section>
@@ -119,23 +131,35 @@ export default function VarroHeroSection() {
             />
           </div>
 
-          <div className="flex max-w-[900px] flex-col items-center gap-[35px] text-center">
+          <div className="flex w-full max-w-[1200px] flex-col items-center gap-[28px] text-center">
             <p className="font-schibsted-grotesk text-xs font-semibold uppercase leading-normal tracking-[0.04em] text-[#A38F75]">
               Mission designation: Varro Collection
             </p>
 
             <WordReveal
               as="h2"
-              className="font-eb-garamond text-[clamp(2.25rem,11vw,113px)] font-normal leading-[85%] text-[#2C2A26]"
-              segments={[{ text: "A NATION'S OWN EYES." }]}
+              className="w-full font-eb-garamond text-[clamp(2rem,4.5vw,64px)] font-normal leading-[1.15] text-[#2C2A26] lg:whitespace-nowrap"
+              segments={[{ text: "A clearer view of the information world." }]}
             />
 
             <FadeUp
               as="p"
-              className="max-w-[322px] font-inter text-xl font-normal leading-normal text-[#4A4844]/80"
+              className="max-w-[400px] font-inter text-xl font-normal leading-normal text-[#4A4844]/80"
               delay={0.2}
             >
-              Awake when the country sleeps.
+              Ongoing analysis. Earlier awareness.
+            </FadeUp>
+
+            <FadeUp
+              as="p"
+              className="max-w-[720px] font-inter text-base font-normal leading-[1.6] text-[#4A4844]/75"
+              delay={0.3}
+            >
+              Varro is a platform that brings together information from the
+              sources you choose, looks for patterns across them and surfaces
+              findings for your team to review.
+              <br />
+              People stay in charge of the conclusions.
             </FadeUp>
           </div>
         </div>

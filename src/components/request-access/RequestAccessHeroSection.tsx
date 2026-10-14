@@ -28,7 +28,7 @@ export default function RequestAccessHeroSection() {
           className="font-inter text-lg font-normal leading-[1.4] text-[#D6E4F0] sm:text-2xl"
           delay={0.3}
         >
-          Bring the problem you cannot say out loud.
+          Tell us about the challenge your brand or organization is facing.
         </FadeUp>
       </div>
     </section>

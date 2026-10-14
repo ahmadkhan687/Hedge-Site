@@ -3,23 +3,23 @@ import { cn } from "@/lib/utils";
 const verdictRows = [
   {
     field: "FIELD",
-    value: "A fabricated massacre, synthetic footage, 5 languages",
+    value: "Synthetic video of a company executive announcing false news",
   },
   {
     field: "HAND",
-    value: "A 6,000-account network amplifying it",
+    value: "Coordinated accounts amplifying the clip across regions",
   },
   {
     field: "PATH",
-    value: "30 real actors recruited to act on the lie",
+    value: "Activity timed ahead of a major product launch",
   },
   {
     field: "FUSION",
-    value: "Connected as one operation, one foreign service",
+    value: "A suspected coordination pattern, subject to review",
   },
   {
     field: "THE MOVE",
-    value: "Pre-empt the footage, expose the network, intercept the cell",
+    value: "Inform the right people and prepare a clear, accurate response",
   },
   {
     field: "SOURCES",
@@ -40,18 +40,18 @@ export default function VarroMissionScreen({
       )}
     >
       <div className="flex shrink-0 items-center justify-between bg-[#C6A02C] px-4 py-3 font-archivo-narrow text-[10px] font-normal uppercase tracking-[1.3px] sm:px-5">
-        <span className="text-[#111]">Daily verdict . 06:00 .</span>
-        <span className="text-[#111]/70">Eyes only</span>
+        <span className="text-[#111]">Daily findings . 06:00 .</span>
+        <span className="text-[#111]/70">Authorised only</span>
       </div>
 
       <div className="flex flex-1 flex-col gap-5 bg-[#F2F0EA] p-5 sm:gap-6 sm:p-6 lg:p-7">
         <p className="font-archivo-narrow text-[10px] font-semibold uppercase tracking-[1.4px] text-[#73706E]">
-          Verdict . one hand . three fronts
+          Illustrative scenario . brand trust
         </p>
 
         <p className="font-inter text-base font-bold leading-snug text-[#333338] sm:text-lg">
-          A single foreign campaign struck a partner nation on all three fronts
-          at once, timed to the referendum.
+          A synthetic video of a company executive announces false news ahead
+          of a major launch.
         </p>
 
         <div className="mt-auto flex flex-col">

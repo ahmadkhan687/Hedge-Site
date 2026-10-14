@@ -12,9 +12,9 @@ const desktopTiles = [
 ];
 
 const domains = [
-  "Synthetic Narrative Warfare",
-  "Coordinated Networks",
-  "Engineered Radicalisation",
+  "Synthetic Media and Brand Trust",
+  "Coordinated Online Activity",
+  "Emerging Digital Risks",
 ];
 
 const linkFocus =
@@ -75,9 +75,8 @@ export default function DomainsSection() {
             as="h2"
             className="max-w-[1200px] font-eb-garamond text-[clamp(1.875rem,7vw,64px)] font-medium leading-[1.05] text-[#111] lg:leading-[90%]"
             segments={[
-              { text: "We point that mind at the " },
-              { text: "threats", className: "font-semibold italic" },
-              { text: " that move fastest." },
+              { text: "We focus on the digital risks " },
+              { text: "that move fastest.", className: "font-semibold italic" },
             ]}
           />
         </div>

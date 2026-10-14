@@ -3,13 +3,13 @@ import Image from "next/image";
 const scales = [
   {
     label: "Grand",
-    title: "A continent in hours.",
-    body: "A state-run influence campaign across a region mapped and named before the polls open.",
+    title: "Across regions.",
+    body: "A coordinated campaign with implications for a brand, spread across several regions.",
   },
   {
     label: "Micro",
-    title: "One actor nine days out.",
-    body: "A single person moving toward an attack on critical infrastructure caught from open signals and intercepted before the act.",
+    title: "One account, one clip.",
+    body: "A single synthetic clip or impersonation account flagged early so your team can review and respond.",
   },
 ];
 
@@ -25,7 +25,7 @@ export default function DomainsScaleSection() {
         </p>
 
         <h2 className="max-w-[980px] font-eb-garamond text-[clamp(2.25rem,6vw,72px)] font-medium leading-[1.1] text-[#111]">
-          From a single person to a whole continent.
+          From a single account to activity across regions.
         </h2>
 
         <div className="relative hidden h-[280px] w-full overflow-hidden sm:h-[400px] lg:block lg:h-[510px]">

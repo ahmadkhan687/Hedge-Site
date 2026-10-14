@@ -2,29 +2,29 @@ import Link from "next/link";
 
 const moves = [
   {
-    number: "01 . Detect",
-    title: "Catch it while it is small.",
-    body: "The agents flag the claim, the account, the clip as it starts to move.",
+    number: "01 . Discover",
+    title: "Notice what is changing.",
+    body: "Automated tools surface claims, accounts and clips as they begin to move.",
   },
   {
     number: "02 . Decode",
-    title: "Name who is behind it.",
-    body: "Maps the accounts, the timing, the money. Tells real from fake.",
+    title: "Understand how it connects.",
+    body: "Helps your team see how accounts relate and, where information is available, how activity may be linked.",
   },
   {
     number: "03 . Decide",
-    title: "The verdict, on one page.",
-    body: "What is true, how far it has spread, the cost of waiting.",
+    title: "Clear findings, on one page.",
+    body: "What is known, how far it has spread, and what deserves attention next.",
   },
   {
-    number: "04 . Deploy",
+    number: "04 . Deliver",
     title: "The response, in your hands.",
-    body: "Options, ranked. You choose. Nothing acts on its own.",
+    body: "Options for your team to review. You choose. Nothing acts on its own.",
   },
   {
     number: "05 . Deepen",
-    title: "Sharper with every pass.",
-    body: "The case joins the memory. The next one is caught faster.",
+    title: "Compare with what came before.",
+    body: "Past findings stay available so the next review builds on patterns already seen.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function VarroFiveMovesSection() {
               02 . The discipline
             </p>
             <h2 className="max-w-[700px] font-eb-garamond text-[clamp(1.875rem,6vw,54px)] font-medium leading-[1.15] tracking-[-0.66px] text-white lg:leading-[1.1]">
-              Five moves. The same against any threat.
+              Five moves. The same across focus areas.
             </h2>
           </div>
 

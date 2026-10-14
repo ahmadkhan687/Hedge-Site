@@ -50,8 +50,8 @@ export default function DomainsPrecisionCallout() {
         </div>
 
         <blockquote className="max-w-[1200px] font-eb-garamond text-[clamp(1.75rem,4vw,56px)] font-medium leading-[1.15] text-[#F4F0EA]">
-          Precision is not a feature. It is the only acceptable standard. In the
-          domain of intelligence, a 1% margin of error is a catastrophic failure.
+          Precision is not a feature. It is the only acceptable standard. When
+          clarity matters, careful review is essential.
         </blockquote>
 
         <div className="flex items-center gap-3">

@@ -1,18 +1,18 @@
 const principles = [
   {
     number: "01",
-    title: "No Named Clients",
-    body: "Discretion is our primary product. No institution we serve appears on this site, nor will they ever. Our loyalty is absolute.",
+    title: "Understand first",
+    body: "Every project begins with understanding your needs and finding the right solution.",
   },
   {
     number: "02",
-    title: "Immutable Handover",
-    body: "We will not build what we cannot hand over. If your state cannot own the source and the hardware, we do not sell it.",
+    title: "Clear agreements",
+    body: "We believe in clear agreements, with ownership, usage rights and responsibilities defined before work begins.",
   },
   {
     number: "03",
-    title: "Absolute Control",
-    body: "We keep no switches we would not give you. The off button is always in your hand, not ours. Independence is non-negotiable.",
+    title: "Managed access",
+    body: "Our team sets and manages access permissions based on your requirements.",
   },
 ];
 
@@ -22,7 +22,7 @@ export default function AboutTrustSection() {
       <div className="mx-auto flex w-full max-w-[1488px] flex-col gap-12 lg:gap-20">
         <div className="flex flex-col gap-8">
           <p className="font-inter text-sm font-medium uppercase text-[#C6A02C]">
-            What we will not do
+            How we work
           </p>
           <h2 className="max-w-[1000px] font-eb-garamond text-[clamp(2.25rem,5vw,64px)] font-normal leading-normal text-[#111]">
             The costs we pay to stay trusted.

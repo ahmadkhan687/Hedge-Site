@@ -19,7 +19,7 @@ export default function ThreatSection() {
       >
         <div className="flex flex-col gap-3">
           <p className="font-eb-garamond text-base font-bold uppercase leading-normal text-[#E83387] sm:text-lg lg:text-xl">
-            01 - THE THREAT
+            01 - THE SHIFT
           </p>
 
           <div className="flex items-center gap-[5px] lg:hidden" aria-hidden="true">
@@ -32,13 +32,13 @@ export default function ThreatSection() {
 
         <WordReveal
           as="h2"
-          className="font-eb-garamond text-[clamp(1.875rem,7.5vw,64px)] font-medium leading-[1.05] text-[#111111]"
+          className="font-eb-garamond text-[clamp(1.875rem,7.5vw,64px)] font-medium leading-[1.28] text-[#111111]"
           segments={[
-            { text: "A machine now decides what a " },
+            { text: "Artificial Intelligence is changing what people " },
             {
-              text: "nation sees.",
+              text: "see, believe and share.",
               className:
-                "italic lg:not-italic lg:bg-[#C6A02C] lg:px-2 lg:text-[#F3F1EA]",
+                "italic lg:not-italic lg:bg-[#C6A02C] lg:px-2 lg:py-1 lg:leading-[1.28] lg:text-[#F3F1EA]",
             },
           ]}
         />
@@ -47,9 +47,10 @@ export default function ThreatSection() {
           as="p"
           className="max-w-[720px] font-eb-garamond text-base font-normal leading-[160%] text-[#111] lg:font-inter lg:text-xl lg:text-[#6B665F]"
         >
-          It writes faster than a country can read. It can fake a face, a voice,
-          a government&apos;s own signature. It can place a lie in a million
-          places at once, and leave no prints.
+          AI can now produce and spread content faster than most teams can check
+          it. Faces, voices and documents can be convincingly imitated, and false
+          claims can appear in many places at once. We built Varro to help your
+          team understand what is happening and decide what needs attention.
         </FadeUp>
 
         <FadeUp
@@ -58,7 +59,7 @@ export default function ThreatSection() {
           delay={0.15}
         >
           So we built the means to{" "}
-          <span className="italic">see through it.</span>
+          <span className="italic">make sense of it.</span>
         </FadeUp>
       </div>
     </section>

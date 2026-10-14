@@ -21,7 +21,7 @@ export default function DarkContainerSection() {
       <div className={`${HOME_CONTENT_SHELL} flex flex-col gap-6 pt-10 pb-12 lg:hidden`}>
         <div className="flex flex-col gap-3">
           <p className="font-eb-garamond text-base font-bold uppercase leading-normal text-[#E83387]">
-            02 - THE ANSWER
+            02 - THE PLATFORM
           </p>
           <div className="flex items-center gap-[5px]" aria-hidden="true">
             <span className="h-[10px] w-9 bg-[#E83387]" />
@@ -47,8 +47,8 @@ export default function DarkContainerSection() {
         </Link>
 
         <p className="font-eb-garamond text-base font-normal leading-[1.7] text-[#B8B8B8]">
-          One mind that never sleeps. Agents watch every source — networks,
-          narratives, signals — in real time, at national scale.
+          Varro brings together information from the sources you choose and
+          presents it in one clear place.
         </p>
 
         <Link
@@ -62,8 +62,8 @@ export default function DarkContainerSection() {
           as="p"
           className="font-inter text-sm font-extrabold uppercase leading-normal tracking-[0.04em] text-[#C6A02C]"
           segments={[
-            { text: "The system a state " },
-            { text: "sees with.", className: "italic" },
+            { text: "A platform for making sense of " },
+            { text: "complex information.", className: "italic" },
           ]}
         />
 
@@ -83,7 +83,7 @@ export default function DarkContainerSection() {
           <div className="flex flex-col gap-7">
             <div className="flex items-center gap-4">
               <p className="font-eb-garamond text-xl font-bold uppercase leading-normal text-[#C6A02C]">
-                02 - THE ANSWER
+                02 - THE PLATFORM
               </p>
               <div className="flex items-center gap-[6px]" aria-hidden="true">
                 {bars.map((bar) => (
@@ -105,11 +105,11 @@ export default function DarkContainerSection() {
 
             <WordReveal
               as="p"
-              className="font-eb-garamond text-[clamp(1.45rem,5vw,2.5rem)] font-medium leading-[90%] text-[#FBFAF7]"
+              className="font-eb-garamond text-[clamp(1.45rem,5vw,2.5rem)] font-medium leading-[1.28] text-[#FBFAF7]"
               segments={[
-                { text: "The system a state " },
+                { text: "A platform for making sense of " },
                 {
-                  text: "sees with.",
+                  text: "complex information.",
                   className: "font-semibold italic text-[#C6A02C]",
                 },
               ]}
@@ -119,14 +119,10 @@ export default function DarkContainerSection() {
           <div className="flex flex-col items-start gap-10 pt-5">
             <div className="font-eb-garamond text-xl font-normal leading-[200%] text-white">
               <p>
-                At its core, one mind that never sleeps. Agents watch every
-                source. Networks, narratives, signals, movements. Each one
-                assessed, connected, and where it matters, escalated.
-              </p>
-              <p className="mt-4">
-                It reads millions of signals a minute, and hands you the few
-                that matter. The ones a human would have missed. The ones that
-                arrive before the crisis.
+                Varro connects information from your chosen sources, finds
+                patterns and surfaces the findings that deserve a person&apos;s
+                attention. It helps your team notice change sooner and spend
+                more time on decisions and less on searching.
               </p>
             </div>
 

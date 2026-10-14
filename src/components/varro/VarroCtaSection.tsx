@@ -17,8 +17,12 @@ export default function VarroCtaSection() {
       <div className="relative z-10 flex flex-col items-center gap-8 text-center">
         <WordReveal
           as="h2"
-          className="font-eb-garamond text-[clamp(2.25rem,6vw,64px)] font-normal leading-[0.9] text-[#111]"
-          segments={[{ text: "The Machine Never Makes the Call." }]}
+          className="max-w-[1100px] font-eb-garamond text-[clamp(1.75rem,4.2vw,52px)] font-normal leading-[1.2] text-[#111]"
+          segments={[
+            {
+              text: "Varro identifies relevant findings, while\nyour team stays in control of every decision.",
+            },
+          ]}
         />
 
         <p className="font-schibsted-grotesk text-sm font-semibold uppercase leading-normal text-[#2C2A26]">

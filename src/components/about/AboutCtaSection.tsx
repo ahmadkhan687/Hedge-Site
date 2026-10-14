@@ -7,7 +7,7 @@ export default function AboutCtaSection() {
         <WordReveal
           as="h2"
           className="font-eb-garamond text-[clamp(2.5rem,6vw,72px)] font-medium leading-normal text-white"
-          segments={[{ text: "Don't wait for a breach." }]}
+          segments={[{ text: "Ready when you are." }]}
         />
 
         <FadeUp
@@ -15,8 +15,8 @@ export default function AboutCtaSection() {
           className="max-w-[700px] font-eb-garamond text-xl font-normal text-[#EAEAEA]"
           delay={0.2}
         >
-          The threat doesn&apos;t wait, neither should you. Reach out now and take
-          control.
+          Reach out to discuss how we can help your organisation take the next
+          step.
         </FadeUp>
       </div>
 

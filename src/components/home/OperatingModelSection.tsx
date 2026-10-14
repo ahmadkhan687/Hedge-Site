@@ -19,8 +19,8 @@ export default function OperatingModelSection() {
           </div>
 
           <p className="mt-6 max-w-full font-eb-garamond text-[clamp(1.2rem,4vw,2.07rem)] font-medium leading-[120%] text-[#111111] sm:mt-8">
-            One mind reads the whole field. The analysis, the attribution, the
-            answer - before the country has formed the question.
+            One platform brings information, trends and emerging risks into a
+            single view, so your team can see what is changing and why.
           </p>
         </div>
 

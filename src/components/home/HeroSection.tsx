@@ -11,7 +11,7 @@ export default function HeroSection() {
       >
         <div className="relative z-10 max-w-[580px] lg:max-w-[480px] lg:pt-6 xl:max-w-[560px] 2xl:max-w-[730px] 2xl:pt-[126px]">
           <p className="font-archivo-narrow text-xs font-semibold uppercase leading-normal text-[#6B665F] sm:text-sm lg:text-base">
-            STRATEGIC PRODUCTS / INTELLIGENCE / DELIVERY
+            Strategic insight. Advanced technology. Independent capability.
           </p>
 
           {/* Static H1 — no Motion opacity:0 (LCP must paint immediately on mobile) */}
@@ -24,12 +24,8 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-5 max-w-[620px] font-eb-garamond text-[clamp(1.0625rem,3.2vw,1.625rem)] font-normal leading-[155%] text-[#272521] sm:mt-[30px] lg:text-lg xl:text-xl 2xl:text-[clamp(1.0625rem,3vw,1.625rem)]">
-            We monitor the entire field to deliver answers before the country
-            forms the question.
-            <br />
-            <span className="font-semibold italic">
-              Sovereign intelligence, operated by a sovereign state.
-            </span>
+            We help organizations, global and regional brands cut through the
+            noise, spot emerging risks early and decide with confidence.
           </p>
         </div>
 
@@ -38,7 +34,7 @@ export default function HeroSection() {
             <HeroGlobe />
           </div>
           <p className="mt-3 text-center font-inter text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6B665F] lg:hidden">
-            Live signals · Drag to explore · Tap a pulse
+            Live view · Drag to explore · Tap a pulse
           </p>
 
           <div className="mt-4 hidden w-full max-w-[240px] flex-col items-end gap-5 self-end sm:gap-6 lg:flex 2xl:mt-[42px] 2xl:gap-7">
@@ -57,8 +53,8 @@ export default function HeroSection() {
         </div>
 
         <p className="font-eb-garamond text-[clamp(1.25rem,5vw,1.75rem)] font-medium leading-[120%] text-[#111]">
-          One mind reads the whole field. The analysis, the attribution, the
-          answer, before the country has formed the question.
+          One platform brings information, trends and emerging risks into a
+          single view, so your team can see what is changing and why.
         </p>
       </div>
     </section>

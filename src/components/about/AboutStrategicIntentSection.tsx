@@ -33,8 +33,8 @@ export default function AboutStrategicIntentSection() {
           </h2>
 
           <p className="font-inter text-lg font-normal leading-[1.6] text-[#F4F0EA]">
-            The most important judgement in a country still belongs to a person,
-            not a machine. We build the room it happens in.
+            We work with discretion, because organizations trust us with
+            sensitive information.
           </p>
         </div>
       </TrackedLink>

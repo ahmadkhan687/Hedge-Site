@@ -5,34 +5,34 @@ import { FadeUp, WordReveal } from "@/components/ui/text-reveal";
 
 const cards = [
   {
-    title: "Know first.",
+    title: "Spot it early.",
     description:
-      "You catch coordination while it is still small enough to stop, not after the damage is measured.",
+      "Emerging issues are easier to address when they are noticed early.",
   },
   {
-    title: "< 2 sec",
+    title: "Timely updates.",
     description:
-      "The alert beats the crisis. When something crosses the line, it is in your hand, anywhere, in under two seconds.",
+      "Configured alerts reach your team quickly, so they can start their review sooner.",
   },
   {
-    title: "Answer before it lands.",
+    title: "Respond with confidence.",
     description:
-      "A lie met in four hours has not yet become the truth. Your reply is out before the narrative sets.",
+      "The sooner your team has the facts, the more time it has to prepare a clear, accurate reply.",
   },
   {
-    title: "One room. A nation's reach.",
+    title: "One view, less manual work.",
     description:
-      "The mind does the watching that once took a hundred analysts. Your people make the calls that matter.",
+      "Automation handles routine searching so your team can focus on the judgements that need a person.",
   },
   {
-    title: "Owe no one abroad.",
+    title: "Stay in control.",
     description:
-      "Your eyes are your own. No foreign switch. No one between you and your own picture.",
+      "Deployment and access are designed around your requirements, so you decide who can see and use your information.",
   },
   {
     title: "Keep the decision.",
     description:
-      "The machine brings the verdict. You make the call, and you keep the credit and the counsel.",
+      "Varro surfaces findings. Your people review them, make the call and stay accountable.",
   },
 ];
 
@@ -73,8 +73,11 @@ export default function MovingFlowingSection() {
             as="h2"
             className="mt-5 font-eb-garamond text-[clamp(1.875rem,7vw,64px)] font-medium leading-[1.05] text-white lg:mt-4 lg:leading-[90%]"
             segments={[
-              { text: "Precision statecraft " },
-              { text: "at scale.", className: "font-semibold italic" },
+              { text: "Clear thinking, " },
+              {
+                text: "built around your team.",
+                className: "font-semibold italic",
+              },
             ]}
           />
 

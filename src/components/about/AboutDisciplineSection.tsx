@@ -10,20 +10,24 @@ export default function AboutDisciplineSection() {
               Capabilities
             </p>
             <h2 className="font-eb-garamond text-[clamp(2rem,4vw,56px)] font-medium leading-[1.2] text-[#111]">
-              What we build to.
+              Technology built around your needs.
             </h2>
           </div>
 
           <div className="flex flex-col gap-6 font-inter text-lg font-normal leading-[1.8] text-[#6B665F]">
             <p>
-              In an era of borderless cloud dominance, national security requires
-              physical and digital control. We provide the stack that ensures
-              intelligence never leaves the sovereign boundary.
+              We create technology that adapts to your needs, protects your data
+              and gives you greater control over how you work.
             </p>
             <p>
-              We do not offer a service. We deliver an asset. Once installed, it
-              is yours to operate, modify, and defend. No backdoors. No remote
-              kill switches. No external dependencies.
+              As businesses rely more on digital tools and connected systems,
+              keeping data secure and maintaining control over how technology
+              works is becoming increasingly important. We design systems around
+              clearly defined data boundaries and your deployment requirements.
+            </p>
+            <p>
+              We build technology to become a lasting capability inside your
+              company.
             </p>
           </div>
         </div>

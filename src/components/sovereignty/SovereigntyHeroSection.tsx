@@ -32,7 +32,7 @@ export default function SovereigntyHeroSection() {
             className="font-inter text-base font-normal uppercase text-[#111]/80"
             delay={0.2}
           >
-            Sovereign capability · Est. 2024
+            Independent capability · Est. 2024
           </FadeUp>
 
           <FadeUp
@@ -40,10 +40,9 @@ export default function SovereigntyHeroSection() {
             className="font-inter text-base font-normal leading-[1.6] text-[#111]/70"
             delay={0.3}
           >
-            Sovereign intelligence infrastructure, engineered for those who act
-            with authority. Built for decision-makers who operate at the edge of
-            consequence, where clarity is a force multiplier and hesitation is a
-            liability.
+            Turning complex challenges into clear opportunities. We build
+            reliable technology that helps organizations adapt, make informed
+            decisions and move forward with confidence.
           </FadeUp>
         </div>
       </div>

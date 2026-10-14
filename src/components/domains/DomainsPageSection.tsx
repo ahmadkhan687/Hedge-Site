@@ -8,46 +8,60 @@ import DomainsScaleSection from "@/components/domains/DomainsScaleSection";
 import DomainsSectionIndicator from "@/components/domains/DomainsSectionIndicator";
 import DomainsHashScroll from "@/components/domains/DomainsHashScroll";
 
-const threatOneFields = [
-  { label: "Theatre", value: "West Africa, partner states" },
-  { label: "Media", value: "Synthetic video and cloned voice, 4 languages" },
+const syntheticFields = [
+  { label: "Region", value: "Global brand, major product launch" },
+  { label: "Media", value: "Synthetic video and cloned voice" },
   {
     label: "Hand",
-    value: "A foreign influence apparatus, traced to [REDACTED]",
+    value: "Coordinated accounts amplifying the clip",
   },
-  { label: "Intent", value: "Collapse the result, trigger unrest" },
-  { label: "Caught", value: "2h 50m after upload, before prime time" },
+  { label: "Intent", value: "Shape opinion before launch day" },
+  { label: "Reviewed", value: "Flagged for review before peak coverage" },
   {
     label: "Done",
-    value: "Principal briefed; verified address pushed; vote held",
+    value:
+      "The right people are informed, so the organisation can issue a clear, accurate response",
   },
   { label: "Sources", value: "2 confirmed" },
 ];
 
-const threatTwoFields = [
+const coordinatedFields = [
   {
     label: "Architecture",
-    value: "4,200 personas, 38 co-opted voices, 11 front outlets",
+    value: "Accounts presenting as genuine public opinion",
   },
-  { label: "Hand", value: "One foreign service, a single funding chain" },
-  { label: "Genuine", value: "7% of the volume was real" },
-  { label: "Built to", value: "Force a resignation before a deal" },
-  { label: "Named", value: "Full attribution handed to the state" },
+  {
+    label: "Hand",
+    value: "An observed pattern awaiting further evaluation",
+  },
+  {
+    label: "Built to",
+    value: "Implications for a brand across regions",
+  },
+  {
+    label: "Outcome",
+    value: "A clear report prepared for the relevant stakeholders",
+  },
   { label: "Sources", value: "2 confirmed" },
 ];
 
-const threatThreeFields = [
+const emergingFields = [
   {
-    label: "Funnel",
-    value: "Grievance forum to closed group to facilitator to camp",
+    label: "Risk",
+    value: "New technology bringing new risks for brands and institutions",
   },
-  { label: "Scale", value: "214 on the road - REDACTED at the final stage" },
-  { label: "One subject", value: "Stage 5, travel booked, flagged 9 days out" },
   {
-    label: "Facilitation",
-    value: "Cross-border money and movement chain mapped",
+    label: "Scale",
+    value: "Activity spread across several regions and platforms",
   },
-  { label: "Step in", value: "At the facilitator, before the crossing" },
+  {
+    label: "Review",
+    value: "Patterns surfaced for the team to assess and prioritise",
+  },
+  {
+    label: "Prepare",
+    value: "Guidance on what is changing and what it means for you",
+  },
   { label: "Sources", value: "2 confirmed" },
 ];
 
@@ -61,30 +75,30 @@ export default function DomainsPageSection() {
       <DomainThreatSection
         id="domains-threat-synthetic"
         eyebrow="Varro field"
-        title="Synthetic Narrative Warfare"
+        title="Synthetic Media and Brand Trust"
         columns={[
           {
             label: "What it is",
-            text: "A lie built to move a nation. Synthetic media, made by machine, fired by a foreign hand.",
+            text: "Digital content that influences how information is understood. The changing role of artificial intelligence in digital communication.",
           },
           {
             label: "What Varro does",
-            text: "Proves the media false. Traces it to its source. Puts the truth out before the lie sets.",
+            text: "Helps teams navigate a changing digital landscape with greater clarity and confidence. Helps teams respond to misleading content quickly, with facts.",
           },
           {
             label: "On the page",
-            text: "True or false. Who built it. Where it came from. What to say back, and when.",
+            text: "What was found. Where it came from. Suggested response and timing for your team to review.",
           },
         ]}
         imageSrc="/Domains/Below varo.webp"
-        imageAlt="Synthetic narrative warfare intelligence diagram"
+        imageAlt="Synthetic media and brand trust diagram"
         imageHeight="h-[320px] sm:h-[600px] lg:h-[888px]"
         imageClassName="object-cover object-[center_85%] lg:object-contain lg:object-bottom"
-        quote="A lie answered in four hours has not yet become the truth."
-        caseLabel="Case · Field"
-        verdict="Verdict · Fabricated · State level"
-        caseHeading="A deepfaked address by a head of state conceding a rigged vote, seeded 36 hours before polls."
-        caseFields={threatOneFields}
+        quote="Helping organizations navigate an increasingly connected world with greater clarity and a broader perspective."
+        caseLabel="Illustrative scenario"
+        verdict="Synthetic media · Brand trust"
+        caseHeading="Illustrative scenario: a synthetic video of a company executive announcing false news ahead of a major launch."
+        caseFields={syntheticFields}
         mobileCaseFollowImage="/Domains/Rectangle.webp"
       />
 
@@ -93,30 +107,30 @@ export default function DomainsPageSection() {
       <DomainThreatSection
         id="domains-threat-networks"
         eyebrow="Varro hand"
-        title="Coordinated Networks"
+        title="Coordinated Online Activity"
         columns={[
           {
             label: "What it is",
-            text: "A nation that appears to be speaking and is not. One foreign hand wearing the face of a crowd.",
+            text: "Recognising relationships within complex online environments. Understanding how online conversations evolve and spread.",
           },
           {
             label: "What Varro does",
-            text: "Maps the whole architecture. Finds the hand and the money. Tells real anger from the manufactured kind.",
+            text: "Helps teams see how accounts relate to each other and, where information is available, how activity may be linked.",
           },
           {
             label: "On the page",
-            text: "Who is real. Who is paid. Who runs it. What the crowd was built to force.",
+            text: "How accounts connect. What may be coordinated. What the activity appears designed to achieve.",
           },
         ]}
         imageSrc="/Domains/IMAGES HEDGE WEB-AI REMOVAL (1).webp"
         imageAlt="Satellite dish array in mountainous terrain"
         imageHeight="h-[300px] sm:h-[450px] lg:h-[574px]"
         imageClassName="object-cover object-top"
-        quote="We never call a network coordinated on volume alone."
-        caseLabel="Case · Hand"
-        verdict="Verdict · Coordinated · Foreign run"
-        caseHeading="A popular uprising against a sitting government, manufactured across three continents."
-        caseFields={threatTwoFields}
+        quote="We never call activity coordinated on volume alone."
+        caseLabel="Illustrative scenario"
+        verdict="Coordinated activity · Multi-region"
+        caseHeading="Illustrative scenario: A changing digital landscape with implications for a brand."
+        caseFields={coordinatedFields}
         hideImageOnMobile
         hideCaseOnMobile
       />
@@ -124,32 +138,32 @@ export default function DomainsPageSection() {
       <DomainsPrecisionCallout />
 
       <DomainThreatSection
-        id="domains-threat-radicalisation"
+        id="domains-threat-emerging-risks"
         eyebrow="Varro path"
-        title="Engineered Radicalisation"
+        title="Emerging Digital Risks"
         columns={[
           {
             label: "What it is",
-            text: "The road from grievance to violence walked in the open run as a cross-border operation.",
+            text: "New technology brings new risks for brands and institutions.",
           },
           {
             label: "What Varro does",
-            text: "Traces the road. Maps the facilitators. Flags the person at the final stage while there is still time.",
+            text: "We help your team understand what is changing, what it means for you and how to prepare.",
           },
           {
             label: "On the page",
-            text: "Who is on the road. Who is closest to the act. Where the facilitation chain breaks.",
+            text: "What is shifting. What it may mean for your brand. Practical steps your team can take next.",
           },
         ]}
         imageSrc="/Domains/engineered.webp"
-        imageAlt="Monitoring station collage with news and social interfaces"
+        imageAlt="Digital interfaces showing emerging online risks"
         imageHeight="h-[280px] sm:h-[350px] lg:h-[400px]"
         imageClassName="object-cover object-center"
-        quote="We flag the person, never the belief."
-        caseLabel="Case · Path"
-        verdict="Verdict · Active pipeline · Cross-border"
-        caseHeading="A banned group moving recruits from grievance to a training camp, stage by stage."
-        caseFields={threatThreeFields}
+        quote="New tools change the conversation. Preparation starts with clarity."
+        caseLabel="Illustrative scenario"
+        verdict="Emerging digital risks · Brand"
+        caseHeading="Illustrative scenario: emerging digital risks facing brands and institutions."
+        caseFields={emergingFields}
         bordered={false}
         hideImageOnMobile
         hideCaseOnMobile

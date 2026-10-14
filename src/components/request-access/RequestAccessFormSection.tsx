@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { FadeIn, MotionButton, WordReveal } from "@/components/ui/text-reveal";
 import { trackEvent } from "@/lib/gtm";
@@ -153,13 +154,15 @@ export default function RequestAccessFormSection() {
           <WordReveal
             as="h2"
             className="font-eb-garamond text-[clamp(2rem,4vw,56px)] font-semibold italic leading-[1.1] text-[#111]"
-            segments={[{ text: "Request a briefing.\nWe come to you." }]}
+            segments={[{ text: "Request a briefing." }]}
           />
 
           <div className="flex flex-col gap-3">
             <p className="font-inter text-base font-normal leading-[1.6] text-[#111]">
-              Held in confidence. Read by a person, not a queue.
+              Tell us what you need. Our team will review your request and
+              contact you to discuss the next steps.
             </p>
+          
             <div className="h-px w-full bg-[#111]/[0.12]" />
           </div>
         </div>
@@ -175,9 +178,9 @@ export default function RequestAccessFormSection() {
               onChange={handleChange}
             />
             <FormField
-              label="State or institution"
+              label="Organisation"
               name="institution"
-              placeholder="Government / Institution"
+              placeholder="Institution / Brand"
               value={form.institution}
               onChange={handleChange}
             />
@@ -201,9 +204,9 @@ export default function RequestAccessFormSection() {
           </div>
 
           <FormField
-            label="The problem in one line"
+            label="What would you like to talk about?"
             name="problem"
-            placeholder="If you can say it, say it here."
+            placeholder="Bring us the challenge your brand or organisation needs to solve."
             value={form.problem}
             onChange={handleChange}
             multiline
@@ -214,8 +217,7 @@ export default function RequestAccessFormSection() {
               role="status"
               className="border border-[#111]/15 bg-[#FBFAF7] px-5 py-4 font-inter text-base text-[#111]"
             >
-              Request received. Held in confidence — we will reach you through
-              the contact you provided.
+              Thank you. Our team will review your request and be in touch.
             </p>
           )}
 
@@ -235,7 +237,7 @@ export default function RequestAccessFormSection() {
             tapScale={0.9}
             className="mt-4 flex h-14 w-full items-center justify-center bg-[#C6A02C] font-inter text-sm font-semibold uppercase tracking-[2px] text-white transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {status === "sending" ? "Sending…" : "Send request"}
+            {status === "sending" ? "Sending…" : "Request a briefing"}
           </MotionButton>
         </form>
         </FadeIn>

@@ -9,21 +9,21 @@ const linkFocus =
 const approachItems = [
   {
     number: "01",
-    title: "Intelligence Products",
+    title: "Insight Products",
     description:
-      "We design and deliver tailored intelligence products — from all-source analytical reports to structured decision-support frameworks — that give leaders the clarity to act with confidence in contested environments.",
+      "We design and deliver tailored insight products, from research reports to structured decision-support frameworks, that help leaders act with clarity in complex environments.",
   },
   {
     number: "02",
     title: "Strategic Technology",
     description:
-      "Purpose-built for national security. We integrate advanced sensing, AI-driven analysis, and sovereign infrastructure into one decisive platform.",
+      "We combine AI-driven analysis, secure infrastructure and practical engineering into platforms built around your needs for control, privacy and independence.",
   },
   {
     number: "03",
-    title: "National-Scale Delivery",
+    title: "Delivery at Scale",
     description:
-      "From concept to deployment, we execute programs at scale — managing complex, distributed initiatives with the operational discipline, partner coordination, and mission alignment required to deliver lasting impact.",
+      "From first scoping to launch, we manage complex projects with clear communication, careful coordination with your partners and a focus on lasting results.",
   },
 ];
 

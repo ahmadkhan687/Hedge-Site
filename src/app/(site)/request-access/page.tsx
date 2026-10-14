@@ -3,7 +3,7 @@ import RequestAccessSection from "@/components/request-access/RequestAccessSecti
 
 const title = "Request Access | The Hedge Collective";
 const description =
-  "See for yourself. Request a briefing held in confidence. For governments and institutions building sovereign capability.";
+  "See for yourself. Tell us about the challenge your brand or organization is facing. For institutions and brands that want clearer insight and greater independence.";
 const url = "https://thehedgecollective.co.uk/request-access";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 
