@@ -48,10 +48,10 @@ export default function OurApproachSection() {
       />
 
       <div
-        className={`${HOME_CONTENT_SHELL} relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12`}
+        className={`${HOME_CONTENT_SHELL} relative z-10 grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12`}
       >
         {/* Header — always first */}
-        <div className="space-y-3 lg:col-start-1 lg:row-start-1">
+        <div className="min-w-0 space-y-3 lg:col-start-1 lg:row-start-1">
           <Link
             href="/sovereignty"
             className={`inline-block w-fit text-inherit no-underline transition-opacity hover:opacity-70 hover:outline hover:outline-2 hover:outline-offset-4 hover:outline-[#C6A02C] ${linkFocus}`}
@@ -81,31 +81,30 @@ export default function OurApproachSection() {
           </div>
         </div>
 
-        {/* Image — second on mobile, right column on desktop */}
+        {/* Image — second on mobile, right column on desktop (fills row height) */}
         <FadeUp
           as="div"
           y={36}
           amount={0.2}
-          className="relative w-full overflow-hidden border border-[#111] bg-[#F4F0EA] lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="relative min-w-0 -mx-5 aspect-[1024/682] w-[calc(100%+2.5rem)] overflow-hidden border border-[#111] bg-[#111] sm:-mx-6 sm:w-[calc(100%+3rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:aspect-auto lg:h-full lg:min-h-[560px] lg:w-full"
         >
           <Link
             href="/sovereignty"
             aria-label="Go to Sovereignty"
-            className={`block no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
+            className={`absolute inset-0 block no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
             <Image
               src="/Home/HOME3-approach.webp"
               alt="Analysis results overlaid on an operations control room"
-              width={1024}
-              height={682}
-              className="h-auto w-full object-contain"
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              fill
+              className="object-cover object-center"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, min(55vw, 900px)"
             />
           </Link>
         </FadeUp>
 
         {/* List — third on mobile, under header on desktop (not clickable) */}
-        <div className="lg:col-start-1 lg:row-start-2">
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2">
           <div className="hidden h-1 w-full bg-[#111] lg:block" />
 
           {approachItems.map((item, index) => (
