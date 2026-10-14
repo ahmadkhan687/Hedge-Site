@@ -28,12 +28,13 @@ export default function DomainsScaleSection() {
           From a single account to activity across regions.
         </h2>
 
-        <div className="relative hidden h-[280px] w-full overflow-hidden sm:h-[400px] lg:block lg:h-[510px]">
+        <div className="w-full overflow-hidden">
           <Image
-            src="/Domains/points image.webp"
-            alt="Scale visualization from individual to continental threat"
-            fill
-            className="object-cover object-top"
+            src="/Domains/D5.webp"
+            alt="Office buildings under a dark sky with lit interiors"
+            width={1024}
+            height={351}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1488px) 100vw, 1488px"
           />
         </div>

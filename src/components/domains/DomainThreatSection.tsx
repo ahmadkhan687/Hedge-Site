@@ -17,8 +17,8 @@ type DomainThreatSectionProps = {
   columns: Column[];
   imageSrc: string;
   imageAlt: string;
-  imageClassName?: string;
-  imageHeight?: string;
+  imageWidth?: number;
+  imageHeightPx?: number;
   quote: string;
   caseLabel: string;
   verdict: string;
@@ -37,8 +37,8 @@ export default function DomainThreatSection({
   columns,
   imageSrc,
   imageAlt,
-  imageClassName = "object-cover object-center",
-  imageHeight = "h-[400px] sm:h-[574px] lg:h-[888px]",
+  imageWidth = 1024,
+  imageHeightPx = 550,
   quote,
   caseLabel,
   verdict,
@@ -81,15 +81,16 @@ export default function DomainThreatSection({
         </div>
 
         <div
-          className={`relative w-full overflow-hidden ${imageHeight} ${
+          className={`w-full overflow-hidden ${
             hideImageOnMobile ? "hidden lg:block" : ""
           }`}
         >
           <Image
             src={imageSrc}
             alt={imageAlt}
-            fill
-            className={imageClassName}
+            width={imageWidth}
+            height={imageHeightPx}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1488px) 100vw, 1488px"
           />
         </div>
@@ -108,13 +109,13 @@ export default function DomainThreatSection({
             />
 
             {mobileCaseFollowImage ? (
-              <div className="relative mt-6 -mx-5 w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:hidden">
+              <div className="mt-6 -mx-5 w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:hidden">
                 <Image
                   src={mobileCaseFollowImage}
-                  alt="Source narrative synthesis, media fabrication, audio manipulation, and amplification vectors"
-                  width={1200}
-                  height={700}
-                  className="block h-auto w-full"
+                  alt={imageAlt}
+                  width={imageWidth}
+                  height={imageHeightPx}
+                  className="block h-auto w-full object-contain"
                   sizes="100vw"
                 />
               </div>

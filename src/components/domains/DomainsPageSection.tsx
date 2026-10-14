@@ -90,16 +90,16 @@ export default function DomainsPageSection() {
             text: "What was found. Where it came from. Suggested response and timing for your team to review.",
           },
         ]}
-        imageSrc="/Domains/Below varo.webp"
-        imageAlt="Synthetic media and brand trust diagram"
-        imageHeight="h-[320px] sm:h-[600px] lg:h-[888px]"
-        imageClassName="object-cover object-[center_85%] lg:object-contain lg:object-bottom"
+        imageSrc="/Domains/d1.webp"
+        imageAlt="Secure data facility corridor"
+        imageWidth={1024}
+        imageHeightPx={571}
         quote="Helping organizations navigate an increasingly connected world with greater clarity and a broader perspective."
         caseLabel="Illustrative scenario"
         verdict="Synthetic media · Brand trust"
         caseHeading="Illustrative scenario: a synthetic video of a company executive announcing false news ahead of a major launch."
         caseFields={syntheticFields}
-        mobileCaseFollowImage="/Domains/Rectangle.webp"
+        mobileCaseFollowImage="/Domains/d1.webp"
       />
 
       <DomainsEditorialBreak />
@@ -122,10 +122,10 @@ export default function DomainsPageSection() {
             text: "How accounts connect. What may be coordinated. What the activity appears designed to achieve.",
           },
         ]}
-        imageSrc="/Domains/IMAGES HEDGE WEB-AI REMOVAL (1).webp"
-        imageAlt="Satellite dish array in mountainous terrain"
-        imageHeight="h-[300px] sm:h-[450px] lg:h-[574px]"
-        imageClassName="object-cover object-top"
+        imageSrc="/Domains/D3.webp"
+        imageAlt="Modern office buildings connected by a glass skybridge"
+        imageWidth={1024}
+        imageHeightPx={395}
         quote="We never call activity coordinated on volume alone."
         caseLabel="Illustrative scenario"
         verdict="Coordinated activity · Multi-region"
@@ -155,10 +155,10 @@ export default function DomainsPageSection() {
             text: "What is shifting. What it may mean for your brand. Practical steps your team can take next.",
           },
         ]}
-        imageSrc="/Domains/engineered.webp"
-        imageAlt="Digital interfaces showing emerging online risks"
-        imageHeight="h-[280px] sm:h-[350px] lg:h-[400px]"
-        imageClassName="object-cover object-center"
+        imageSrc="/Domains/D4.webp"
+        imageAlt="Modern architectural facade detail"
+        imageWidth={1024}
+        imageHeightPx={275}
         quote="New tools change the conversation. Preparation starts with clarity."
         caseLabel="Illustrative scenario"
         verdict="Emerging digital risks · Brand"

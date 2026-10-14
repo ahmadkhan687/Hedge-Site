@@ -4,16 +4,16 @@ export default function DomainsEditorialBreak() {
   return (
     <section
       id="domains-editorial"
-      className="relative hidden w-full scroll-mt-24 overflow-hidden lg:block lg:h-[928px]"
+      className="relative hidden w-full scroll-mt-24 overflow-hidden lg:block"
     >
       <Image
-       src="/Domains/IMAGES HEDGE WEB-AI REMOVAL (4).webp"
-        alt="Case dossier with intelligence flow visualizations"
-        fill
-        className="object-cover"
+        src="/Domains/D2.webp"
+        alt="Spiral staircase rising toward a skylight"
+        width={1024}
+        height={550}
+        className="h-auto w-full object-contain"
         sizes="(max-width: 1024px) 100vw, 1600px"
       />
-      <div className="absolute inset-0 bg-[#111]/[0.06]" />
     </section>
   );
 }
