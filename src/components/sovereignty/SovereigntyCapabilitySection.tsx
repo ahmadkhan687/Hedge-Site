@@ -35,12 +35,13 @@ export default function SovereigntyCapabilitySection() {
           </FadeUp>
         </div>
 
-        <div className="relative aspect-[1728/868] w-full overflow-hidden">
+        <div className="w-full overflow-hidden">
           <Image
-            src="/Sovereignity/two.webp"
-            alt="Sovereign capability overview"
-            fill
-            className="object-cover object-top"
+            src="/Sovereignity/sov2.webp"
+            alt="Technical workstation with systems documentation and monitoring"
+            width={1024}
+            height={558}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1488px) 100vw, 1488px"
           />
         </div>

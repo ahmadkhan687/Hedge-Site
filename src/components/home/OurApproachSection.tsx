@@ -86,18 +86,19 @@ export default function OurApproachSection() {
           as="div"
           y={36}
           amount={0.2}
-          className="relative aspect-square w-full overflow-hidden border border-[#111] sm:aspect-auto sm:h-[520px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[760px]"
+          className="relative w-full overflow-hidden border border-[#111] bg-[#F4F0EA] lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
           <Link
             href="/sovereignty"
             aria-label="Go to Sovereignty"
-            className={`absolute inset-0 block no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
+            className={`block no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
             <Image
-              src="/Home/HOME3.webp"
-              alt="Our approach operations visual"
-              fill
-              className="object-cover"
+              src="/Home/HOME3-approach.webp"
+              alt="Analysis results overlaid on an operations control room"
+              width={1024}
+              height={682}
+              className="h-auto w-full object-contain"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </Link>

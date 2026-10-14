@@ -46,13 +46,14 @@ export default function SovereigntySection() {
           <Link
             href="/sovereignty"
             aria-label="Go to Sovereignty"
-            className={`relative aspect-[16/10] w-full overflow-hidden no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
+            className={`block w-full overflow-hidden no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
             <Image
-              src="/Home/HOME5.webp"
-              alt="Sovereign intelligence visual"
-              fill
-              className="object-cover"
+              src="/Home/HOME5-sovereignty.webp"
+              alt="Meeting room prepared for independent technology discussions"
+              width={1024}
+              height={571}
+              className="h-auto w-full object-contain"
               sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 48px), 0px"
             />
           </Link>
@@ -130,13 +131,14 @@ export default function SovereigntySection() {
           <Link
             href="/sovereignty"
             aria-label="Go to Sovereignty"
-            className={`relative aspect-[1527/642] w-full overflow-hidden border-[3px] border-[#111] no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
+            className={`relative block w-full overflow-hidden border-[3px] border-[#111] no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
             <Image
-              src="/Home/HOME5.webp"
-              alt="Sovereign intelligence visual"
-              fill
-              className="object-cover"
+              src="/Home/HOME5-sovereignty.webp"
+              alt="Meeting room prepared for independent technology discussions"
+              width={1024}
+              height={571}
+              className="h-auto w-full object-contain"
               sizes="(max-width: 1023px) 0px, (max-width: 1728px) calc(100vw - 140px), 1588px"
             />
             <div className="absolute inset-0 bg-black/25" />

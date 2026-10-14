@@ -2,12 +2,13 @@ import Image from "next/image";
 
 export default function AboutDiagramImage() {
   return (
-    <section className="relative aspect-[1728/902] w-full overflow-hidden bg-[#F4F0EA]">
+    <section className="w-full overflow-hidden bg-[#F4F0EA]">
       <Image
-        src="/About/Vector1.webp"
-        alt="Strategic technology and intelligence architecture diagram"
-        fill
-        className="object-contain object-center"
+        src="/About/image1.webp"
+        alt="Conference room overlooking the city"
+        width={1024}
+        height={534}
+        className="h-auto w-full object-contain"
         sizes="(max-width: 1728px) 100vw, 1728px"
         priority
       />

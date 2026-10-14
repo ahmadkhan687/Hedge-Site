@@ -46,12 +46,13 @@ export default function SovereigntyNoLockInSection() {
           </p>
         </div>
 
-        <div className="relative h-[240px] w-full overflow-hidden sm:h-[300px]">
+        <div className="w-full overflow-hidden">
           <Image
-            src="/Sovereignity/three.webp"
-            alt="Sovereign capability equipment and tools"
-            fill
-            className="object-cover"
+            src="/Sovereignity/so3.webp"
+            alt="Concrete building facade with recessed openings"
+            width={1024}
+            height={558}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1023px) 100vw, 0px"
           />
         </div>
@@ -114,12 +115,13 @@ export default function SovereigntyNoLockInSection() {
             </p>
           </div>
 
-          <div className="relative h-[400px] w-full overflow-hidden">
+          <div className="w-full overflow-hidden">
             <Image
-              src="/Sovereignity/three.webp"
-              alt="Sovereign capability equipment and tools"
-              fill
-              className="object-cover"
+              src="/Sovereignity/so3.webp"
+              alt="Concrete building facade with recessed openings"
+              width={1024}
+              height={558}
+              className="h-auto w-full object-contain"
               sizes="(max-width: 768px) 100vw, 675px"
             />
           </div>

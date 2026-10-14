@@ -32,12 +32,13 @@ export default function VarroHeroSection() {
         <div className="h-8 w-full bg-[#F5F0E8]" aria-hidden="true" />
         <div className="h-px w-full bg-[#D9D7D2]" />
 
-        <div className="relative aspect-[4/3] w-full overflow-hidden">
+        <div className="w-full overflow-hidden">
           <Image
-            src="/Varro/Hero1.webp"
-            alt="Varro command console with multi-screen intelligence displays"
-            fill
-            className="object-cover object-[center_42%]"
+            src="/Varro/VARRO1.webp"
+            alt="Data centre infrastructure with global network overlay"
+            width={1024}
+            height={303}
+            className="h-auto w-full object-contain"
             priority
             sizes="(max-width: 1023px) 100vw, 0px"
           />
@@ -120,12 +121,13 @@ export default function VarroHeroSection() {
       {/* —— Desktop: mission copy —— */}
       <section className="hidden flex-col items-center bg-[#F5F0E8] pb-[19px] pt-[53px] lg:flex lg:gap-16 lg:px-20">
         <div className="flex w-full max-w-[1568px] flex-col items-center gap-[62px]">
-          <div className="relative aspect-[1568/470] w-full overflow-hidden rounded-xl">
+          <div className="w-full overflow-hidden rounded-xl">
             <Image
-              src="/Varro/Hero1.webp"
-              alt="Varro command console with multi-screen intelligence displays"
-              fill
-              className="object-cover object-[center_42%]"
+              src="/Varro/VARRO1.webp"
+              alt="Data centre infrastructure with global network overlay"
+              width={1024}
+              height={303}
+              className="h-auto w-full object-contain"
               priority
               sizes="(max-width: 1568px) 100vw, 1568px"
             />

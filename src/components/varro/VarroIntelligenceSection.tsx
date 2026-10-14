@@ -82,22 +82,24 @@ export default function VarroIntelligenceSection() {
         </blockquote>
       </div>
 
-      <VarroBannerScrollButton className="relative mt-6 block h-[280px] w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 sm:mt-16 sm:h-[420px] lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C]">
+      <VarroBannerScrollButton className="relative mt-6 block w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 sm:mt-16 lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C]">
         <Image
-          src="/Varro/bannermobile.webp"
-          alt="Varro intelligence banner visual"
-          fill
-          className="object-cover object-center"
+          src="/Varro/VARRO2.webp"
+          alt="Varro targeting interface visual"
+          width={1024}
+          height={355}
+          className="h-auto w-full object-contain"
           sizes="(max-width: 1024px) 100vw, 1728px"
         />
       </VarroBannerScrollButton>
 
-      <VarroBannerScrollButton className="relative mt-20 hidden aspect-[1728/600] w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 lg:block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C]">
+      <VarroBannerScrollButton className="relative mt-20 hidden w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 lg:block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C]">
         <Image
-          src="/Varro/banner.webp"
-          alt="Varro intelligence banner visual"
-          fill
-          className="object-cover object-center"
+          src="/Varro/VARRO2.webp"
+          alt="Varro targeting interface visual"
+          width={1024}
+          height={355}
+          className="h-auto w-full object-contain"
           sizes="(max-width: 1728px) 100vw, 1728px"
         />
       </VarroBannerScrollButton>

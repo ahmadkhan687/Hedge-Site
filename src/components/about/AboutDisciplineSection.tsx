@@ -32,12 +32,13 @@ export default function AboutDisciplineSection() {
           </div>
         </div>
 
-        <div className="relative h-[400px] w-full overflow-hidden sm:h-[520px] lg:h-[640px] lg:max-w-[704px]">
+        <div className="w-full overflow-hidden lg:max-w-[704px]">
           <Image
-            src="/About/Secondary-Image-v2.webp"
-            alt="Aerial view of sovereign infrastructure facility"
-            fill
-            className="object-cover object-center"
+            src="/About/image2.webp"
+            alt="The Sovereign Stack display in an urban transit setting"
+            width={1024}
+            height={930}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1024px) 100vw, 704px"
           />
         </div>

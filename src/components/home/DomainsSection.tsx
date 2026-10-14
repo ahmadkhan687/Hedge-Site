@@ -85,13 +85,14 @@ export default function DomainsSection() {
         <Link
           href="/domains"
           aria-label="Go to Domains"
-          className={`relative order-2 aspect-[16/10] w-full overflow-hidden border border-[#111] no-underline transition-opacity hover:opacity-90 lg:order-3 lg:aspect-[537/302] ${linkFocus}`}
+          className={`order-2 block w-full overflow-hidden border border-[#111] bg-[#F4F0EA] no-underline transition-opacity hover:opacity-90 lg:order-3 ${linkFocus}`}
         >
           <Image
-            src="/Home/HOME4.webp"
-            alt="Intelligence domains visualization"
-            fill
-            className="object-cover"
+            src="/Home/HOME4-kit.webp"
+            alt="Field kit with ruggedised hardware for digital risk work"
+            width={1024}
+            height={429}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1728px) 100vw, 1728px"
           />
         </Link>

@@ -1,36 +1,21 @@
 import Image from "next/image";
-import { CharReveal, FadeUp } from "@/components/ui/text-reveal";
 
 export default function RequestAccessHeroSection() {
   return (
-    <section className="relative w-full overflow-hidden">
+    <section className="relative w-full overflow-hidden bg-black">
+      <h1 className="sr-only">See for yourself.</h1>
+      <p className="sr-only">
+        Tell us about the challenge your brand or organization is facing.
+      </p>
       <Image
-        src="/Request%20a%20briefing/Hero.webp"
-        alt=""
-        width={1873}
-        height={922}
-        className="block h-auto w-full max-w-none"
+        src="/Request%20a%20briefing/Hero-request.webp"
+        alt="See for yourself. Tell us about the challenge your brand or organization is facing."
+        width={1024}
+        height={480}
+        className="block h-auto w-full object-contain"
         priority
-        sizes="(max-width: 1873px) 100vw, 1873px"
+        sizes="(max-width: 1024px) 100vw, 1600px"
       />
-
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70" />
-
-      <div className="absolute inset-x-0 bottom-8 flex flex-col gap-3 px-5 sm:bottom-16 sm:px-8 lg:bottom-[120px] lg:left-[82px] lg:max-w-[760px] lg:px-0">
-        <CharReveal
-          as="h1"
-          blur
-          className="font-eb-garamond text-[clamp(3rem,8vw,96px)] font-semibold leading-none tracking-[-1px] text-white"
-          segments={[{ text: "See for yourself." }]}
-        />
-        <FadeUp
-          as="p"
-          className="font-inter text-lg font-normal leading-[1.4] text-[#D6E4F0] sm:text-2xl"
-          delay={0.3}
-        >
-          Tell us about the challenge your brand or organization is facing.
-        </FadeUp>
-      </div>
     </section>
   );
 }

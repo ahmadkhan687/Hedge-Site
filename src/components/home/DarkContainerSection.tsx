@@ -34,13 +34,14 @@ export default function DarkContainerSection() {
         <Link
           href="/varro"
           aria-label="Go to Varro"
-          className={`relative -mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] overflow-hidden rounded-sm no-underline transition-opacity hover:opacity-90 sm:-mx-6 sm:w-[calc(100%+3rem)] ${linkFocus}`}
+          className={`-mx-5 block w-[calc(100%+2.5rem)] overflow-hidden rounded-sm no-underline transition-opacity hover:opacity-90 sm:-mx-6 sm:w-[calc(100%+3rem)] ${linkFocus}`}
         >
           <Image
-            src="/Home/varo.webp"
-            alt="Varro command console interface"
-            fill
-            className="object-cover"
+            src="/Home/varo-ops.webp"
+            alt="Varro operations console with multi-screen maps and feeds"
+            width={1024}
+            height={517}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1023px) 100vw, 0px"
             priority
           />
@@ -138,13 +139,14 @@ export default function DarkContainerSection() {
         <Link
           href="/varro"
           aria-label="Go to Varro"
-          className={`relative aspect-[1603/606] w-full overflow-hidden border border-white/20 no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
+          className={`block w-full overflow-hidden border border-white/20 no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
         >
           <Image
-            src="/Home/varo.webp"
-            alt="Varro command console interface"
-            fill
-            className="object-cover"
+            src="/Home/varo-ops.webp"
+            alt="Varro operations console with multi-screen maps and feeds"
+            width={1024}
+            height={517}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1023px) 0px, (max-width: 1728px) calc(100vw - 140px), 1588px"
           />
         </Link>

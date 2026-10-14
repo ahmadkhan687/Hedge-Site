@@ -25,12 +25,13 @@ export default function SovereigntyJurisdictionSection() {
           </p>
         </div>
 
-        <div className="relative h-[360px] w-full overflow-hidden sm:h-[420px]">
+        <div className="w-full overflow-hidden">
           <Image
-            src="/Sovereignity/split.webp"
-            alt="Sovereign infrastructure hardware in a minimalist setting"
-            fill
-            className="object-cover"
+            src="/Sovereignity/sov1.webp"
+            alt="Secure entrance set into a concrete facade"
+            width={1024}
+            height={558}
+            className="h-auto w-full object-contain"
             sizes="(max-width: 1023px) 100vw, 0px"
           />
         </div>
@@ -96,12 +97,13 @@ export default function SovereigntyJurisdictionSection() {
       {/* —— Desktop layout —— */}
       <div className="mx-auto hidden w-full max-w-[1488px] grid-cols-2 gap-16 lg:grid">
         <div className="flex flex-col gap-8">
-          <div className="relative h-[594px] w-full max-w-[642px] overflow-hidden">
+          <div className="w-full max-w-[642px] overflow-hidden">
             <Image
-              src="/Sovereignity/split.webp"
-              alt="Sovereign infrastructure hardware in a minimalist setting"
-              fill
-              className="object-cover"
+              src="/Sovereignity/sov1.webp"
+              alt="Secure entrance set into a concrete facade"
+              width={1024}
+              height={558}
+              className="h-auto w-full object-contain"
               sizes="642px"
             />
           </div>

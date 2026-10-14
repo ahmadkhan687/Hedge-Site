@@ -26,11 +26,11 @@ export default function VarroEditorialSection() {
         <div className="flex flex-col gap-6 lg:hidden">
           <div className="-mx-5 w-[calc(100%+2.5rem)]">
             <Image
-              src="/Varro/Home3.webp"
-              alt="Intelligence documents and briefing materials"
-              width={1200}
-              height={700}
-              className="block h-auto w-full"
+              src="/Varro/VARRO3.webp"
+              alt="Daily verdict briefing with courtroom gavel"
+              width={1024}
+              height={682}
+              className="block h-auto w-full object-contain"
               sizes="(max-width: 1023px) 100vw, 0px"
             />
           </div>
@@ -68,12 +68,13 @@ export default function VarroEditorialSection() {
         </div>
 
         <div className="hidden grid-cols-2 items-start gap-12 lg:grid">
-          <div className="relative min-h-[500px] w-full overflow-hidden">
+          <div className="w-full overflow-hidden">
             <Image
-              src="/Varro/Home3.webp"
-              alt="Intelligence documents and briefing materials"
-              fill
-              className="object-cover"
+              src="/Varro/VARRO3.webp"
+              alt="Daily verdict briefing with courtroom gavel"
+              width={1024}
+              height={682}
+              className="h-auto w-full object-contain"
               sizes="733px"
             />
           </div>

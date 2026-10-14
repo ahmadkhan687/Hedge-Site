@@ -3,7 +3,7 @@ import { TrackedLink } from "@/components/analytics/TrackedLink";
 
 export default function AboutStrategicIntentSection() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden bg-[#121416]">
       <TrackedLink
         href="/request-access"
         event="request_access_click"
@@ -11,14 +11,14 @@ export default function AboutStrategicIntentSection() {
         aria-label="Request a briefing"
         className="relative flex min-h-[400px] items-center justify-center px-5 py-20 text-inherit no-underline transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C] sm:px-8 lg:min-h-[501px] lg:px-[120px]"
       >
-        <div className="absolute inset-0 bg-[#121416]" />
-        <div className="absolute inset-0 opacity-20" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
           <Image
-            src="/About/image%20632_2.webp"
+            src="/About/image3.webp"
             alt=""
-            fill
-            className="object-cover object-top blur-[2px]"
-            sizes="(max-width: 1024px) 100vw, 1200px"
+            width={1024}
+            height={295}
+            className="h-full w-full object-contain opacity-40"
+            sizes="(max-width: 1024px) 100vw, 1600px"
           />
         </div>
 

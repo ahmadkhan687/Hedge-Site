@@ -375,7 +375,7 @@ export default function PerspectivesBlogClient({
       <section className="relative flex w-full flex-col gap-6 px-5 pb-12 pt-16 sm:gap-8 sm:px-8 sm:pb-16 sm:pt-20 lg:gap-10 lg:px-[120px] lg:pb-20 lg:pt-[120px]">
         <div className="relative flex w-full flex-col gap-3 sm:gap-4">
           <p className="w-full font-inter text-[11px] font-medium uppercase leading-normal tracking-[0.04em] text-[#6b665f] sm:text-[13px] lg:text-[14px]">
-            SOVEREIGN FORESIGHT / SECURITY TELEMETRY / DEFENSE REPORT
+            SOVEREIGN FORESIGHT / SECURITY TELEMETRY
           </p>
           <h1 className="w-full font-eb-garamond text-[clamp(2.5rem,12vw,110px)] font-normal leading-[0.95] text-[#111]">
             Perspectives &amp; Insights
@@ -383,9 +383,9 @@ export default function PerspectivesBlogClient({
         </div>
 
         <p className="w-full max-w-[720px] font-eb-garamond text-base font-normal leading-[1.5] text-[#6b665f] sm:text-xl lg:text-2xl">
-          We monitor the entire geopolitical field to deliver attribution and
-          cyber answers before a nation forms the question. Read our active
-          defensive briefs.
+          We monitor global developments and cyber risks to identify emerging
+          trends, uncover connections, and deliver actionable insights. Explore
+          our latest reports.
         </p>
       </section>
 
