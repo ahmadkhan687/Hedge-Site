@@ -110,7 +110,7 @@ export default function VarroEditorialSection() {
           <div className="flex flex-col">
             <SlideInLeft as="div" className="hidden lg:block">
               <h2 className="font-eb-garamond text-[clamp(1.75rem,4vw,40px)] font-normal uppercase leading-[1.15] text-[#2C2A26]">
-                Not a report. A standing capability.
+              Built for Continuous Operations.
               </h2>
             </SlideInLeft>
 
