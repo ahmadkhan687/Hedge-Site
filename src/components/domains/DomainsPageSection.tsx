@@ -99,7 +99,7 @@ export default function DomainsPageSection() {
         verdict="Synthetic media · Brand trust"
         caseHeading="Illustrative scenario: a synthetic video of a company executive announcing false news ahead of a major launch."
         caseFields={syntheticFields}
-        mobileCaseFollowImage="/Domains/d1.webp"
+        mobileCaseFollowImage="/Domains/D2.webp"
       />
 
       <DomainsEditorialBreak />
