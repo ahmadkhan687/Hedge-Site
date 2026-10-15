@@ -34,7 +34,7 @@ export default function AboutDisciplineSection() {
 
         <div className="w-full overflow-hidden lg:max-w-[704px]">
           <Image
-            src="/About/Artboard%202.png"
+            src="/About/Artboard%202.webp"
             alt="The Sovereign Stack display in an urban transit setting"
             width={704}
             height={640}

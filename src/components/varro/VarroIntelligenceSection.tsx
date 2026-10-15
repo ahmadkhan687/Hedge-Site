@@ -84,7 +84,7 @@ export default function VarroIntelligenceSection() {
 
       <VarroBannerScrollButton className="relative mt-6 block w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 sm:mt-16 lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C]">
         <Image
-          src="/Varro/varo2.png"
+          src="/Varro/varo2.webp"
           alt="Varro targeting interface visual"
           width={5184}
           height={1800}
@@ -96,7 +96,7 @@ export default function VarroIntelligenceSection() {
 
       <VarroBannerScrollButton className="relative mt-20 hidden w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 lg:block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C]">
         <Image
-          src="/Varro/varo2.png"
+          src="/Varro/varo2.webp"
           alt="Varro targeting interface visual"
           width={5184}
           height={1800}

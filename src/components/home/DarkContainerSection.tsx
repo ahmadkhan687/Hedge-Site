@@ -29,7 +29,7 @@ function VarroImage({
     >
       <div className="relative h-[clamp(140px,24vh,240px)] w-full sm:h-[clamp(160px,26vh,280px)] lg:h-[clamp(200px,30vh,360px)] xl:h-auto xl:aspect-[6412/2424] xl:max-h-[min(40vh,480px)] 2xl:max-h-none">
         <Image
-          src="/Home/home2.png"
+          src="/Home/home2.webp"
           alt="Aerial city view at dusk"
           fill
           className="object-cover object-center"

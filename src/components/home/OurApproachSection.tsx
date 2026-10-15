@@ -92,7 +92,7 @@ export default function OurApproachSection() {
             className={`relative block h-[clamp(220px,42vh,420px)] w-full no-underline transition-opacity hover:opacity-90 lg:absolute lg:inset-0 lg:h-full ${linkFocus}`}
           >
             <Image
-              src="/Home/home3.png"
+              src="/Home/home3.webp"
               alt="Data centre infrastructure with global network overlay"
               fill
               className="object-cover object-center"

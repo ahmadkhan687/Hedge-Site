@@ -3,7 +3,7 @@ import PerspectivesPageSection from "@/components/perspectives/PerspectivesPageS
 
 const title = "Perspectives | The Hedge Collective";
 const description =
-  "We monitor global developments and cyber risks to identify emerging trends, uncover connections, and deliver actionable insights. Explore our latest reports.";
+  "We monitor global developments and technological advancements to identify emerging trends and deliver actionable insights. Explore our latest reports.";
 const url = "https://thehedgecollective.co.uk/perspectives";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 

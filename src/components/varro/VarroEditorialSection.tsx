@@ -26,7 +26,7 @@ export default function VarroEditorialSection() {
         <div className="flex flex-col gap-6 lg:hidden">
           <div className="-mx-5 w-[calc(100%+2.5rem)]">
             <Image
-              src="/Varro/varo3.png"
+              src="/Varro/varo3.webp"
               alt="Daily verdict briefing with courtroom gavel"
               width={2932}
               height={1964}
@@ -71,7 +71,7 @@ export default function VarroEditorialSection() {
         <div className="hidden grid-cols-2 items-start gap-12 lg:grid">
           <div className="w-full overflow-hidden">
             <Image
-              src="/Varro/varo3.png"
+              src="/Varro/varo3.webp"
               alt="Daily verdict briefing with courtroom gavel"
               width={2932}
               height={1964}

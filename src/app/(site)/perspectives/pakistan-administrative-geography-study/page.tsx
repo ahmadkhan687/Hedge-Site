@@ -5,7 +5,7 @@ import { hasStudyAccess, isStudyPasswordConfigured } from "@/lib/study-access";
 
 const title = "Pakistan’s Administrative Geography | The Hedge Collective";
 const description =
-  "A directional study of youth discussion around creating additional provinces, with national, provincial, divisional and district-level variation.";
+  " ";
 const url =
   "https://thehedgecollective.co.uk/perspectives/pakistan-administrative-geography-study";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";

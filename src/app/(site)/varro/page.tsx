@@ -7,7 +7,7 @@ import VarroIntelligenceSection from "@/components/varro/VarroIntelligenceSectio
 
 const title = "Varro | The Hedge Collective";
 const description =
-  "A passage through the unrecorded tides of the northern straits. Sovereign intelligence, awake when the country sleeps.";
+  "Explore emerging patterns and overlooked perspectives through AI-powered products that bring clarity to complex, evolving information landscapes.";
 const url = "https://thehedgecollective.co.uk/varro";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 

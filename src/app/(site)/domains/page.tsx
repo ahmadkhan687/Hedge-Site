@@ -3,7 +3,7 @@ import DomainsPageSection from "@/components/domains/DomainsPageSection";
 
 const title = "Domains | The Hedge Collective";
 const description =
-  "Three focus areas for brands and institutions: synthetic media and brand trust, coordinated online activity, and emerging digital risks.";
+  "Our focus areas for brands and institutions: Includes synthetic media , brand trust and emerging digital risks.";
 const url = "https://thehedgecollective.co.uk/domains";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 

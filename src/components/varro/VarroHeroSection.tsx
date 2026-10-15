@@ -34,7 +34,7 @@ export default function VarroHeroSection() {
 
         <div className="w-full overflow-hidden">
           <Image
-            src="/Varro/varo1.png"
+            src="/Varro/varo1.webp"
             alt="Data centre infrastructure with global network overlay"
             width={6136}
             height={1820}
@@ -124,7 +124,7 @@ export default function VarroHeroSection() {
         <div className="flex w-full max-w-[1568px] flex-col items-center gap-[62px]">
           <div className="w-full overflow-hidden rounded-xl">
             <Image
-              src="/Varro/varo1.png"
+              src="/Varro/varo1.webp"
               alt="Data centre infrastructure with global network overlay"
               width={6136}
               height={1820}

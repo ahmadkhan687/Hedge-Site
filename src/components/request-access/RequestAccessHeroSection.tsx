@@ -8,7 +8,7 @@ export default function RequestAccessHeroSection() {
         Bring the problem you can&apos;t say out loud.
       </p>
       <Image
-        src="/Domains/request1.png"
+        src="/Domains/request1.webp"
         alt="See for yourself. Bring the problem you can't say out loud."
         width={9525}
         height={4467}

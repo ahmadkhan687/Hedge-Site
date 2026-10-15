@@ -49,7 +49,7 @@ export default function SovereigntySection() {
             className={`block w-full overflow-hidden no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
             <Image
-              src="/Home/Home5.jpg"
+              src="/Home/Home5.webp"
               alt="Meeting room prepared for independent technology discussions"
               width={1376}
               height={768}
@@ -135,7 +135,7 @@ export default function SovereigntySection() {
             className={`relative block w-full overflow-hidden border-[3px] border-[#111] no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
             <Image
-              src="/Home/Home5.jpg"
+              src="/Home/Home5.webp"
               alt="Meeting room prepared for independent technology discussions"
               width={1376}
               height={768}

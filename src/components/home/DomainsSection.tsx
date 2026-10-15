@@ -89,7 +89,7 @@ export default function DomainsSection() {
           className={`order-2 block w-full overflow-hidden border border-[#111] bg-[#F4F0EA] no-underline transition-opacity hover:opacity-90 lg:order-3 ${linkFocus}`}
         >
           <Image
-            src="/Home/home4.png"
+            src="/Home/home4.webp"
             alt="Field kit with ruggedised hardware for digital risk work"
             width={6236}
             height={3144}
