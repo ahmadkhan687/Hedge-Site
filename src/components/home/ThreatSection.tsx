@@ -12,6 +12,7 @@ export default function ThreatSection() {
         aria-hidden="true"
         sizes="(max-width: 1024px) 100vw, 1200px"
         className="pointer-events-none hidden object-cover object-center opacity-20 invert mix-blend-multiply lg:block"
+        unoptimized
       />
 
       <div

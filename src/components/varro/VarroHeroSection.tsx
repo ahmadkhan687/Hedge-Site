@@ -34,12 +34,13 @@ export default function VarroHeroSection() {
 
         <div className="w-full overflow-hidden">
           <Image
-            src="/Varro/VARRO1.webp"
+            src="/Varro/varo1.png"
             alt="Data centre infrastructure with global network overlay"
-            width={1024}
-            height={303}
+            width={6136}
+            height={1820}
             className="h-auto w-full object-contain"
             priority
+            unoptimized
             sizes="(max-width: 1023px) 100vw, 0px"
           />
         </div>
@@ -123,12 +124,13 @@ export default function VarroHeroSection() {
         <div className="flex w-full max-w-[1568px] flex-col items-center gap-[62px]">
           <div className="w-full overflow-hidden rounded-xl">
             <Image
-              src="/Varro/VARRO1.webp"
+              src="/Varro/varo1.png"
               alt="Data centre infrastructure with global network overlay"
-              width={1024}
-              height={303}
+              width={6136}
+              height={1820}
               className="h-auto w-full object-contain"
               priority
+              unoptimized
               sizes="(max-width: 1568px) 100vw, 1568px"
             />
           </div>

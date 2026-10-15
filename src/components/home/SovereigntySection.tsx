@@ -49,12 +49,13 @@ export default function SovereigntySection() {
             className={`block w-full overflow-hidden no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
             <Image
-              src="/Home/HOME5-sovereignty.webp"
+              src="/Home/Home5.jpg"
               alt="Meeting room prepared for independent technology discussions"
-              width={1024}
-              height={571}
+              width={1376}
+              height={768}
               className="h-auto w-full object-contain"
               sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 48px), 0px"
+              unoptimized
             />
           </Link>
 
@@ -134,12 +135,13 @@ export default function SovereigntySection() {
             className={`relative block w-full overflow-hidden border-[3px] border-[#111] no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
             <Image
-              src="/Home/HOME5-sovereignty.webp"
+              src="/Home/Home5.jpg"
               alt="Meeting room prepared for independent technology discussions"
-              width={1024}
-              height={571}
+              width={1376}
+              height={768}
               className="h-auto w-full object-contain"
               sizes="(max-width: 1023px) 0px, (max-width: 1728px) calc(100vw - 140px), 1588px"
+              unoptimized
             />
             <div className="absolute inset-0 bg-black/25" />
 

@@ -13,12 +13,13 @@ export default function AboutStrategicIntentSection() {
       >
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
           <Image
-            src="/About/image3.webp"
+            src="/About/Artboard%203.png"
             alt=""
-            width={1024}
-            height={295}
+            width={1740}
+            height={501}
             className="h-full w-full object-contain opacity-40"
             sizes="(max-width: 1024px) 100vw, 1600px"
+            unoptimized
           />
         </div>
 

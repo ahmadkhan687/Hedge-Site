@@ -14,6 +14,34 @@ const bars = [
 const linkFocus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A02C]";
 
+function VarroImage({
+  className,
+  sizes,
+  priority = false,
+}: {
+  className?: string;
+  sizes: string;
+  priority?: boolean;
+}) {
+  return (
+    <div
+      className={`relative w-full overflow-hidden border border-white/20 ${className ?? ""}`}
+    >
+      <div className="relative h-[clamp(140px,24vh,240px)] w-full sm:h-[clamp(160px,26vh,280px)] lg:h-[clamp(200px,30vh,360px)] xl:h-auto xl:aspect-[6412/2424] xl:max-h-[min(40vh,480px)] 2xl:max-h-none">
+        <Image
+          src="/Home/home2.png"
+          alt="Aerial city view at dusk"
+          fill
+          className="object-cover object-center"
+          sizes={sizes}
+          unoptimized
+          priority={priority}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function DarkContainerSection() {
   return (
     <section className="w-full overflow-hidden bg-[#121416] text-white">
@@ -34,15 +62,11 @@ export default function DarkContainerSection() {
         <Link
           href="/varro"
           aria-label="Go to Varro"
-          className={`-mx-5 block w-[calc(100%+2.5rem)] overflow-hidden rounded-sm no-underline transition-opacity hover:opacity-90 sm:-mx-6 sm:w-[calc(100%+3rem)] ${linkFocus}`}
+          className={`-mx-5 block w-[calc(100%+2.5rem)] no-underline transition-opacity hover:opacity-90 sm:-mx-6 sm:w-[calc(100%+3rem)] ${linkFocus}`}
         >
-          <Image
-            src="/Home/varo-ops.webp"
-            alt="Varro operations console with multi-screen maps and feeds"
-            width={1024}
-            height={517}
-            className="h-auto w-full object-contain"
-            sizes="(max-width: 1023px) 100vw, 0px"
+          <VarroImage
+            className="rounded-sm border-white/10"
+            sizes="100vw"
             priority
           />
         </Link>
@@ -139,16 +163,9 @@ export default function DarkContainerSection() {
         <Link
           href="/varro"
           aria-label="Go to Varro"
-          className={`block w-full overflow-hidden border border-white/20 no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
+          className={`block w-full no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
         >
-          <Image
-            src="/Home/varo-ops.webp"
-            alt="Varro operations console with multi-screen maps and feeds"
-            width={1024}
-            height={517}
-            className="h-auto w-full object-contain"
-            sizes="(max-width: 1023px) 0px, (max-width: 1728px) calc(100vw - 140px), 1588px"
-          />
+          <VarroImage sizes="(max-width: 1728px) calc(100vw - 140px), 1588px" />
         </Link>
       </div>
     </section>

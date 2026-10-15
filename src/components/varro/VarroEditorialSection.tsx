@@ -5,14 +5,14 @@ import { SlideInLeft, WordReveal } from "@/components/ui/text-reveal";
 
 const metrics = [
   {
-    label: "Reports",
+    label: "Products",
     title: "Structured findings",
-    body: "Clear, structured reports for your team to review, with source references where available.",
+    body: "Clear, structured intelligence products that turn complex information into actionable insights, with source references where available.",
   },
   {
     label: "Access",
-    title: "Authorised users",
-    body: "Access is limited to authorised users, with controls set around how your team works.",
+    title: "Team Access Management",
+    body: "Manage platform access through flexible user permissions designed to support your organisation's workflows and collaboration."
   },
 ];
 
@@ -26,11 +26,12 @@ export default function VarroEditorialSection() {
         <div className="flex flex-col gap-6 lg:hidden">
           <div className="-mx-5 w-[calc(100%+2.5rem)]">
             <Image
-              src="/Varro/VARRO3.webp"
+              src="/Varro/varo3.png"
               alt="Daily verdict briefing with courtroom gavel"
-              width={1024}
-              height={682}
+              width={2932}
+              height={1964}
               className="block h-auto w-full object-contain"
+              unoptimized
               sizes="(max-width: 1023px) 100vw, 0px"
             />
           </div>
@@ -70,11 +71,12 @@ export default function VarroEditorialSection() {
         <div className="hidden grid-cols-2 items-start gap-12 lg:grid">
           <div className="w-full overflow-hidden">
             <Image
-              src="/Varro/VARRO3.webp"
+              src="/Varro/varo3.png"
               alt="Daily verdict briefing with courtroom gavel"
-              width={1024}
-              height={682}
+              width={2932}
+              height={1964}
               className="h-auto w-full object-contain"
+              unoptimized
               sizes="733px"
             />
           </div>
@@ -139,11 +141,7 @@ export default function VarroEditorialSection() {
             >
               <VarroMissionScreen className="min-h-[420px] shadow-[0_20px_50px_rgba(0,0,0,0.12)] lg:min-h-[480px]" />
             </Link>
-            <p className="hidden self-end text-right font-archivo-narrow text-xs font-normal uppercase leading-relaxed tracking-[1.8px] text-[#73706E] lg:block sm:text-sm">
-              Illustrative scenario. Real briefs carry no client mark
-              <br />
-              and name no source.
-            </p>
+           
           </div>
         </div>
       </div>

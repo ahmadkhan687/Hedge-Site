@@ -45,12 +45,12 @@ export default function OurApproachSection() {
         aria-hidden="true"
         sizes="(max-width: 1024px) 100vw, 1200px"
         className="pointer-events-none object-cover object-center opacity-20 invert mix-blend-multiply"
+        unoptimized
       />
 
       <div
         className={`${HOME_CONTENT_SHELL} relative z-10 grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[1fr_1.35fr] lg:gap-12`}
       >
-        {/* Header — always first */}
         <div className="min-w-0 space-y-3 lg:col-start-1 lg:row-start-1">
           <Link
             href="/sovereignty"
@@ -63,7 +63,6 @@ export default function OurApproachSection() {
             />
           </Link>
 
-          {/* Mobile: 4 equal bars · Desktop: existing tile widths */}
           <div className="flex items-center gap-[5px] lg:hidden" aria-hidden="true">
             <span className="h-[10px] w-9 bg-[#E83387]" />
             <span className="h-[10px] w-9 bg-[#F08A22]" />
@@ -81,29 +80,28 @@ export default function OurApproachSection() {
           </div>
         </div>
 
-        {/* Image — second on mobile, right column on desktop (fills row height) */}
         <FadeUp
           as="div"
           y={36}
           amount={0.2}
-          className="relative min-w-0 -mx-5 aspect-[1024/682] w-[calc(100%+2.5rem)] overflow-hidden border border-[#111] bg-[#111] sm:-mx-6 sm:w-[calc(100%+3rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:aspect-auto lg:h-full lg:min-h-[560px] lg:w-full"
+          className="relative min-w-0 -mx-5 w-[calc(100%+2.5rem)] overflow-hidden border border-[#111] bg-[#111] sm:-mx-6 sm:w-[calc(100%+3rem)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:h-full lg:min-h-[480px] lg:w-full"
         >
           <Link
             href="/sovereignty"
             aria-label="Go to Sovereignty"
-            className={`absolute inset-0 block no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
+            className={`relative block h-[clamp(220px,42vh,420px)] w-full no-underline transition-opacity hover:opacity-90 lg:absolute lg:inset-0 lg:h-full ${linkFocus}`}
           >
             <Image
-              src="/Home/HOME3-approach.webp"
-              alt="Analysis results overlaid on an operations control room"
+              src="/Home/home3.png"
+              alt="Data centre infrastructure with global network overlay"
               fill
               className="object-cover object-center"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, min(55vw, 900px)"
+              sizes="(max-width: 1024px) 100vw, min(55vw, 900px)"
+              unoptimized
             />
           </Link>
         </FadeUp>
 
-        {/* List — third on mobile, under header on desktop (not clickable) */}
         <div className="min-w-0 lg:col-start-1 lg:row-start-2">
           <div className="hidden h-1 w-full bg-[#111] lg:block" />
 

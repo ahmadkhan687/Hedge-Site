@@ -7,10 +7,10 @@ export default function OperatingModelSection() {
   return (
     <section
       id="operating-model"
-      className="overflow-hidden bg-[#F4F0EA] pb-10 sm:pb-10 lg:pb-12"
+      className="overflow-hidden bg-[#F4F0EA] pb-6 sm:pb-8 lg:pb-8 xl:pb-12"
     >
       <div className={HOME_CONTENT_SHELL}>
-        <div className="hidden border-t-[4.14px] border-[#111] pt-10 lg:block lg:pt-12">
+        <div className="hidden border-t-[4.14px] border-[#111] pt-6 lg:block lg:pt-8 xl:pt-12">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="font-inter text-sm font-extrabold uppercase leading-normal text-[#E83387] sm:text-base">
               Our Framework
@@ -18,25 +18,27 @@ export default function OperatingModelSection() {
             <OperatingModelColorBars />
           </div>
 
-          <p className="mt-6 max-w-full font-eb-garamond text-[clamp(1.2rem,4vw,2.07rem)] font-medium leading-[120%] text-[#111111] sm:mt-8">
+          <p className="mt-4 max-w-full font-eb-garamond text-[clamp(1.1rem,2.4vw,2.07rem)] font-medium leading-[120%] text-[#111111] sm:mt-5 xl:mt-8">
             One platform brings information, trends and emerging risks into a
             single view, so your team can see what is changing and why.
           </p>
         </div>
 
-        <div className="relative -mx-5 mt-0 w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:mx-0 lg:mt-10 lg:w-full lg:border lg:border-[#111]">
-          <Image
-            src="/Home/HOME1-port.webp"
-            alt="Aerial view of a coastal port and city"
-            width={1024}
-            height={576}
-            className="h-auto w-full object-contain"
-            sizes="100vw"
-            priority
-          />
+        <div className="relative -mx-5 mt-0 w-[calc(100%+2.5rem)] overflow-hidden border border-[#111] bg-[#F4F0EA] sm:-mx-8 sm:w-[calc(100%+4rem)] lg:mx-0 lg:mt-5 lg:w-full xl:mt-8 2xl:mt-10">
+          <div className="relative h-[clamp(160px,28vh,280px)] w-full lg:h-[clamp(200px,32vh,360px)] xl:h-auto xl:aspect-[6172/3112] xl:max-h-[min(42vh,520px)] 2xl:max-h-none">
+            <Image
+              src="/Home/home1.png"
+              alt="Aerial view of a coastal port and city"
+              fill
+              className="object-cover object-center"
+              sizes="(max-width: 1024px) 100vw, (max-width: 1728px) calc(100vw - 140px), 1588px"
+              unoptimized
+              priority
+            />
+          </div>
         </div>
 
-        <div className="mt-6 flex w-full justify-start sm:mt-8 sm:justify-end lg:mt-10">
+        <div className="mt-4 flex w-full justify-start sm:mt-5 sm:justify-end lg:mt-6 xl:mt-10">
           <TrackedLink
             href="/request-access"
             event="request_access_click"

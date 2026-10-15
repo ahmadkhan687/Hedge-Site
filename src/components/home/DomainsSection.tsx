@@ -30,6 +30,7 @@ export default function DomainsSection() {
         aria-hidden="true"
         sizes="(max-width: 1024px) 100vw, 1200px"
         className="pointer-events-none object-cover object-center opacity-20 invert mix-blend-multiply"
+        unoptimized
       />
 
       <div
@@ -88,12 +89,13 @@ export default function DomainsSection() {
           className={`order-2 block w-full overflow-hidden border border-[#111] bg-[#F4F0EA] no-underline transition-opacity hover:opacity-90 lg:order-3 ${linkFocus}`}
         >
           <Image
-            src="/Home/HOME4-kit.webp"
+            src="/Home/home4.png"
             alt="Field kit with ruggedised hardware for digital risk work"
-            width={1024}
-            height={429}
+            width={6236}
+            height={3144}
             className="h-auto w-full object-contain"
             sizes="(max-width: 1728px) 100vw, 1728px"
+            unoptimized
           />
         </Link>
 

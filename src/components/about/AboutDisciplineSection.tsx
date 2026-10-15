@@ -34,12 +34,13 @@ export default function AboutDisciplineSection() {
 
         <div className="w-full overflow-hidden lg:max-w-[704px]">
           <Image
-            src="/About/image2.webp"
+            src="/About/Artboard%202.png"
             alt="The Sovereign Stack display in an urban transit setting"
-            width={1024}
-            height={930}
+            width={704}
+            height={640}
             className="h-auto w-full object-contain"
             sizes="(max-width: 1024px) 100vw, 704px"
+            unoptimized
           />
         </div>
       </div>

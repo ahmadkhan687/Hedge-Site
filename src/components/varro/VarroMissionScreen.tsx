@@ -40,8 +40,8 @@ export default function VarroMissionScreen({
       )}
     >
       <div className="flex shrink-0 items-center justify-between bg-[#C6A02C] px-4 py-3 font-archivo-narrow text-[10px] font-normal uppercase tracking-[1.3px] sm:px-5">
-        <span className="text-[#111]">Daily findings . 06:00 .</span>
-        <span className="text-[#111]/70">Authorised only</span>
+      
+        
       </div>
 
       <div className="flex flex-1 flex-col gap-5 bg-[#F2F0EA] p-5 sm:gap-6 sm:p-6 lg:p-7">
