@@ -682,10 +682,7 @@ export default function PerspectivesBlogClient({
                   A nation that secures itself keeps its own counsel.
                 </p>
                 <p className="font-eb-garamond text-base font-normal leading-[1.6] opacity-70 sm:text-lg">
-                  Receive the monthly secure terminal briefs directly to your
-                  inbox. We analyze regional cyber activity, threat actor
-                  groups, and macro infrastructure vulnerabilities. No telemetry
-                  logging.
+                Explore the latest developments in artificial intelligence, from emerging technologies and industry trends to the ideas shaping its future. Read our latest perspectives on AI.
                 </p>
               </div>
 
