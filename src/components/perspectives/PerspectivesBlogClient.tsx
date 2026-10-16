@@ -383,9 +383,7 @@ export default function PerspectivesBlogClient({
         </div>
 
         <p className="w-full max-w-[720px] font-eb-garamond text-base font-normal leading-[1.5] text-[#6b665f] sm:text-xl lg:text-2xl">
-          We monitor global developments and cyber risks to identify emerging
-          trends, uncover connections, and deliver actionable insights. Explore
-          our latest reports.
+        Explore the latest developments in artificial intelligence, from emerging technologies and industry trends to the ideas shaping its future. Read our latest perspectives on AI.
         </p>
       </section>
 
