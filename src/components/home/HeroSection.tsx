@@ -5,11 +5,11 @@ import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
 
 export default function HeroSection() {
   return (
-    <section className="overflow-hidden bg-[#F4F0EA] pb-10 pt-8 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-0 xl:pb-20 2xl:pb-10">
+    <section className="overflow-hidden bg-[#F4F0EA] pb-10 pt-12 sm:pb-14 sm:pt-14 lg:pb-16 lg:pt-0 xl:pb-20 2xl:pb-10">
       <div
         className={`${HOME_CONTENT_SHELL} grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-8 xl:gap-10 2xl:grid-cols-[730px_auto] 2xl:gap-12`}
       >
-        <div className="relative z-10 max-w-[580px] lg:max-w-[480px] lg:pt-6 xl:max-w-[560px] 2xl:max-w-[730px] 2xl:pt-[126px]">
+        <div className="relative z-10 max-w-[580px] lg:max-w-[480px] lg:pt-6 xl:max-w-[560px] 2xl:max-w-[730px] 2xl:pt-8">
           <p className="font-archivo-narrow text-xs font-semibold uppercase leading-normal text-[#6B665F] sm:text-sm lg:text-base">
             Strategic insight. Advanced technology. Independent capability.
           </p>
