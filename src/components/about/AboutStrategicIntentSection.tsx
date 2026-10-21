@@ -19,7 +19,6 @@ export default function AboutStrategicIntentSection() {
             height={501}
             className="h-full w-full object-contain opacity-40"
             sizes="(max-width: 1024px) 100vw, 1600px"
-            unoptimized
           />
         </div>
 

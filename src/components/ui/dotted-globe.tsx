@@ -535,7 +535,7 @@ export default function DottedGlobe({
   useEffect(() => {
     const mask = buildMask();
     const isMobile = window.matchMedia("(max-width: 1023px)").matches;
-    S.current.dots = makeDots(isMobile ? 4000 : 8000, mask);
+    S.current.dots = makeDots(isMobile ? 3500 : 6000, mask);
   }, []);
 
   useEffect(() => {
@@ -553,7 +553,7 @@ export default function DottedGlobe({
     if (!canvas) return;
     const ctx = canvas.getContext("2d")!;
     let raf = 0;
-    let inView = true;
+    let inView = false;
 
     const AUTO_V = 0.0055;
     const DAMP = 0.905;
@@ -569,7 +569,7 @@ export default function DottedGlobe({
       }
       const now = performance.now() / 1000; // seconds
 
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       const lw = canvas.clientWidth, lh = canvas.clientHeight;
       const isMobile = window.innerWidth < 1024;
       const tw = Math.round(lw * dpr), th = Math.round(lh * dpr);
@@ -997,7 +997,6 @@ export default function DottedGlobe({
     );
     io.observe(canvas);
 
-    startLoop();
     return () => {
       inView = false;
       io.disconnect();

@@ -45,7 +45,7 @@ export default function OurApproachSection() {
         aria-hidden="true"
         sizes="(max-width: 1024px) 100vw, 1200px"
         className="pointer-events-none object-cover object-center opacity-20 invert mix-blend-multiply"
-        unoptimized
+        fetchPriority="low"
       />
 
       <div
@@ -97,7 +97,6 @@ export default function OurApproachSection() {
               fill
               className="object-cover object-center"
               sizes="(max-width: 1024px) 100vw, min(55vw, 900px)"
-              unoptimized
             />
           </Link>
         </FadeUp>

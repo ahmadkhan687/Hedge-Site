@@ -31,7 +31,6 @@ export default function VarroEditorialSection() {
               width={2932}
               height={1964}
               className="block h-auto w-full object-contain"
-              unoptimized
               sizes="(max-width: 1023px) 100vw, 0px"
             />
           </div>
@@ -76,7 +75,6 @@ export default function VarroEditorialSection() {
               width={2932}
               height={1964}
               className="h-auto w-full object-contain"
-              unoptimized
               sizes="733px"
             />
           </div>

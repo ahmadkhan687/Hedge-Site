@@ -10,7 +10,6 @@ export default function AboutDiagramImage() {
         height={901}
         className="h-auto w-full object-contain"
         sizes="(max-width: 1728px) 100vw, 1728px"
-        unoptimized
         priority
       />
     </section>

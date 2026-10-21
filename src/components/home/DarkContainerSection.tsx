@@ -17,11 +17,9 @@ const linkFocus =
 function VarroImage({
   className,
   sizes,
-  priority = false,
 }: {
   className?: string;
   sizes: string;
-  priority?: boolean;
 }) {
   return (
     <div
@@ -34,8 +32,6 @@ function VarroImage({
           fill
           className="object-cover object-center"
           sizes={sizes}
-          unoptimized
-          priority={priority}
         />
       </div>
     </div>
@@ -67,7 +63,6 @@ export default function DarkContainerSection() {
           <VarroImage
             className="rounded-sm border-white/10"
             sizes="100vw"
-            priority
           />
         </Link>
 

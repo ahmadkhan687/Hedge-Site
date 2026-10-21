@@ -40,7 +40,6 @@ export default function AboutDisciplineSection() {
             height={640}
             className="h-auto w-full object-contain"
             sizes="(max-width: 1024px) 100vw, 704px"
-            unoptimized
           />
         </div>
       </div>

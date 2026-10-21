@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import HeroSection from "@/components/home/HeroSection";
-import OperatingModelSection from "@/components/home/OperatingModelSection";
+import HomeSectionGate from "@/components/home/HomeSectionGate";
 
+const OperatingModelSection = dynamic(
+  () => import("@/components/home/OperatingModelSection"),
+);
 const ThreatSection = dynamic(() => import("@/components/home/ThreatSection"));
 const DarkContainerSection = dynamic(
   () => import("@/components/home/DarkContainerSection"),
@@ -35,27 +38,27 @@ export default function Home() {
     <main className="flex-1">
       <HeroSection />
       <OperatingModelSection />
-      <div className="scroll-section">
+      <HomeSectionGate>
         <ThreatSection />
-      </div>
-      <div className="scroll-section">
+      </HomeSectionGate>
+      <HomeSectionGate>
         <DarkContainerSection />
-      </div>
-      <div className="scroll-section">
+      </HomeSectionGate>
+      <HomeSectionGate>
         <OurApproachSection />
-      </div>
-      <div className="scroll-section">
+      </HomeSectionGate>
+      <HomeSectionGate>
         <MovingFlowingSection />
-      </div>
-      <div className="scroll-section">
+      </HomeSectionGate>
+      <HomeSectionGate>
         <DomainsSection />
-      </div>
-      <div className="scroll-section">
+      </HomeSectionGate>
+      <HomeSectionGate>
         <SovereigntySection />
-      </div>
-      <div className="scroll-section">
+      </HomeSectionGate>
+      <HomeSectionGate>
         <PerspectiveSection />
-      </div>
+      </HomeSectionGate>
     </main>
   );
 }

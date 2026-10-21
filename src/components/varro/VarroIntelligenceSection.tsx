@@ -89,7 +89,6 @@ export default function VarroIntelligenceSection() {
           width={5184}
           height={1800}
           className="h-auto w-full object-contain"
-          unoptimized
           sizes="(max-width: 1024px) 100vw, 1728px"
         />
       </VarroBannerScrollButton>
@@ -101,7 +100,6 @@ export default function VarroIntelligenceSection() {
           width={5184}
           height={1800}
           className="h-auto w-full object-contain"
-          unoptimized
           sizes="(max-width: 1728px) 100vw, 1728px"
         />
       </VarroBannerScrollButton>

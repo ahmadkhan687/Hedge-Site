@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import DottedGlobe, {
   type GlobePulseMarker,
 } from "@/components/ui/dotted-globe";
+import { deferNonCritical } from "@/lib/defer-non-critical";
 
 const REFRESH_MS = 360_000; // 6 minutes
 const NEW_HIGHLIGHT_MS = 90_000; // clear "new" after 90s even before next refresh
@@ -55,8 +56,11 @@ export default function HeroGlobe() {
   }, []);
 
   useEffect(() => {
+    if (!mounted) return;
+
     let cancelled = false;
     let inFlight = false;
+    let intervalId: number | undefined;
 
     async function load() {
       if (inFlight) return;
@@ -111,19 +115,23 @@ export default function HeroGlobe() {
       }
     }
 
-    void load();
-    const id = window.setInterval(() => {
+    const cancelDeferredLoad = deferNonCritical(() => {
+      if (cancelled) return;
       void load();
-    }, REFRESH_MS);
+      intervalId = window.setInterval(() => {
+        void load();
+      }, REFRESH_MS);
+    }, 2500);
 
     return () => {
       cancelled = true;
-      window.clearInterval(id);
+      cancelDeferredLoad();
+      if (intervalId !== undefined) window.clearInterval(intervalId);
       if (highlightTimerRef.current) {
         window.clearTimeout(highlightTimerRef.current);
       }
     };
-  }, []);
+  }, [mounted]);
 
   if (!mounted) {
     return <div className="absolute inset-0" aria-hidden="true" />;

@@ -10,7 +10,7 @@ import {
 } from "@/lib/cookie-consent";
 
 const btnBase =
-  "inline-flex w-full items-center justify-center rounded-[2px] px-5 py-3 font-archivo-narrow text-[13px] font-bold uppercase transition-opacity sm:w-auto sm:px-7 sm:py-3.5 sm:text-[15px]";
+  "inline-flex w-full items-center justify-center rounded-[2px] px-5 py-3 font-inter text-[13px] font-bold uppercase transition-opacity sm:w-auto sm:px-7 sm:py-3.5 sm:text-[15px]";
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -56,10 +56,10 @@ export default function CookieBanner() {
     >
       <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-5 px-4 py-5 sm:gap-6 sm:px-8 sm:py-6 md:px-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-16 lg:py-8 xl:px-[120px]">
         <div className="flex min-w-0 max-w-none flex-col gap-2 lg:max-w-[880px]">
-          <p className="font-archivo-narrow text-sm font-bold uppercase leading-snug text-[#FBFAF7] sm:text-base lg:text-lg lg:leading-normal">
+          <p className="font-inter text-sm font-bold uppercase leading-snug text-[#FBFAF7] sm:text-base lg:text-lg lg:leading-normal">
             Cookies on The Hedge Collective
           </p>
-          <p className="font-eb-garamond text-[15px] font-normal leading-[1.5] text-[#A09C95] sm:text-base lg:text-[17px]">
+          <p className="font-inter text-[15px] font-normal leading-[1.5] text-[#A09C95] sm:text-base lg:text-[17px]">
             We use cookies to give you the best online experience. Strictly
             necessary cookies are{" "}
             <span className="font-bold text-[#FBFAF7]">on</span> by default.
@@ -79,18 +79,18 @@ export default function CookieBanner() {
           {managing ? (
             <div className="mt-3 flex flex-col gap-3 border border-[#6B665F] bg-[#2E332E]/40 px-3 py-3 sm:mt-4 sm:gap-4 sm:px-4 sm:py-4">
               <div className="flex items-start justify-between gap-3 sm:gap-4">
-                <span className="min-w-0 font-eb-garamond text-sm leading-snug text-[#FBFAF7] sm:text-[15px]">
+                <span className="min-w-0 font-inter text-sm leading-snug text-[#FBFAF7] sm:text-[15px]">
                   <span className="font-bold">Strictly necessary</span>
                   <span className="mt-1 block text-[#A09C95]">
                     Required for core site functions and security. Always on.
                   </span>
                 </span>
-                <span className="shrink-0 pt-0.5 font-archivo-narrow text-[10px] font-bold uppercase text-[#C6A02C] sm:text-xs">
+                <span className="shrink-0 pt-0.5 font-inter text-[10px] font-bold uppercase text-[#C6A02C] sm:text-xs">
                   On
                 </span>
               </div>
               <label className="flex cursor-pointer items-start justify-between gap-3 sm:gap-4">
-                <span className="min-w-0 font-eb-garamond text-sm leading-snug text-[#FBFAF7] sm:text-[15px]">
+                <span className="min-w-0 font-inter text-sm leading-snug text-[#FBFAF7] sm:text-[15px]">
                   <span className="font-bold">Analytics</span>
                   <span className="mt-1 block text-[#A09C95]">
                     Helps us understand site use (Google Tag Manager). Off by

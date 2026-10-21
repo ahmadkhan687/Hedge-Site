@@ -14,7 +14,6 @@ export default function RequestAccessHeroSection() {
         height={4467}
         className="block h-auto w-full max-w-none object-contain"
         priority
-        unoptimized
         sizes="100vw"
       />
     </section>

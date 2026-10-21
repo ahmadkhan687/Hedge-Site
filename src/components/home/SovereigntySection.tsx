@@ -55,7 +55,6 @@ export default function SovereigntySection() {
               height={768}
               className="h-auto w-full object-contain"
               sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 48px), 0px"
-              unoptimized
             />
           </Link>
 
@@ -141,7 +140,6 @@ export default function SovereigntySection() {
               height={768}
               className="h-auto w-full object-contain"
               sizes="(max-width: 1023px) 0px, (max-width: 1728px) calc(100vw - 140px), 1588px"
-              unoptimized
             />
             <div className="absolute inset-0 bg-black/25" />
 

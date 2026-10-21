@@ -40,7 +40,6 @@ export default function VarroHeroSection() {
             height={1820}
             className="h-auto w-full object-contain"
             priority
-            unoptimized
             sizes="(max-width: 1023px) 100vw, 0px"
           />
         </div>
@@ -130,7 +129,6 @@ export default function VarroHeroSection() {
               height={1820}
               className="h-auto w-full object-contain"
               priority
-              unoptimized
               sizes="(max-width: 1568px) 100vw, 1568px"
             />
           </div>

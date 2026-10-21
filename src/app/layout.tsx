@@ -34,7 +34,7 @@ const ebGaramond = EB_Garamond({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
-  preload: true,
+  preload: false,
 });
 
 const archivoNarrow = Archivo_Narrow({

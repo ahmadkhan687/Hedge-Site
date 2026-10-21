@@ -32,8 +32,6 @@ export default function OperatingModelSection() {
               fill
               className="object-cover object-center"
               sizes="(max-width: 1024px) 100vw, (max-width: 1728px) calc(100vw - 140px), 1588px"
-              unoptimized
-              priority
             />
           </div>
         </div>
