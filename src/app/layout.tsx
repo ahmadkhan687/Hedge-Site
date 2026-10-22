@@ -6,11 +6,18 @@ import {
   Inter,
   Schibsted_Grotesk,
 } from "next/font/google";
+import Script from "next/script";
 import ConsentGtm from "@/components/cookies/ConsentGtm";
 import CookieBanner from "@/components/cookies/CookieBanner";
+import { COOKIE_CONSENT_KEY } from "@/lib/cookie-consent";
 import "./globals.css";
 
-
+const cookieConsentVisibilityScript = `try {
+  const consent = JSON.parse(localStorage.getItem("${COOKIE_CONSENT_KEY}") || "null");
+  if (consent && consent.decided === true) {
+    document.documentElement.dataset.cookieConsent = "decided";
+  }
+} catch {}`;
 
 const inter = Inter({
   variable: "--font-inter",
@@ -34,7 +41,7 @@ const ebGaramond = EB_Garamond({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
-  preload: false,
+  preload: true,
 });
 
 const archivoNarrow = Archivo_Narrow({
@@ -125,7 +132,11 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${barlowCondensed.variable} ${ebGaramond.variable} ${archivoNarrow.variable} ${schibstedGrotesk.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <Script id="cookie-consent-visibility" strategy="beforeInteractive">
+        {cookieConsentVisibilityScript}
+      </Script>
       {gtmId ? <ConsentGtm gtmId={gtmId} /> : null}
       <body className="flex min-h-full flex-col overflow-x-clip bg-[#F4F0EA] text-black">
         {children}

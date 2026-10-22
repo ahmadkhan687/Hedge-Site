@@ -13,7 +13,7 @@ const btnBase =
   "inline-flex w-full items-center justify-center rounded-[2px] px-5 py-3 font-inter text-[13px] font-bold uppercase transition-opacity sm:w-auto sm:px-7 sm:py-3.5 sm:text-[15px]";
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [managing, setManaging] = useState(false);
   const [analyticsOn, setAnalyticsOn] = useState(false);
 
@@ -52,7 +52,7 @@ export default function CookieBanner() {
     <div
       role="dialog"
       aria-label="Cookie preferences"
-      className="fixed inset-x-0 bottom-0 z-[100] max-h-[min(85dvh,100%)] overflow-y-auto border-t border-[#2E332E] bg-[#1E2124] pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(0,0,0,0.35)]"
+      className="cookie-consent-banner fixed inset-x-0 bottom-0 z-[100] max-h-[min(85dvh,100%)] overflow-y-auto border-t border-[#2E332E] bg-[#1E2124] pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(0,0,0,0.35)]"
     >
       <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-5 px-4 py-5 sm:gap-6 sm:px-8 sm:py-6 md:px-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-16 lg:py-8 xl:px-[120px]">
         <div className="flex min-w-0 max-w-none flex-col gap-2 lg:max-w-[880px]">
