@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
 import { WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const bars = [
   { width: 65, color: "#E83387" },
@@ -26,7 +26,8 @@ function VarroImage({
       className={`relative w-full overflow-hidden border border-white/20 ${className ?? ""}`}
     >
       <div className="relative h-[clamp(140px,24vh,240px)] w-full sm:h-[clamp(160px,26vh,280px)] lg:h-[clamp(200px,30vh,360px)] xl:h-auto xl:aspect-[6412/2424] xl:max-h-[min(40vh,480px)] 2xl:max-h-none">
-        <Image
+        <MobileOptimizedImage
+          mobileMaxWidth={2048}
           src="/Home/home2.webp"
           alt="Aerial city view at dusk"
           fill

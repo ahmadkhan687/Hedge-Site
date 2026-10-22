@@ -1,9 +1,10 @@
-import Image from "next/image";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function AboutDiagramImage() {
   return (
     <section className="w-full overflow-hidden bg-[#F4F0EA]">
-      <Image
+      <MobileOptimizedImage
+        mobileMaxWidth={1600}
         src="/About/Artboard%201.webp"
         alt="Conference room overlooking the city"
         width={1728}

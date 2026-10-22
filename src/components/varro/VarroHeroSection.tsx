@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FadeUp, WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function VarroHeroSection() {
   return (
@@ -33,7 +33,8 @@ export default function VarroHeroSection() {
         <div className="h-px w-full bg-[#D9D7D2]" />
 
         <div className="w-full overflow-hidden">
-          <Image
+          <MobileOptimizedImage
+            mobileMaxWidth={2048}
             src="/Varro/varo1.webp"
             alt="Data centre infrastructure with global network overlay"
             width={6136}
@@ -122,7 +123,8 @@ export default function VarroHeroSection() {
       <section className="hidden flex-col items-center bg-[#F5F0E8] pb-[19px] pt-[53px] lg:flex lg:gap-16 lg:px-20">
         <div className="flex w-full max-w-[1568px] flex-col items-center gap-[62px]">
           <div className="w-full overflow-hidden rounded-xl">
-            <Image
+            <MobileOptimizedImage
+              mobileMaxWidth={2048}
               src="/Varro/varo1.webp"
               alt="Data centre infrastructure with global network overlay"
               width={6136}

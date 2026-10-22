@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function AboutDisciplineSection() {
   return (
@@ -33,7 +33,8 @@ export default function AboutDisciplineSection() {
         </div>
 
         <div className="w-full overflow-hidden lg:max-w-[704px]">
-          <Image
+          <MobileOptimizedImage
+            mobileMaxWidth={640}
             src="/About/Artboard%202.webp"
             alt="The Sovereign Stack display in an urban transit setting"
             width={704}

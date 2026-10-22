@@ -1,10 +1,11 @@
-import Image from "next/image";
 import { WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function VarroCtaSection() {
   return (
     <section className="relative overflow-hidden">
-      <Image
+      <MobileOptimizedImage
+        mobileMaxWidth={1280}
         src="/Varro/before footer.webp"
         alt=""
         width={1400}

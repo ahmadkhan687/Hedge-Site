@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import VarroMissionScreen from "@/components/varro/VarroMissionScreen";
 import { SlideInLeft, WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const metrics = [
   {
@@ -25,7 +25,8 @@ export default function VarroEditorialSection() {
       <div className="mx-auto flex w-full max-w-[1568px] flex-col gap-12 lg:gap-24">
         <div className="flex flex-col gap-6 lg:hidden">
           <div className="-mx-5 w-[calc(100%+2.5rem)]">
-            <Image
+            <MobileOptimizedImage
+              mobileMaxWidth={2048}
               src="/Varro/varo3.webp"
               alt="Daily verdict briefing with courtroom gavel"
               width={2932}
@@ -69,7 +70,8 @@ export default function VarroEditorialSection() {
 
         <div className="hidden grid-cols-2 items-start gap-12 lg:grid">
           <div className="w-full overflow-hidden">
-            <Image
+            <MobileOptimizedImage
+              mobileMaxWidth={2048}
               src="/Varro/varo3.webp"
               alt="Daily verdict briefing with courtroom gavel"
               width={2932}

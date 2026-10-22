@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
 import { FadeUp, HoverShrink, WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const linkFocus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A02C]";
@@ -38,7 +38,8 @@ const desktopTiles = [
 export default function OurApproachSection() {
   return (
     <section className="relative w-full overflow-hidden bg-[#F4F0EA] py-10 sm:py-12 lg:py-16">
-      <Image
+      <MobileOptimizedImage
+        mobileMaxWidth={960}
         src="/Home/world-map.webp"
         alt=""
         fill
@@ -91,7 +92,8 @@ export default function OurApproachSection() {
             aria-label="Go to Sovereignty"
             className={`relative block h-[clamp(220px,42vh,420px)] w-full no-underline transition-opacity hover:opacity-90 lg:absolute lg:inset-0 lg:h-full ${linkFocus}`}
           >
-            <Image
+            <MobileOptimizedImage
+            mobileMaxWidth={2048}
               src="/Home/home3.webp"
               alt="Data centre infrastructure with global network overlay"
               fill

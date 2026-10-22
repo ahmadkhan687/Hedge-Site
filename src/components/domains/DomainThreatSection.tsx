@@ -1,5 +1,5 @@
-import Image from "next/image";
 import DomainsCaseFile from "@/components/domains/DomainsCaseFile";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 type Column = {
   label: string;
@@ -85,7 +85,8 @@ export default function DomainThreatSection({
             hideImageOnMobile ? "hidden lg:block" : ""
           }`}
         >
-          <Image
+          <MobileOptimizedImage
+            mobileMaxWidth={imageWidth}
             src={imageSrc}
             alt={imageAlt}
             width={imageWidth}
@@ -110,7 +111,8 @@ export default function DomainThreatSection({
 
             {mobileCaseFollowImage ? (
               <div className="mt-6 -mx-5 w-[calc(100%+2.5rem)] overflow-hidden sm:-mx-8 sm:w-[calc(100%+4rem)] lg:hidden">
-                <Image
+                <MobileOptimizedImage
+                  mobileMaxWidth={imageWidth}
                   src={mobileCaseFollowImage}
                   alt={imageAlt}
                   width={imageWidth}

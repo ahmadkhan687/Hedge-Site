@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
 import { HoverScale, WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const desktopTiles = [
   { width: 19, color: "#E83387" },
@@ -23,7 +23,8 @@ const linkFocus =
 export default function DomainsSection() {
   return (
     <section className="relative w-full overflow-hidden bg-[#F4F0EA] py-10 lg:py-14">
-      <Image
+      <MobileOptimizedImage
+        mobileMaxWidth={960}
         src="/Home/world-map.webp"
         alt=""
         fill
@@ -88,7 +89,8 @@ export default function DomainsSection() {
           aria-label="Go to Domains"
           className={`order-2 block w-full overflow-hidden border border-[#111] bg-[#F4F0EA] no-underline transition-opacity hover:opacity-90 lg:order-3 ${linkFocus}`}
         >
-          <Image
+          <MobileOptimizedImage
+            mobileMaxWidth={2048}
             src="/Home/home4.webp"
             alt="Field kit with ruggedised hardware for digital risk work"
             width={6236}

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function AboutStrategicIntentSection() {
   return (
@@ -12,7 +12,8 @@ export default function AboutStrategicIntentSection() {
         className="relative flex min-h-[400px] items-center justify-center px-5 py-20 text-inherit no-underline transition-opacity hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C] sm:px-8 lg:min-h-[501px] lg:px-[120px]"
       >
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <Image
+          <MobileOptimizedImage
+            mobileMaxWidth={1740}
             src="/About/Artboard%203.webp"
             alt=""
             width={1740}

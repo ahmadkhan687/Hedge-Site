@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { CharReveal, FadeUp } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function DomainsHeroSection() {
   return (
@@ -8,7 +8,8 @@ export default function DomainsHeroSection() {
       className="relative flex items-center justify-center overflow-hidden px-5 py-24 sm:px-8 lg:px-[120px] lg:py-[160px] scroll-mt-24"
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Image
+        <MobileOptimizedImage
+          mobileMaxWidth={1600}
           src="/Domains/Hero.webp"
           alt=""
           fill

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const features = [
   "Model-agnostic by design.",
@@ -26,7 +26,7 @@ export default function SovereigntyJurisdictionSection() {
         </div>
 
         <div className="w-full overflow-hidden">
-          <Image
+          <MobileOptimizedImage
             src="/Sovereignity/sov1.webp"
             alt="Secure entrance set into a concrete facade"
             width={1024}
@@ -98,7 +98,7 @@ export default function SovereigntyJurisdictionSection() {
       <div className="mx-auto hidden w-full max-w-[1488px] grid-cols-2 gap-16 lg:grid">
         <div className="flex flex-col gap-8">
           <div className="w-full max-w-[642px] overflow-hidden">
-            <Image
+            <MobileOptimizedImage
               src="/Sovereignity/sov1.webp"
               alt="Secure entrance set into a concrete facade"
               width={1024}

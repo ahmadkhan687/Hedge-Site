@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import VarroBannerScrollButton from "@/components/varro/VarroBannerScrollButton";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const faculties = [
   {
@@ -83,7 +83,8 @@ export default function VarroIntelligenceSection() {
       </div>
 
       <VarroBannerScrollButton className="relative mt-6 block w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 sm:mt-16 lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C]">
-        <Image
+        <MobileOptimizedImage
+          mobileMaxWidth={2048}
           src="/Varro/varo2.webp"
           alt="Varro targeting interface visual"
           width={5184}
@@ -94,7 +95,8 @@ export default function VarroIntelligenceSection() {
       </VarroBannerScrollButton>
 
       <VarroBannerScrollButton className="relative mt-20 hidden w-full cursor-pointer overflow-hidden border-0 bg-transparent p-0 lg:block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#C6A02C]">
-        <Image
+        <MobileOptimizedImage
+          mobileMaxWidth={2048}
           src="/Varro/varo2.webp"
           alt="Varro targeting interface visual"
           width={5184}

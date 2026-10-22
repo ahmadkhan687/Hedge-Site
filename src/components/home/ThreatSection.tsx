@@ -1,11 +1,12 @@
-import Image from "next/image";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
 import { FadeUp, WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function ThreatSection() {
   return (
     <section id="threat" className="relative overflow-hidden bg-[#F4F0EA]">
-      <Image
+      <MobileOptimizedImage
+        mobileMaxWidth={960}
         src="/Home/world-map.webp"
         alt=""
         fill

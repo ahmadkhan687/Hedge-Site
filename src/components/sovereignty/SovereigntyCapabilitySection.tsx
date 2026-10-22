@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FadeUp, WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const linkFocus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A02C]";
@@ -36,7 +36,7 @@ export default function SovereigntyCapabilitySection() {
         </div>
 
         <div className="w-full overflow-hidden">
-          <Image
+          <MobileOptimizedImage
             src="/Sovereignity/sov2.webp"
             alt="Technical workstation with systems documentation and monitoring"
             width={1024}

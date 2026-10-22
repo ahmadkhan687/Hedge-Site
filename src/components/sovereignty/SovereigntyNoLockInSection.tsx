@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { WordReveal } from "@/components/ui/text-reveal";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const linkFocus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C6A02C]";
@@ -47,7 +47,7 @@ export default function SovereigntyNoLockInSection() {
         </div>
 
         <div className="w-full overflow-hidden">
-          <Image
+          <MobileOptimizedImage
             src="/Sovereignity/so3.webp"
             alt="Concrete building facade with recessed openings"
             width={1024}
@@ -116,7 +116,7 @@ export default function SovereigntyNoLockInSection() {
           </div>
 
           <div className="w-full overflow-hidden">
-            <Image
+            <MobileOptimizedImage
               src="/Sovereignity/so3.webp"
               alt="Concrete building facade with recessed openings"
               width={1024}

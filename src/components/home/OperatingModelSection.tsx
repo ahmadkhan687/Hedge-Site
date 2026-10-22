@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import OperatingModelColorBars from "@/components/home/OperatingModelColorBars";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function OperatingModelSection() {
   return (
@@ -26,7 +26,8 @@ export default function OperatingModelSection() {
 
         <div className="relative -mx-5 mt-0 w-[calc(100%+2.5rem)] overflow-hidden border border-[#111] bg-[#F4F0EA] sm:-mx-8 sm:w-[calc(100%+4rem)] lg:mx-0 lg:mt-5 lg:w-full xl:mt-8 2xl:mt-10">
           <div className="relative h-[clamp(160px,28vh,280px)] w-full lg:h-[clamp(200px,32vh,360px)] xl:h-auto xl:aspect-[6172/3112] xl:max-h-[min(42vh,520px)] 2xl:max-h-none">
-            <Image
+            <MobileOptimizedImage
+              mobileMaxWidth={2048}
               src="/Home/home1.webp"
               alt="Aerial view of a coastal port and city"
               fill

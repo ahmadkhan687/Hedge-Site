@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 export default function RequestAccessHeroSection() {
   return (
@@ -7,7 +7,8 @@ export default function RequestAccessHeroSection() {
       <p className="sr-only">
         Bring the problem you can&apos;t say out loud.
       </p>
-      <Image
+      <MobileOptimizedImage
+        mobileMaxWidth={2048}
         src="/Domains/request1.webp"
         alt="See for yourself. Bring the problem you can't say out loud."
         width={9525}

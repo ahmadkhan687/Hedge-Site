@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 
 const scales = [
   {
@@ -29,7 +29,7 @@ export default function DomainsScaleSection() {
         </h2>
 
         <div className="w-full overflow-hidden">
-          <Image
+          <MobileOptimizedImage
             src="/Domains/D5.webp"
             alt="Office buildings under a dark sky with lit interiors"
             width={1024}

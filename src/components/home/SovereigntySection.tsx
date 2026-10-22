@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 import { WordReveal } from "@/components/ui/text-reveal";
 
 const desktopTiles = [
@@ -48,7 +48,7 @@ export default function SovereigntySection() {
             aria-label="Go to Sovereignty"
             className={`block w-full overflow-hidden no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
-            <Image
+            <MobileOptimizedImage
               src="/Home/Home5.webp"
               alt="Meeting room prepared for independent technology discussions"
               width={1376}
@@ -133,7 +133,7 @@ export default function SovereigntySection() {
             aria-label="Go to Sovereignty"
             className={`relative block w-full overflow-hidden border-[3px] border-[#111] no-underline transition-opacity hover:opacity-90 ${linkFocus}`}
           >
-            <Image
+            <MobileOptimizedImage
               src="/Home/Home5.webp"
               alt="Meeting room prepared for independent technology discussions"
               width={1376}
