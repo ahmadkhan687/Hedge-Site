@@ -9,13 +9,14 @@ export default function DomainsHeroSection() {
     >
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <MobileOptimizedImage
-          mobileMaxWidth={1600}
+          mobileMaxWidth={960}
           src="/Domains/Hero.webp"
           alt=""
           fill
           className="object-cover object-bottom opacity-60"
           sizes="(max-width: 1024px) 100vw, 1600px"
-          priority
+          loading="eager"
+          fetchPriority="low"
         />
       </div>
 
@@ -27,7 +28,7 @@ export default function DomainsHeroSection() {
         <CharReveal
           as="h1"
           blur
-          className="w-full font-eb-garamond text-[clamp(2.75rem,8vw,120px)] font-medium leading-[0.9] text-[#111]"
+          className="mobile-static-reveal w-full font-eb-garamond text-[clamp(2.75rem,8vw,120px)] font-medium leading-[0.9] text-[#111]"
           segments={[
             {
               text: "Three focus areas.",
@@ -39,7 +40,7 @@ export default function DomainsHeroSection() {
 
         <FadeUp
           as="p"
-          className="max-w-[851px] font-inter text-lg font-normal leading-[1.6] text-[#6B665F] sm:text-[22px]"
+          className="mobile-static-reveal max-w-[851px] font-inter text-lg font-normal leading-[1.6] text-[#6B665F] sm:text-[22px]"
           delay={0.3}
         >
           Helping organizations navigate an increasingly connected world with

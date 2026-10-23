@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 import {
   ARTICLE_CATEGORIES,
   coverImageAlt,
@@ -23,6 +23,7 @@ const TELEMETRY_COLORS = [
 /** Page 1: 1 featured + up to 6 grid cards. Later pages: 6 grid cards each. */
 const PAGE_1_SIZE = 7;
 const PAGE_SIZE = 6;
+const MOBILE_GRID_LIMIT = 5;
 
 function getTotalPages(count: number): number {
   if (count === 0) return 0;
@@ -234,6 +235,7 @@ export default function PerspectivesBlogClient({
   >("idle");
   const [subscribeMessage, setSubscribeMessage] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [showAllMobileCards, setShowAllMobileCards] = useState(false);
   const listingTopRef = useRef<HTMLElement>(null);
 
   // Fetch after first paint so hero can show immediately
@@ -283,9 +285,11 @@ export default function PerspectivesBlogClient({
 
   useEffect(() => {
     setCurrentPage(1);
+    setShowAllMobileCards(false);
   }, [activeFilter, query]);
 
   useEffect(() => {
+    setShowAllMobileCards(false);
     if (currentPage !== safePage) {
       setCurrentPage(safePage);
     }
@@ -499,16 +503,18 @@ export default function PerspectivesBlogClient({
                   <div className="relative h-[200px] w-full shrink-0 sm:h-[280px] md:h-full md:w-[52%] lg:w-[55%] xl:w-[58%]">
                     {featured.cover_image_url ? (
                       <div className="relative h-full w-full">
-                        <Image
+                        <MobileOptimizedImage
                           src={featured.cover_image_url}
                           alt={coverImageAlt(featured)}
-                          fill
+                          width={1200}
+                          height={750}
                           priority
+                          mobileMaxWidth={2048}
                           sizes="(max-width: 768px) 100vw, 55vw"
+                          className="absolute inset-0 size-full object-cover"
                           unoptimized={featured.cover_image_url.includes(
                             "supabase.co",
                           )}
-                          className="object-cover"
                         />
                         <div className="absolute inset-0 bg-[rgba(17,19,21,0.2)] mix-blend-multiply" />
                       </div>
@@ -582,7 +588,7 @@ export default function PerspectivesBlogClient({
 
             {grid.length > 0 ? (
               <div className="grid w-full grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                {grid.map((article) => {
+                {grid.map((article, index) => {
                   const footerTime = article.reading_time_minutes
                     ? `${article.reading_time_minutes} MIN READ`
                     : null;
@@ -594,17 +600,26 @@ export default function PerspectivesBlogClient({
                     <Link
                       key={article.id}
                       href={`/perspectives/${article.slug}`}
-                      className="group relative flex min-h-0 flex-col overflow-hidden border border-[#1e2124] no-underline sm:min-h-[480px] lg:min-h-[560px]"
+                      className={`group relative flex min-h-0 flex-col overflow-hidden border border-[#1e2124] no-underline sm:min-h-[480px] lg:min-h-[560px] ${
+                        featured &&
+                        index >= MOBILE_GRID_LIMIT &&
+                        !showAllMobileCards
+                          ? "hidden lg:flex"
+                          : ""
+                      }`}
                     >
                       <div className="relative aspect-[16/10] w-full sm:aspect-auto sm:h-[200px] lg:h-[240px]">
                         {article.cover_image_url ? (
                           <div className="relative h-full w-full">
-                            <Image
+                            <MobileOptimizedImage
                               src={article.cover_image_url}
                               alt={coverImageAlt(article)}
-                              fill
+                              width={1200}
+                              height={750}
+                              loading="lazy"
+                              mobileMaxWidth={2048}
                               sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                              className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                               unoptimized={article.cover_image_url.includes(
                                 "supabase.co",
                               )}
@@ -655,6 +670,17 @@ export default function PerspectivesBlogClient({
                     : "No published perspectives yet."}
               </p>
             )}
+
+            {featured && grid.length > MOBILE_GRID_LIMIT ? (
+              <button
+                type="button"
+                aria-expanded={showAllMobileCards}
+                onClick={() => setShowAllMobileCards((showAll) => !showAll)}
+                className="inline-flex min-h-11 items-center justify-center border border-[#111] px-5 py-3 font-inter text-xs font-extrabold uppercase tracking-[0.04em] text-[#111] lg:hidden"
+              >
+                {showAllMobileCards ? "Show fewer articles" : "Load more articles"}
+              </button>
+            ) : null}
 
             <PaginationControls
               page={safePage}

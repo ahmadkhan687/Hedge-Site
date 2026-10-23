@@ -6,7 +6,7 @@ export default function AboutHeroSection() {
       <div className="flex w-full max-w-[1488px] flex-col items-center gap-6">
         <FadeUp
           as="p"
-          className="font-inter text-sm font-medium uppercase text-[#C6A02C]"
+          className="mobile-static-reveal font-inter text-sm font-medium uppercase text-[#C6A02C]"
         >
           About
         </FadeUp>
@@ -14,7 +14,7 @@ export default function AboutHeroSection() {
         <CharReveal
           as="h1"
           blur
-          className="w-full max-w-[1488px] font-eb-garamond text-[clamp(1.75rem,4.2vw,72px)] font-medium leading-[1.15] text-[#111] lg:whitespace-nowrap"
+          className="mobile-static-reveal w-full max-w-[1488px] font-eb-garamond text-[clamp(1.75rem,4.2vw,72px)] font-medium leading-[1.15] text-[#111] lg:whitespace-nowrap"
           segments={[
             {
               text: "Built to Perform. Designed to Endure.",
@@ -25,7 +25,7 @@ export default function AboutHeroSection() {
 
       <FadeUp
         as="p"
-        className="w-full max-w-[960px] font-inter text-lg font-normal leading-[1.7] text-[#111]/70"
+        className="mobile-static-reveal w-full max-w-[960px] font-inter text-lg font-normal leading-[1.7] text-[#111]/70"
         delay={0.35}
       >
         The Hedge Collective develops advanced technology solutions for

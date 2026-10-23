@@ -1,4 +1,4 @@
-import Image from "next/image";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 import { ARTICLE_LINK_STYLES, toDisplayHtml } from "@/lib/rich-text";
 import type { ArticleBlock, ListItem } from "@/lib/articles";
 
@@ -112,12 +112,15 @@ export default function ArticleBody({ blocks }: ArticleBodyProps) {
           return (
             <figure key={block.id} className="my-2 flex flex-col gap-3">
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#111]/5">
-                <Image
+                <MobileOptimizedImage
                   src={block.url}
                   alt={block.alt || ""}
-                  fill
-                  className="object-cover"
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover"
                   sizes="(max-width: 900px) 100vw, 900px"
+                  mobileMaxWidth={2048}
                   unoptimized={block.url.includes("supabase.co")}
                 />
               </div>

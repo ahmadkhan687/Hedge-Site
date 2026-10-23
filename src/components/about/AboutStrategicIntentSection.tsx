@@ -13,7 +13,7 @@ export default function AboutStrategicIntentSection() {
       >
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
           <MobileOptimizedImage
-            mobileMaxWidth={1740}
+            mobileMaxWidth={960}
             src="/About/Artboard%203.webp"
             alt=""
             width={1740}

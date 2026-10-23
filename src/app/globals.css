@@ -33,6 +33,15 @@ body {
   font-family: var(--font-inter), sans-serif;
 }
 
+@media (max-width: 1023px) {
+  .mobile-static-reveal,
+  .mobile-static-reveal * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
 html[data-cookie-consent="decided"] .cookie-consent-banner {
   display: none;
 }

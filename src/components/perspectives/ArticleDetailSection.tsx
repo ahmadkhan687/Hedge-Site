@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import ArticleBody from "@/components/perspectives/ArticleBody";
 import ArticleReadProgress from "@/components/perspectives/ArticleReadProgress";
+import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 import { formatArticleDate, coverImageAlt, type Article } from "@/lib/articles";
 
 type ArticleDetailSectionProps = {
@@ -45,13 +45,15 @@ export default function ArticleDetailSection({
 
             {article.cover_image_url && (
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#111]/8">
-                <Image
+                <MobileOptimizedImage
                   src={article.cover_image_url}
                   alt={coverImageAlt(article)}
-                  fill
-                  className="object-cover"
+                  width={1200}
+                  height={675}
+                  className="absolute inset-0 size-full object-cover"
                   sizes="(max-width: 900px) 100vw, 860px"
                   priority
+                  mobileMaxWidth={2048}
                   unoptimized={article.cover_image_url.includes("supabase.co")}
                 />
               </div>
@@ -78,12 +80,15 @@ export default function ArticleDetailSection({
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111]/8">
                     {item.cover_image_url ? (
-                      <Image
+                      <MobileOptimizedImage
                         src={item.cover_image_url}
                         alt={coverImageAlt(item)}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        width={1200}
+                        height={750}
+                        loading="lazy"
+                        className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                         sizes="(max-width: 768px) 100vw, 33vw"
+                        mobileMaxWidth={2048}
                         unoptimized={item.cover_image_url.includes(
                           "supabase.co",
                         )}
