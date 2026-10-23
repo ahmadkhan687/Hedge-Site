@@ -134,11 +134,13 @@ export default function RootLayout({
       className={`${inter.variable} ${barlowCondensed.variable} ${ebGaramond.variable} ${archivoNarrow.variable} ${schibstedGrotesk.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <Script id="cookie-consent-visibility" strategy="beforeInteractive">
-        {cookieConsentVisibilityScript}
-      </Script>
-      {gtmId ? <ConsentGtm gtmId={gtmId} /> : null}
+      <head>
+        <Script id="cookie-consent-visibility" strategy="beforeInteractive">
+          {cookieConsentVisibilityScript}
+        </Script>
+      </head>
       <body className="flex min-h-full flex-col overflow-x-clip bg-[#F4F0EA] text-black">
+        {gtmId ? <ConsentGtm gtmId={gtmId} /> : null}
         {children}
         <CookieBanner />
       </body>
