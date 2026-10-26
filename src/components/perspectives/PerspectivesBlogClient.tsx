@@ -509,7 +509,8 @@ export default function PerspectivesBlogClient({
                           width={1200}
                           height={750}
                           priority
-                          mobileMaxWidth={2048}
+                          mobileMaxWidth={1280}
+                          preloadMobile
                           sizes="(max-width: 768px) 100vw, 55vw"
                           className="absolute inset-0 size-full object-cover"
                           unoptimized={featured.cover_image_url.includes(

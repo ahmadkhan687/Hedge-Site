@@ -7,6 +7,8 @@ const description =
 const url = "https://thehedgecollective.co.uk/perspectives";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = {
   title,
   description,

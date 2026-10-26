@@ -8,6 +8,7 @@ const SUPABASE_PUBLIC_IMAGE_PATH = "/storage/v1/object/public/";
 type MobileOptimizedImageProps = Omit<ImageProps, "src"> & {
   src: string;
   mobileMaxWidth?: number;
+  preloadMobile?: boolean;
 };
 
 function getSupabaseMobileSrcSet(src: string, maxWidth: number) {
@@ -35,7 +36,7 @@ function getSupabaseMobileSrcSet(src: string, maxWidth: number) {
       const transformedUrl = new URL(url);
       transformedUrl.pathname = renderPath;
       transformedUrl.searchParams.set("width", String(width));
-      transformedUrl.searchParams.set("quality", "100");
+      transformedUrl.searchParams.set("quality", "80");
       transformedUrl.searchParams.set("resize", "contain");
       return `${transformedUrl.toString()} ${width}w`;
     })
@@ -45,6 +46,7 @@ function getSupabaseMobileSrcSet(src: string, maxWidth: number) {
 export default function MobileOptimizedImage({
   src,
   mobileMaxWidth,
+  preloadMobile = false,
   ...imageProps
 }: MobileOptimizedImageProps) {
   const maxWidth =
@@ -71,6 +73,17 @@ export default function MobileOptimizedImage({
 
   return (
     <picture className="block">
+      {preloadMobile && imageProps.priority && supabaseSrcSet ? (
+        <link
+          rel="preload"
+          as="image"
+          type="image/webp"
+          imageSrcSet={mobileSrcSet}
+          imageSizes={imageProps.sizes ?? "100vw"}
+          media="(max-width: 1023px)"
+          fetchPriority="high"
+        />
+      ) : null}
       <source
         media="(max-width: 1023px)"
         type="image/webp"

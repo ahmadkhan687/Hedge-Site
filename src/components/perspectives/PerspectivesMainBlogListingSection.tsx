@@ -1,8 +1,7 @@
-"use client";
-
 import PerspectivesBlogClient from "@/components/perspectives/PerspectivesBlogClient";
+import { getPublishedArticlesListing } from "@/lib/articles-api";
 
-/** Renders layout immediately; client fetches articles and shows skeleton until ready. */
-export default function PerspectivesMainBlogListingSection() {
-  return <PerspectivesBlogClient />;
+export default async function PerspectivesMainBlogListingSection() {
+  const articles = await getPublishedArticlesListing();
+  return <PerspectivesBlogClient articles={articles} />;
 }
