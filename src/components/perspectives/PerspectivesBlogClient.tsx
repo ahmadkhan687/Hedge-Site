@@ -263,6 +263,11 @@ export default function PerspectivesBlogClient({
     };
   }, [articlesProp]);
 
+  useEffect(() => {
+    const initialQuery = new URLSearchParams(window.location.search).get("q");
+    if (initialQuery) setQuery(initialQuery);
+  }, []);
+
   const isLoading = articles === null;
   const list = articles ?? [];
 
@@ -446,7 +451,12 @@ export default function PerspectivesBlogClient({
                 })}
               </div>
 
-              <div className="relative w-full shrink-0 sm:w-[280px] lg:w-[320px]">
+              <form
+                action="/perspectives"
+                method="get"
+                role="search"
+                className="relative w-full shrink-0 sm:w-[280px] lg:w-[320px]"
+              >
                 <label className="group flex h-11 w-full items-center gap-2.5 border border-[#111]/15 bg-[#F4F0EA] px-3 transition-colors focus-within:border-[#C6A02C]/70 focus-within:bg-white/40">
                   <span className="sr-only">Search articles</span>
                   <svg
@@ -471,6 +481,7 @@ export default function PerspectivesBlogClient({
                   </svg>
                   <input
                     type="search"
+                    name="q"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search by word…"
@@ -487,7 +498,7 @@ export default function PerspectivesBlogClient({
                     </button>
                   ) : null}
                 </label>
-              </div>
+              </form>
             </div>
           </section>
 

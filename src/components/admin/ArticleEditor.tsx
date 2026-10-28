@@ -449,6 +449,17 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
     }));
   }
 
+  function updateTakeawayPoints(blockId: string, points: string[]) {
+    setForm((prev) => ({
+      ...prev,
+      body: prev.body.map((block) =>
+        block.id === blockId && block.type === "takeaway"
+          ? { ...block, points }
+          : block,
+      ),
+    }));
+  }
+
   function addListItem(blockId: string) {
     setForm((prev) => ({
       ...prev,
@@ -510,6 +521,8 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
       block = { id: createBlockId(), type: "image", url: "", alt: "" };
     } else if (type === "quote") {
       block = { id: createBlockId(), type: "quote", text: "", citation: "" };
+    } else if (type === "takeaway") {
+      block = { id: createBlockId(), type: "takeaway", points: [""] };
     } else if (type === "list") {
       block = {
         id: createBlockId(),
@@ -811,6 +824,7 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
                 <option value="heading">Heading</option>
                 <option value="paragraph">Paragraph</option>
                 <option value="quote">Quote</option>
+                <option value="takeaway">Key takeaways</option>
                 <option value="list">List</option>
                 <option value="image">Image</option>
               </select>
@@ -974,6 +988,21 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
                     </div>
                   )}
 
+                  {block.type === "takeaway" && (
+                    <textarea
+                      value={block.points.join("\n")}
+                      onChange={(e) =>
+                        updateTakeawayPoints(
+                          block.id,
+                          e.target.value.split("\n"),
+                        )
+                      }
+                      className={inputClass}
+                      placeholder="Enter one concise takeaway per line"
+                      rows={4}
+                    />
+                  )}
+
                   {block.type === "list" && (
                     <div className="flex flex-col gap-4">
                       {(block as ListBlock).items.map((item, itemIndex) => (
@@ -1081,6 +1110,7 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
                     <option value="heading">Heading</option>
                     <option value="paragraph">Paragraph</option>
                     <option value="quote">Quote</option>
+                    <option value="takeaway">Key takeaways</option>
                     <option value="list">List</option>
                     <option value="image">Image</option>
                   </select>
@@ -1155,6 +1185,7 @@ const inputClass =
 function blockLabel(block: ArticleBlock): string {
   if (block.type === "heading") return `Heading H${block.level}`;
   if (block.type === "quote") return "Quote box";
+  if (block.type === "takeaway") return "Key takeaways";
   if (block.type === "list") return "List";
   if (block.type === "image") return "Image";
   if (block.type === "paragraph" && block.lead) return "Lead paragraph";

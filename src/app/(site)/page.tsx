@@ -25,10 +25,16 @@ const PerspectiveSection = dynamic(
 );
 
 export const metadata: Metadata = {
+  title: "The Hedge Collective | Strategic Intelligence for the AI Era",
+  description:
+    "The Hedge Collective helps organisations understand AI-generated risks, synthetic media and geopolitical change, combining advanced technology with independent strategic insight.",
   alternates: {
     canonical: "https://thehedgecollective.co.uk/",
   },
   openGraph: {
+    title: "The Hedge Collective | Strategic Intelligence for the AI Era",
+    description:
+      "The Hedge Collective helps organisations understand AI-generated risks, synthetic media and geopolitical change, combining advanced technology with independent strategic insight.",
     url: "https://thehedgecollective.co.uk/",
   },
 };

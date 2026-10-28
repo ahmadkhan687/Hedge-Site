@@ -7,7 +7,7 @@ import VarroIntelligenceSection from "@/components/varro/VarroIntelligenceSectio
 
 const title = "Varro | The Hedge Collective";
 const description =
-  "Explore emerging patterns and overlooked perspectives through AI-powered products that bring clarity to complex, evolving information landscapes.";
+  "Varro is The Hedge Collective's intelligence platform. It connects chosen information sources, identifies patterns and surfaces developments for your team to review.";
 const url = "https://thehedgecollective.co.uk/varro";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 

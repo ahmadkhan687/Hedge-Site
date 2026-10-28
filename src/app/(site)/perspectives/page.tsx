@@ -3,7 +3,7 @@ import PerspectivesPageSection from "@/components/perspectives/PerspectivesPageS
 
 const title = "Perspectives | The Hedge Collective";
 const description =
-  "We monitor global developments and technological advancements to identify emerging trends and deliver actionable insights. Explore our latest reports.";
+  "Read The Hedge Collective's perspectives on artificial intelligence, synthetic media, cyber signals, supply chains and geopolitical change.";
 const url = "https://thehedgecollective.co.uk/perspectives";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 

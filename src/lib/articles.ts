@@ -27,6 +27,12 @@ export type QuoteBlock = {
   citation?: string;
 };
 
+export type TakeawayBlock = {
+  id: string;
+  type: "takeaway";
+  points: string[];
+};
+
 export type ListItem = {
   id: string;
   title: string;
@@ -44,6 +50,7 @@ export type ArticleBlock =
   | ParagraphBlock
   | ImageBlock
   | QuoteBlock
+  | TakeawayBlock
   | ListBlock;
 
 export type ArticleStatus = "draft" | "published";

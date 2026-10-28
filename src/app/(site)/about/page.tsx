@@ -3,7 +3,7 @@ import AboutSection from "@/components/about/AboutSection";
 
 const title = "About | The Hedge Collective";
 const description =
-  "We build AI-powered products that transform complex information into actionable insights, enabling organisations to make informed decisions with greater clarity, control, and confidence.";
+  "The Hedge Collective develops strategic insight and technology for organisations navigating digital risks, helping teams understand change and make informed decisions with greater control.";
 const url = "https://thehedgecollective.co.uk/about";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 

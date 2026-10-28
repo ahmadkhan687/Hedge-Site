@@ -76,6 +76,12 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: "The Hedge Collective",
   authors: [{ name: "The Hedge Collective" }],
+  verification: {
+    google: "zcTncPlECo2wK_-wU8ouiGDl027ScvKEg1zMG5jt1cI",
+    other: {
+      "msvalidate.01": "7356E68DA64A8311CA836CFBDC361D12",
+    },
+  },
   keywords: [
     "strategic intelligence",
     "AI",

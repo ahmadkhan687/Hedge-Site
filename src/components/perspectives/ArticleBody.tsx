@@ -73,6 +73,33 @@ export default function ArticleBody({ blocks }: ArticleBodyProps) {
           );
         }
 
+        if (block.type === "takeaway") {
+          const points = block.points.filter((point) => point.trim());
+          if (points.length === 0) return null;
+
+          return (
+            <aside
+              key={block.id}
+              role="note"
+              className="border border-[#C6A02C]/30 bg-[#EDE6D8] px-5 py-5 sm:px-7 sm:py-6"
+            >
+              <h2 className="mb-3 font-inter text-xs font-extrabold uppercase tracking-[0.08em] text-[#6B665F]">
+                Key takeaways
+              </h2>
+              <ul className="flex flex-col gap-2.5">
+                {points.map((point, index) => (
+                  <li
+                    key={`${block.id}-${index}`}
+                    className={`list-disc pl-5 font-eb-garamond text-lg leading-[1.55] text-[#111] marker:text-[#C6A02C] ${ARTICLE_LINK_STYLES}`}
+                  >
+                    <Html text={point} />
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          );
+        }
+
         if (block.type === "list") {
           return (
             <ul key={block.id} className="flex flex-col gap-5 py-1">
@@ -141,7 +168,7 @@ export default function ArticleBody({ blocks }: ArticleBodyProps) {
               text={block.text}
               className={
                 block.lead
-                  ? `font-eb-garamond text-[clamp(1.2rem,2.5vw,1.45rem)] font-normal leading-[1.65] text-[#111] [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic ${ARTICLE_LINK_STYLES}`
+                  ? `article-lead-paragraph font-eb-garamond text-[clamp(1.2rem,2.5vw,1.45rem)] font-normal leading-[1.65] text-[#111] [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic ${ARTICLE_LINK_STYLES}`
                   : `font-eb-garamond text-lg font-normal leading-[1.7] text-[#111]/85 sm:text-xl [&_strong]:font-semibold [&_b]:font-semibold [&_em]:italic [&_i]:italic ${ARTICLE_LINK_STYLES}`
               }
             />

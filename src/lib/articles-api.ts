@@ -117,10 +117,18 @@ export async function getPublishedArticleBySlug(
 
 export async function getRelatedArticles(
   currentSlug: string,
+  category: ArticleCategory,
   limit = 3,
 ): Promise<Article[]> {
   const articles = await getPublishedArticles();
-  return articles.filter((a) => a.slug !== currentSlug).slice(0, limit);
+  const otherArticles = articles.filter((article) => article.slug !== currentSlug);
+  const sameCategory = otherArticles.filter(
+    (article) => article.category === category,
+  );
+  const otherCategories = otherArticles.filter(
+    (article) => article.category !== category,
+  );
+  return [...sameCategory, ...otherCategories].slice(0, limit);
 }
 
 export async function getAllAdminArticles(): Promise<Article[]> {

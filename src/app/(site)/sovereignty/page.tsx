@@ -3,7 +3,7 @@ import SovereigntyPageSection from "@/components/sovereignty/SovereigntyPageSect
 
 const title = "Sovereignty | The Hedge Collective";
 const description =
-  "Discover. Understand. Decide. AI-powered products designed to turn complex information into meaningful insights and support confident, informed decision-making.";
+  "The Hedge Collective builds technology around your organisation's requirements, helping you maintain greater control over your information, analysis and decisions.";
 const url = "https://thehedgecollective.co.uk/sovereignty";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 
