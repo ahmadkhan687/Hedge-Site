@@ -16,4 +16,3 @@ export default function AboutDiagramImage() {
     </section>
   );
 }
-// COMMIT
