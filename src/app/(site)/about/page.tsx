@@ -3,7 +3,7 @@ import AboutSection from "@/components/about/AboutSection";
 
 const title = "About | The Hedge Collective";
 const description =
-  "The Hedge Collective develops strategic insight and technology for organisations navigating digital risks, helping teams understand change and make informed decisions with greater control.";
+  "The Hedge Collective builds practical technology and strategic insight to help organisations navigate digital risks and make informed decisions.";
 const url = "https://thehedgecollective.co.uk/about";
 const shareImage = "https://thehedgecollective.co.uk/og/share-og.png?v=2";
 

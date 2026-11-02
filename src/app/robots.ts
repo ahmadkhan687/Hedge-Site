@@ -7,37 +7,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         disallow: ["/admin", "/api/"],
-      },
-      {
-        userAgent: "GPTBot",
-        allow: "/",
-        disallow: ["/admin", "/api/"],
-      },
-      {
-        userAgent: "PerplexityBot",
-        allow: "/",
-        disallow: ["/admin", "/api/"],
-      },
-      {
-        userAgent: "ClaudeBot",
-        allow: "/",
-        disallow: ["/admin", "/api/"],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        disallow: ["/admin", "/api/"],
-      },
-      {
-        userAgent: "anthropic-ai",
-        allow: "/",
-        disallow: ["/admin", "/api/"],
-      },
-      {
-        userAgent: "cohere-ai",
-        allow: "/",
-        disallow: ["/admin", "/api/"],
-      },
+      }
     ],
     sitemap: "https://thehedgecollective.co.uk/sitemap.xml",
   };

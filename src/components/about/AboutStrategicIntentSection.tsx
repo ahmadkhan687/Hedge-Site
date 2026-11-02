@@ -15,7 +15,7 @@ export default function AboutStrategicIntentSection() {
           <MobileOptimizedImage
             mobileMaxWidth={960}
             src="/About/Artboard%203.webp"
-            alt=""
+            alt="Monochrome aerial map of a city street network"
             width={1740}
             height={501}
             className="h-full w-full object-contain opacity-40"

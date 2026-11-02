@@ -43,11 +43,10 @@ export default function DomainsClosingSection() {
       <div className="relative hidden flex-col items-center gap-10 overflow-hidden px-5 py-24 sm:px-8 lg:flex lg:gap-[72px] lg:px-[120px] lg:py-40">
         <Image
           src="/Domains/IMAGES HEDGE WEB-AI REMOVAL (1).webp"
-          alt=""
+          alt="Satellite dishes and communications antennas at a technology facility"
           fill
           className="object-cover"
           sizes="(max-width: 1024px) 100vw, 1600px"
-          aria-hidden
         />
         <div className="absolute inset-0 bg-black/86" />
         <div className="absolute inset-0 bg-gradient-to-r from-white/[0.06] to-transparent" />

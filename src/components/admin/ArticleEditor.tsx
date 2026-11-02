@@ -231,6 +231,26 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
       initial?.author_id,
     );
 
+    if (payload.status === "published") {
+      if (payload.cover_image_url && !payload.cover_image_alt) {
+        return {
+          ok: false as const,
+          error: "Add alt text for the cover image before publishing.",
+        };
+      }
+
+      const imageWithoutAlt = payload.body.find(
+        (block) =>
+          block.type === "image" && block.url.trim() && !block.alt.trim(),
+      );
+      if (imageWithoutAlt) {
+        return {
+          ok: false as const,
+          error: "Add alt text to every article image before publishing.",
+        };
+      }
+    }
+
     if (payload.status === "published" && !publishedAtRef.current) {
       publishedAtRef.current = payload.published_at;
     }
@@ -772,7 +792,7 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
               <div className="relative aspect-[16/9] w-full max-w-xl overflow-hidden border border-[#C6A02C]/40 bg-[#111]/5">
                 <Image
                   src={form.cover_image_url}
-                  alt={form.cover_image_alt.trim() || "Cover"}
+                  alt={form.cover_image_alt.trim()}
                   fill
                   className="object-cover"
                   sizes="600px"
@@ -786,8 +806,13 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
           value={form.cover_image_alt}
           onChange={(e) => updateField("cover_image_alt", e.target.value)}
           className={`${inputClass} mt-3`}
-          placeholder="Alt text"
+          placeholder="Describe the visible content and purpose"
+          aria-label="Cover image alt text"
         />
+        <p className="mt-1 font-inter text-xs text-[#6B665F]">
+          Describe what the image shows. This description is read by screen
+          readers.
+        </p>
       </Field>
 
       <div className="flex flex-col gap-4">
@@ -1063,7 +1088,7 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
                             <div className="relative aspect-[16/9] w-full overflow-hidden border border-[#C6A02C]/40 bg-[#111]/5">
                               <Image
                                 src={(block as ImageBlock).url}
-                                alt={(block as ImageBlock).alt || "Block image"}
+                                alt={(block as ImageBlock).alt}
                                 fill
                                 className="object-cover"
                                 sizes="800px"
@@ -1079,8 +1104,13 @@ export default function ArticleEditor({ mode, initial }: ArticleEditorProps) {
                           updateBlock(block.id, { alt: e.target.value })
                         }
                         className={inputClass}
-                        placeholder="Alt text"
+                        placeholder="Describe the visible content and purpose"
+                        aria-label="Article image alt text"
                       />
+                      <p className="font-inter text-xs text-[#6B665F]">
+                        Describe what the image shows. This description is read
+                        by screen readers.
+                      </p>
                     </div>
                   )}
                 </div>

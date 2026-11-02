@@ -6,7 +6,7 @@ export default function PerspectivesFullBleedImage() {
       <section className="w-full lg:hidden">
         <Image
           src="/perspectives/full_bleed_imagemobile.webp"
-          alt="Abstract doctrine architecture diagram"
+          alt="Wall-mounted flow diagram routing multiple signals through connected stages to a final decision point"
           width={390}
           height={240}
           className="h-auto w-full"
@@ -18,7 +18,7 @@ export default function PerspectivesFullBleedImage() {
       <section className="relative hidden h-[656px] w-full overflow-hidden lg:block">
         <Image
           src="/perspectives/Full-bleed%20image.webp"
-          alt="Abstract doctrine architecture diagram"
+          alt="Wall-mounted flow diagram routing multiple signals through connected stages to a final decision point"
           fill
           className="object-cover object-center"
           sizes="100vw"

@@ -56,7 +56,7 @@ export default function VarroHeroSection() {
           </p>
 
           <WordReveal
-            as="h1"
+            as="h2"
             className="font-eb-garamond text-[clamp(4.5rem,22vw,220px)] font-normal leading-[80%] tracking-normal text-[#2C2A26]"
             segments={[{ text: "Varro" }]}
           />

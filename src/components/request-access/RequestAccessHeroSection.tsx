@@ -10,7 +10,7 @@ export default function RequestAccessHeroSection() {
       <MobileOptimizedImage
         mobileMaxWidth={2048}
         src="/Domains/request1.webp"
-        alt="See for yourself. Bring the problem you can't say out loud."
+        alt="Request a briefing graphic reading: See for yourself. Bring the problem you can't say out loud."
         width={9525}
         height={4467}
         className="block h-auto w-full max-w-none object-contain"

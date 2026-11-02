@@ -7,11 +7,11 @@ export default function DomainsHeroSection() {
       id="domains-hero"
       className="relative flex items-center justify-center overflow-hidden px-5 py-24 sm:px-8 lg:px-[120px] lg:py-[160px] scroll-mt-24"
     >
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0">
         <MobileOptimizedImage
           mobileMaxWidth={960}
           src="/Domains/Hero.webp"
-          alt=""
+          alt="World map with highlighted locations across multiple continents"
           fill
           className="object-cover object-bottom opacity-60"
           sizes="(max-width: 1024px) 100vw, 1600px"

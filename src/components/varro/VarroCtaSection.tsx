@@ -7,12 +7,11 @@ export default function VarroCtaSection() {
       <MobileOptimizedImage
         mobileMaxWidth={1280}
         src="/Varro/before footer.webp"
-        alt=""
+        alt="World map showing connected locations across continents"
         width={1400}
         height={760}
         className="h-auto w-full object-contain opacity-45"
         sizes="(max-width: 1024px) 100vw, 1600px"
-        aria-hidden="true"
       />
 
       <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-8 px-5 py-24 text-center sm:px-8 lg:gap-10 lg:px-20">
