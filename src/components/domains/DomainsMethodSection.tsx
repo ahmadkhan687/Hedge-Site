@@ -8,6 +8,7 @@ const steps = [
     body: "Notice what is changing across the sources you choose.",
     bodyMobile: "Notice what is changing across your sources.",
     icon: "/Domains/search.png",
+    iconAlt: "Magnifying glass",
   },
   {
     number: "02",
@@ -15,6 +16,7 @@ const steps = [
     body: "Understand how accounts and conversations relate where information is available.",
     bodyMobile: "Understand how activity may be linked.",
     icon: "/Domains/code.png",
+    iconAlt: "Code brackets",
   },
   {
     number: "03",
@@ -22,6 +24,7 @@ const steps = [
     body: "Review clear findings and choose what deserves attention next.",
     bodyMobile: "Review findings. Choose what to prioritise.",
     icon: "/Domains/shield-check.png",
+    iconAlt: "Shield with a check mark",
   },
   {
     number: "04",
@@ -29,6 +32,7 @@ const steps = [
     body: "Prepare a clear response with the right people informed.",
     bodyMobile: "Prepare a clear, accurate response.",
     icon: "/Domains/Vector.png",
+    iconAlt: "Paper plane",
   },
   {
     number: "05",
@@ -36,6 +40,7 @@ const steps = [
     body: "Compare with past findings so the next review builds on patterns already seen.",
     bodyMobile: "Compare with patterns already seen.",
     icon: "/Domains/deepen.png",
+    iconAlt: "Stacked layers",
   },
 ];
 
@@ -68,7 +73,7 @@ export default function DomainsMethodSection() {
                 <div className="flex size-10 shrink-0 items-center justify-center border border-[#111] bg-[#F4F0EA]">
                   <Image
                     src={step.icon}
-                    alt=""
+                    alt={step.iconAlt}
                     width={20}
                     height={20}
                     className="size-5"
@@ -98,7 +103,7 @@ export default function DomainsMethodSection() {
                 <div className="flex size-10 items-center justify-center border border-[#111] bg-[#F4F0EA]">
                   <Image
                     src={step.icon}
-                    alt=""
+                    alt={step.iconAlt}
                     width={20}
                     height={20}
                     className="size-5"

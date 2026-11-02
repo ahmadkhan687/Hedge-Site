@@ -6,23 +6,22 @@ import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
 export default function VarroHeroSection() {
   return (
     <>
-      {/* —— Mobile: chapter + image —— */}
-      <section className="bg-[#F5F0E8] lg:hidden">
-        <div className="flex flex-col px-5 pb-8 pt-16 sm:px-8 sm:pt-20">
-          <p className="font-schibsted-grotesk text-xs font-semibold uppercase leading-normal tracking-[0.06em] text-[#A38F75]">
+      <section className="bg-[#F5F0E8] lg:flex lg:flex-col lg:items-center lg:gap-[56px] lg:px-20 lg:pt-[140px]">
+        <div className="flex flex-col px-5 pb-8 pt-16 sm:px-8 sm:pt-20 lg:w-full lg:max-w-[720px] lg:items-center lg:gap-4 lg:px-0 lg:pb-0 lg:pt-0 lg:text-center">
+          <p className="font-schibsted-grotesk text-xs font-semibold uppercase leading-normal tracking-[0.06em] text-[#A38F75] lg:text-base">
             Chapter
           </p>
 
-          <div className="mt-3 flex w-full flex-col items-center text-center">
+          <div className="mt-3 flex w-full flex-col items-center text-center lg:mt-0">
             <WordReveal
               as="h1"
-              className="font-eb-garamond text-[clamp(4.5rem,22vw,6.5rem)] font-normal leading-[0.85] tracking-normal text-[#2C2A26]"
+              className="font-eb-garamond text-[clamp(4.5rem,22vw,6.5rem)] font-normal leading-[0.85] tracking-normal text-[#2C2A26] lg:text-[clamp(4.5rem,22vw,220px)] lg:leading-[0.8]"
               segments={[{ text: "Varro" }]}
             />
 
             <FadeUp
               as="p"
-              className="mt-4 max-w-[360px] font-inter text-base font-normal leading-[1.5] text-[#4A4844]/80"
+              className="mt-4 max-w-[360px] font-inter text-base font-normal leading-[1.5] text-[#4A4844]/80 lg:mt-0 lg:max-w-none lg:text-[clamp(1.125rem,2.5vw,24px)] lg:leading-normal"
               delay={0.3}
             >
               A clearer view of a complicated information world.
@@ -30,44 +29,22 @@ export default function VarroHeroSection() {
           </div>
         </div>
 
-        <div className="h-8 w-full bg-[#F5F0E8]" aria-hidden="true" />
-        <div className="h-px w-full bg-[#D9D7D2]" />
-
-        <div className="w-full overflow-hidden">
-          <MobileOptimizedImage
-            mobileMaxWidth={768}
-            src="/Varro/varo1.webp"
-            alt="Data centre infrastructure with global network overlay"
-            width={6136}
-            height={1820}
-            className="h-auto w-full object-contain"
-            loading="eager"
-            fetchPriority="high"
-            sizes="(max-width: 1023px) 100vw, 0px"
-          />
-        </div>
-      </section>
-
-      {/* —— Desktop: intro —— */}
-      <section className="hidden flex-col items-center bg-[#F5F0E8] px-20 pt-[140px] lg:flex lg:gap-[56px]">
-        <div className="flex w-full max-w-[720px] flex-col items-center gap-4 text-center">
-          <p className="font-schibsted-grotesk text-base font-semibold uppercase leading-normal text-[#A38F75]">
-            Chapter
-          </p>
-
-          <WordReveal
-            as="h2"
-            className="font-eb-garamond text-[clamp(4.5rem,22vw,220px)] font-normal leading-[80%] tracking-normal text-[#2C2A26]"
-            segments={[{ text: "Varro" }]}
-          />
-
-          <FadeUp
-            as="p"
-            className="font-inter text-[clamp(1.125rem,2.5vw,24px)] font-normal leading-normal text-[#4A4844]/80"
-            delay={0.3}
-          >
-            A clearer view of a complicated information world.
-          </FadeUp>
+        <div className="lg:hidden">
+          <div className="h-8 w-full bg-[#F5F0E8]" aria-hidden="true" />
+          <div className="h-px w-full bg-[#D9D7D2]" />
+          <div className="w-full overflow-hidden">
+            <MobileOptimizedImage
+              mobileMaxWidth={768}
+              src="/Varro/varo1.webp"
+              alt="Data centre infrastructure with global network overlay"
+              width={6136}
+              height={1820}
+              className="h-auto w-full object-contain"
+              loading="eager"
+              fetchPriority="high"
+              sizes="(max-width: 1023px) 100vw, 0px"
+            />
+          </div>
         </div>
       </section>
 

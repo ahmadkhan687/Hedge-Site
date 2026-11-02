@@ -9,17 +9,18 @@ export default function Navbar() {
       <nav className="mx-auto flex items-center justify-between px-5 py-5 sm:px-8 lg:px-16">
         <Link
           href="/"
+          aria-label="The Hedge Collective home"
           className="flex items-center gap-2.5 text-black no-underline sm:gap-3"
         >
           <Image
             src="/Home/logo.webp"
-            alt=""
+            alt="The Hedge Collective logo"
             width={40}
             height={40}
             priority
             className="size-8 shrink-0 sm:size-9"
           />
-          <span className="flex flex-col">
+          <span className="flex flex-col" aria-hidden="true">
             <span className="font-barlow-condensed text-base font-extrabold uppercase leading-normal">
               THE
             </span>
