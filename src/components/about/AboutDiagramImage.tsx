@@ -16,3 +16,4 @@ export default function AboutDiagramImage() {
     </section>
   );
 }
+//Adding a comment to trigger a build
