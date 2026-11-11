@@ -32,7 +32,7 @@ export default function AboutHeroSection() {
         businesses and organizations navigating a rapidly evolving digital
         landscape. We focus on practical innovation, data privacy and reliable
         infrastructure, creating adaptable tools that support everyday
-        operations, simplify complexity and deliver lasting value.
+        operationss, simplify complexity and deliver lasting value.
       </FadeUp>
     </section>
   );
