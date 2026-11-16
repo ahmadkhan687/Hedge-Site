@@ -24,8 +24,10 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-5 max-w-[620px] font-eb-garamond text-[clamp(1.0625rem,3.2vw,1.625rem)] font-normal leading-[155%] text-[#272521] sm:mt-[30px] lg:text-lg xl:text-xl 2xl:text-[clamp(1.0625rem,3vw,1.625rem)]">
-            We help organizations, global and regional brands cut through the
-            noise, spot emerging risks early and decide with confidence.
+            We start with the problem, not the technology. We combine human
+            ingenuity, data and AI to rethink how work is done, build
+            intelligent systems and help organisations make better decisions,
+            increase productivity and deliver measurable gains.
           </p>
         </div>
 
