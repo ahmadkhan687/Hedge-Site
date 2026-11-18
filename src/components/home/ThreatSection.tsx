@@ -1,68 +1,120 @@
+import Image from "next/image";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
-import { FadeUp, WordReveal } from "@/components/ui/text-reveal";
-import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
+
+const methodSteps = [
+  {
+    number: "01",
+    title: "Understand.",
+    description: "Define the real problem.",
+  },
+  {
+    number: "02",
+    title: "Reimagine.",
+    description: "Challenge the assumptions.",
+  },
+  {
+    number: "03",
+    title: "Engineer.",
+    description: "Build the right intelligence.",
+  },
+  {
+    number: "04",
+    title: "Enable.",
+    description: "Put it to work.",
+  },
+  {
+    number: "05",
+    title: "Prove & Improve.",
+    description: "Measure what changed.",
+  },
+];
 
 export default function ThreatSection() {
   return (
-    <section id="threat" className="relative overflow-hidden bg-[#F4F0EA]">
-      <MobileOptimizedImage
-        mobileMaxWidth={960}
-        src="/Home/world-map.webp"
+    <section
+      id="threat"
+      className="mt-20 relative isolate overflow-hidden bg-[#121416] text-[#F4F0EA]"
+    >
+      <Image
+        src="/Home/hedgemethod.png"
         alt=""
         fill
         aria-hidden="true"
-        sizes="(max-width: 1024px) 100vw, 1200px"
-        className="pointer-events-none hidden object-cover object-center opacity-20 invert mix-blend-multiply lg:block"
-        fetchPriority="low"
+        sizes="100vw"
+        className="pointer-events-none -z-20 object-cover object-center"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          backgroundImage:
+            "linear-gradient(123.87deg, rgba(0, 0, 0, 0.2) 29.92%, rgba(102, 102, 102, 0.2) 100%)",
+          mixBlendMode: "overlay",
+        }}
+        aria-hidden="true"
       />
 
       <div
-        className={`${HOME_CONTENT_SHELL} relative z-10 flex flex-col items-start gap-5 py-10 sm:gap-8 sm:py-14 lg:gap-12 lg:py-[100px]`}
+        className={`${HOME_CONTENT_SHELL} relative z-10 flex flex-col gap-8 py-10 sm:gap-10 sm:py-14 lg:gap-12 lg:py-16`}
       >
-        <div className="flex flex-col gap-3">
-          <p className="font-eb-garamond text-base font-bold uppercase leading-normal text-[#E83387] sm:text-lg lg:text-xl">
-            01 - THE SHIFT
+        <header className="flex flex-col gap-3">
+          <p className="font-inter text-[18px] font-medium uppercase leading-[1.25] tracking-[0.04em] text-[#FFFFFF]">
+            The Hedge Method
           </p>
+          <h2 className="font-eb-garamond text-[72px] font-medium leading-[1.08] text-[#FFFFFF]">
+            Human ingenuity changes the approach.
+          </h2>
+          <p className="font-['Font_1']  text-[28px] font-medium leading-[1.5] text-[#FFFFFF]">
+            Better questions before better tools.
+          </p>
+        </header>
 
-          <div className="flex items-center gap-[5px] lg:hidden" aria-hidden="true">
-            <span className="h-[10px] w-9 bg-[#E83387]" />
-            <span className="h-[10px] w-9 bg-[#F08A22]" />
-            <span className="h-[10px] w-9 bg-[#D7A92C]" />
-            <span className="h-[10px] w-9 bg-[#23B6D2]" />
+        <div className="-mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+          {methodSteps.map((step) => (
+            <article
+              key={step.number}
+              className="flex min-h-[220px] flex-col py-2 sm:px-4 sm:first:pl-0 lg:min-h-[220px] lg:px-5 lg:first:pl-0 lg:last:pr-0"
+            >
+              <p className="py-5 font-inter text-[17px] font-medium leading-none text-[#FFFFFF]">
+                {step.number}
+              </p>
+              <div className="h-px w-full bg-[#595959]" />
+
+              <h3 className="mt-7 font-eb-garamond text-[30px] font-normal leading-[1.1] text-white">
+                {step.title}
+              </h3>
+              <p className="mt-3 font-['Font_1'] text-[22px] leading-[1.45] text-white/75">
+                {step.description}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className="-mt-18 grid grid-cols-3 gap-x-4 sm:-mt-5 lg:-mt-6 lg:grid-cols-5 lg:gap-x-0">
+          <div className="lg:col-span-2 lg:pr-5">
+            <div className="h-px w-full bg-[#E83387]/80" />
+            <p className="pt-8 font-inter text-[18px] font-medium leading-[1.3] text-white/85">
+              Rethink
+            </p>
+          </div>
+          <div className="lg:pr-5">
+            <div className="h-px w-full bg-[#E83387]/80" />
+            <p className="pt-8 font-inter text-[18px] font-medium leading-[1.3] text-white/85">
+              Build
+            </p>
+          </div>
+          <div className="lg:col-span-2">
+            <div className="h-px w-full bg-[#E83387]/80" />
+            <p className="pt-8 font-inter text-[18px] font-medium leading-[1.3] text-white/85">
+              Run
+            </p>
           </div>
         </div>
 
-        <WordReveal
-          as="h2"
-          className="font-eb-garamond text-[clamp(1.875rem,7.5vw,64px)] font-medium leading-[1.28] text-[#111111]"
-          segments={[
-            { text: "Artificial Intelligence is changing what people " },
-            {
-              text: "see, believe and share.",
-              className:
-                "italic lg:not-italic lg:bg-[#C6A02C] lg:px-2 lg:py-1 lg:leading-[1.28] lg:text-[#F3F1EA]",
-            },
-          ]}
-        />
-
-        <FadeUp
-          as="p"
-          className="max-w-[720px] font-eb-garamond text-base font-normal leading-[160%] text-[#111] lg:font-inter lg:text-xl lg:text-[#6B665F]"
-        >
-          AI can now produce and spread content faster than most teams can check
-          it. Faces, voices and documents can be convincingly imitated, and false
-          claims can appear in many places at once. We built Varro to help your
-          team understand what is happening and decide what needs attention.
-        </FadeUp>
-
-        <FadeUp
-          as="p"
-          className="hidden font-eb-garamond text-[clamp(1.375rem,3vw,28.488px)] font-medium leading-[0.9] text-[#111111] lg:block"
-          delay={0.15}
-        >
-          So we built the means to{" "}
-          <span className="italic">make sense of it.</span>
-        </FadeUp>
+        <p className="max-w-[1200px] font-['Font_1'] text-[26px] font-medium leading-[1.5] text-white/75">
+          Good judgement starts with the right problem. We test the causes,
+          establish what needs to change and help put the right response to
+          work. We measure the improvements our work can substantiate.
+        </p>
       </div>
     </section>
   );

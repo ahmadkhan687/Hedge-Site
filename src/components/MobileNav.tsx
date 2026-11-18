@@ -35,6 +35,7 @@ export default function MobileNav() {
           <ul className="flex flex-col gap-4">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
+              const isContactLink = item.href === "/request-access";
 
               return (
                 <li key={item.href}>
@@ -48,13 +49,14 @@ export default function MobileNav() {
                       }
                       setOpen(false);
                     }}
-                    className={`font-inter text-base font-medium uppercase leading-normal text-black ${
-                      isActive
-                        ? "underline underline-offset-4"
-                        : "no-underline"
+                    className={`inline-flex w-fit items-center gap-1 font-inter text-[16px] font-medium leading-[125%] tracking-normal ${
+                      isContactLink
+                        ? "bg-[#1E2124] px-4 py-2.5 text-[#F4F0EA] no-underline"
+                        : `text-[#1E2124] ${isActive ? "underline underline-offset-4" : "no-underline"}`
                     }`}
                   >
                     {item.label}
+                    {isContactLink ? <span aria-hidden="true">→</span> : null}
                   </Link>
                 </li>
               );

@@ -1,8 +1,6 @@
 export const navItems = [
-  { label: "VARRO", href: "/varro" },
-  { label: "DOMAINS", href: "/domains" },
-  { label: "SOVEREIGNTY", href: "/sovereignty" },
-  { label: "PERSPECTIVES", href: "/perspectives" },
-  { label: "ABOUT", href: "/about" },
-  { label: "REQUEST ACCESS", href: "/request-access" },
+  { label: "What We Deliver", href: "/#operating-model" },
+  { label: "Perspectives", href: "/perspectives" },
+  { label: "About", href: "/about" },
+  { label: "Talk to Hedge", href: "/request-access" },
 ] as const;

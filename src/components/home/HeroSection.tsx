@@ -1,6 +1,4 @@
-import ColorBars from "@/components/home/ColorBars";
 import HeroGlobe from "@/components/home/HeroGlobeLazy";
-import ScrollDownButton from "@/components/home/ScrollDownButton";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
 
 export default function HeroSection() {
@@ -11,7 +9,7 @@ export default function HeroSection() {
       >
         <div className="relative z-10 max-w-[580px] lg:max-w-[480px] lg:pt-6 xl:max-w-[560px] 2xl:max-w-[730px] 2xl:pt-8">
           <p className="font-archivo-narrow text-xs font-semibold uppercase leading-normal text-[#6B665F] sm:text-sm lg:text-base">
-            Strategic insight. Advanced technology. Independent capability.
+            Human Ingenuity · Intelligence · Technology
           </p>
 
           {/* Static H1 — no Motion opacity:0 (LCP must paint immediately on mobile) */}
@@ -23,25 +21,46 @@ export default function HeroSection() {
             outcomes.
           </h1>
 
-          <p className="mt-5 max-w-[620px] font-eb-garamond text-[clamp(1.0625rem,3.2vw,1.625rem)] font-normal leading-[155%] text-[#272521] sm:mt-[30px] lg:text-lg xl:text-xl 2xl:text-[clamp(1.0625rem,3vw,1.625rem)]">
+          <p className="mt-7 max-w-[620px] font-eb-garamond text-[26px] font-normal leading-[155%] tracking-[0.01em] text-[#272521] sm:mt-[30px] lg:text-[26px] xl:text-[26px] 2xl:text-[26px]">
             We start with the problem, not the technology. We combine human
             ingenuity, data and AI to rethink how work is done, build
             intelligent systems and help organisations make better decisions,
             increase productivity and deliver measurable gains.
           </p>
+          <p className="mt-10 max-w-[620px] font-eb-garamond text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[120%] text-[#272521] sm:mt-[36px] lg:mt-12 lg:text-[2.25rem] xl:text-[2.5rem] 2xl:text-[2.5rem]">
+            We call it Decision Intelligence.
+          </p>
+
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="/request-access"
+              className="inline-flex h-[56px] w-full items-center justify-center border border-[#111] bg-[#111] px-6 font-inter text-sm font-extrabold uppercase tracking-[0.04em] text-[#F4F0EA] no-underline transition-opacity hover:opacity-80 sm:w-[342px]"
+            >
+              Talk to Hedge
+            </a>
+            <a
+              href="/domains"
+              className="inline-flex h-[56px] w-full items-center justify-center border border-[#111] bg-transparent px-6 font-inter text-sm font-extrabold uppercase tracking-[0.04em] text-[#111] no-underline transition-opacity hover:opacity-80 sm:w-[342px]"
+            >
+              See what we deliver
+            </a>
+          </div>
         </div>
 
-        <div className="flex min-w-0 max-w-full flex-col items-center lg:items-end lg:justify-self-end">
+        <div className="flex min-w-0 max-w-full flex-col items-center lg:items-center lg:justify-self-center">
           <div className="relative aspect-square w-[min(100%,clamp(300px,88vw,440px))] shrink-0 overflow-visible bg-[#F4F0EA] sm:w-[min(100%,clamp(340px,62vw,480px))] lg:ml-auto lg:w-[min(calc(100vw-620px),460px)] lg:overflow-hidden xl:w-[min(calc(100vw-760px),560px)] 2xl:w-[min(calc(100vw-980px),760px)]">
             <HeroGlobe />
           </div>
-          <p className="mt-3 text-center font-inter text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6B665F] lg:hidden">
-            Live view · Drag to explore · Tap a pulse
-          </p>
-
-          <div className="mt-4 hidden w-full max-w-[240px] flex-col items-end gap-5 self-end sm:gap-6 lg:flex 2xl:mt-[42px] 2xl:gap-7">
-            <ColorBars />
-            <ScrollDownButton />
+          <div className="mt-5 flex flex-col items-center text-center lg:mt-6">
+            <h2 className="font-eb-garamond text-[clamp(2rem,2vw,3rem)] font-normal leading-none text-[#111]">
+              Global AI Pulse
+            </h2>
+            <p className="mt-2 font-inter text-[15px] font-normal leading-[1.5] text-[#111]/75">
+              Public conversations about AI as they unfold.
+            </p>
+            <p className="mt-3 font-inter text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#6B665F]">
+              Live view · Drag to explore · Tap a pulse
+            </p>
           </div>
         </div>
       </div>
