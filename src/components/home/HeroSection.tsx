@@ -7,7 +7,7 @@ export default function HeroSection() {
       <div
         className={`${HOME_CONTENT_SHELL} grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-8 xl:gap-10 2xl:grid-cols-[730px_auto] 2xl:gap-12`}
       >
-        <div className="relative z-10 max-w-[580px] lg:max-w-[480px] lg:pt-6 xl:max-w-[560px] 2xl:max-w-[730px] 2xl:pt-8">
+        <div className="relative z-10 w-full max-w-[580px] lg:max-w-[600px] xl:max-w-[700px] 2xl:max-w-[850px]">
           <p className="font-archivo-narrow text-xs font-semibold uppercase leading-normal text-[#6B665F] sm:text-sm lg:text-base">
             Human Ingenuity · Intelligence · Technology
           </p>
