@@ -20,17 +20,17 @@ const companyLinks = [
 ];
 
 const linkClasses =
-  "font-['Font_1'] text-[20px] font-medium leading-[1.45] text-white/80 no-underline transition-opacity hover:text-white hover:opacity-70";
+  "font-inter text-[20px] font-medium leading-[1.45] text-white/80 no-underline transition-opacity hover:text-white hover:opacity-70";
 
 export default function Footer() {
   return (
     <footer className="w-full bg-black text-white">
       <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-15 px-6 py-7 sm:px-8 sm:py-8 lg:gap-16 lg:px-16 lg:py-12">
         <div className="flex flex-col items-start gap-4 border-b border-white/15 pb-16 sm:gap-15 sm:pb-17">
-          <h2 className="mt-50 font-eb-garamond text-[92px] font-medium leading-[1.1] text-white">
+          <h2 className="mt-20 font-eb-garamond text-[92px] font-medium leading-[1.1] text-white">
             What problem are you trying to solve?
           </h2>
-          <p className="max-w-[880px] font-['Font_1'] font-medium text-[28px] leading-[1.5] text-white/75">
+          <p className="max-w-[880px] font-inter font-medium text-[28px] leading-[1.5] text-white/75">
             Tell us what&apos;s at stake. We&apos;ll help you make better
             decisions about what comes next.
           </p>
@@ -52,7 +52,7 @@ export default function Footer() {
             <p className="font-eb-garamond text-[30px] leading-[1.3] text-white/85">
               Systems for serious outcomes.
             </p>
-            <p className="font-['Font_1'] text-[20px] leading-[1.4] text-white/65   ">
+            <p className="font-inter text-[20px] leading-[1.4] text-white/65   ">
               London, United Kingdom.
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/15 pt-3">
-          <p className="mt-4 font-['Font_1'] text-[18px] leading-[1.4] text-white/65">
+          <p className="mt-4 font-inter text-[18px] leading-[1.4] text-white/65">
             © 2026 The Hedge Collective. All rights reserved.
           </p>
         </div>
@@ -110,3 +110,4 @@ export default function Footer() {
     </footer>
   );
 }
+

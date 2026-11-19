@@ -43,11 +43,11 @@ function PerspectiveCard({
         )}
       </Link>
 
-      <p className="mt-3 border-t border-[#111]/10 pt-3 font-inter text-[9px] leading-[1.4] text-[#6B665F] sm:text-[10px]">
+      <p className="mt-3 border-t border-[#111]/10 pt-3 font-inter text-[18px] font-medium leading-[1.4] text-[#636363]">
         {formatHomeArticleDate(article.published_at)}
         {readingTime}
       </p>
-      <h3 className="mt-3 font-eb-garamond text-lg font-normal leading-[1.15] text-[#111] sm:text-xl">
+      <h3 className="mt-3 font-eb-garamond text-[40px] font-normal leading-[1.15] text-[#1E2124]">
         <Link
           href={`/perspectives/${article.slug}`}
           className="text-inherit no-underline transition-opacity hover:opacity-70"
@@ -56,13 +56,13 @@ function PerspectiveCard({
         </Link>
       </h3>
       {article.subtitle ? (
-        <p className="mt-3 font-inter text-xs leading-[1.5] text-[#6B665F] sm:text-sm">
+        <p className="mt-3 font-inter text-[22px] font-normal leading-[1.5] text-[#636363]">
           {article.subtitle}
         </p>
       ) : null}
       <Link
         href={`/perspectives/${article.slug}`}
-        className="mt-4 inline-block font-inter text-[10px] font-medium text-[#111] underline underline-offset-2 transition-opacity hover:opacity-65"
+        className="mt-4 inline-block font-inter text-[18px] font-medium text-[#1E2124] underline underline-offset-2 transition-opacity hover:opacity-65"
       >
         Read article
       </Link>
@@ -107,11 +107,11 @@ export default async function DarkContainerSection() {
           <div className="flex min-w-0 flex-col items-start gap-13 sm:gap-10">
             <h2
               id="independence-heading"
-              className="font-eb-garamond text-[66px] font-medium leading-[1.08] text-[#111]"
+              className="font-eb-garamond text-[66px] font-normal leading-[1.08] text-[#111]"
             >
               Progress should strengthen independence.
             </h2>
-            <p className="mt-5 max-w-[760px] font-['Font_1'] text-[26px] font-medium leading-[1.5] text-[#333]">
+            <p className="mt-5 max-w-[760px] font-inter text-[26px] font-medium leading-[1.5] text-[#333]">
               Better systems should strengthen your capability, not your
               dependence. We design around your needs for data control, human
               oversight and operational independence.
@@ -138,7 +138,7 @@ export default async function DarkContainerSection() {
             >
               Thinking beyond the obvious.
             </h2>
-            <p className="mt-5 max-w-[1060px] font-['Font_1'] text-[26px] font-medium leading-[1.5] text-[#6B665F]">
+            <p className="mt-5 max-w-[1060px] font-inter text-[26px] font-medium leading-[1.5] text-[#6B665F]">
               Our thinking on difficult questions, Decision Intelligence and
               the technologies changing what organisations can achieve.
             </p>

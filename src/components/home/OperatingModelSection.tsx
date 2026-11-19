@@ -37,7 +37,7 @@ export default function OperatingModelSection() {
           <h2 className="font-eb-garamond text-[72px] font-normal leading-[1.05] text-[#111]">
             Different problems. Different answers.
           </h2>
-          <p className="font-['Font_1'] text-[26px] text-[#6B665F] font-medium leading-[125%] tracking-[0.04em]">
+          <p className="font-inter text-[26px] text-[#6B665F] font-medium leading-[125%] tracking-[0.04em]">
             Three ways to work with Hedge. Each begins with the problem and the
             outcomes that matter, not a preset product.
           </p>
@@ -48,12 +48,12 @@ export default function OperatingModelSection() {
             <div className="space-y-10">
               <p className="font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">01 / AI Transformation Consultancy</p>
               <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">Rethink.</h3>
-              <div className="relative aspect-[2.4/1] w-full overflow-hidden shadow-[0px_4px_4px_0px_#00000040]">
+              <div className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden shadow-[0px_4px_4px_0px_#00000040]">
                 <Image
                   src="/Home/rethink.jpg"
                   alt="A person considering possible routes across a drawn map"
                   fill
-                  sizes="620px, 210px"
+                  sizes="(max-width: 1024px) 100vw, 620px"
                   className="object-cover"
                 />
                 <div
@@ -69,14 +69,14 @@ export default function OperatingModelSection() {
             </div>
 
             <div className="flex flex-col items-start gap-15 lg:pt-1">
-              <p className="font-['Font_1'] text-[26px] text-[#111] font-medium leading-[125%] tracking-[0.04em]">
+              <p className="font-inter text-[26px] text-[#1E2124] font-normal leading-[125%] tracking-[0.04em]">
                 We challenge the current approach and design a better way of
                 working before technology becomes the answer. Sometimes the
                 right solution needs no new technology at all.
               </p>
               <div className="space-y-5">
                 <p className="font-inter text-[16px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">You receive</p>
-                <p className="font-inter text-[24px] text-[#3A3A3A] font-medium leading-[125%] tracking-[0.04em]">
+                <p className="font-inter text-[24px] text-[#1E2124] font-normal leading-[125%] tracking-[0.04em]">
                   A clear diagnosis, prioritised options, business case and
                   practical implementation roadmap.
                 </p>
@@ -87,14 +87,14 @@ export default function OperatingModelSection() {
 
           <article className="mt-20 grid gap-25 border-t border-[#111]/15 py-8 sm:gap-9 sm:py-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:py-8">
             <div className="mt-15 flex flex-col items-start gap-15 lg:pt-1">
-              <p className="font-['Font_1'] text-[26px] text-[#111] font-medium leading-[125%] tracking-[0.04em]">
+              <p className="font-inter text-[26px] text-[#1E2124] font-normal leading-[125%] tracking-[0.04em]">
                 We build intelligent systems that connect information, support
                 decisions and automate routine work, shaped by the problem
                 rather than a fixed product.
               </p>
               <div className="space-y-5">
                 <p className="font-inter text-[16px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">You receive</p>
-                <p className="font-inter text-[24px] text-[#3A3A3A] font-medium leading-[125%] tracking-[0.04em]">
+                <p className="font-inter text-[24px] text-[#1E2124] font-normal leading-[125%] tracking-[0.04em]">
                   Working software, agreed integrations and a clear operating
                   handover.
                 </p>
@@ -105,12 +105,12 @@ export default function OperatingModelSection() {
             <div className="mt-15 space-y-4 lg:pl-8">
               <p className="font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">02 / AI Systems &amp; Automation</p>
               <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">Build.</h3>
-              <div className="relative aspect-[2.4/1] w-full overflow-hidden shadow-[0px_4px_4px_0px_#00000040]">
+              <div className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden shadow-[0px_4px_4px_0px_#00000040]">
                 <Image
                   src="/Home/build.jpg"
                   alt="Connected components illustrating an intelligent system"
                   fill
-                  sizes="620px, 210px"
+                  sizes="(max-width: 1024px) 100vw, 620px"
                   className="object-cover"
                 />
                 <div
@@ -130,26 +130,26 @@ export default function OperatingModelSection() {
             <div className="space-y-10">
               <p className="mt-15 font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">03 / Intelligence &amp; Insight Services</p>
               <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">Run.</h3>
-              <div className="relative aspect-[2.4/1] w-full overflow-hidden">
+              <div className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden">
                 <Image
                   src="/Home/run.jpg"
                   alt="Research notes beside a laptop displaying data"
                   fill
-                  sizes="620px, 210px"
+                  sizes="(max-width: 1024px) 100vw, 620px"
                   className="object-cover"
                 />
               </div>
             </div>
 
             <div className="mt-15 flex flex-col items-start gap-15 lg:pt-1">
-              <p className="font-['Font_1'] text-[26px] text-[#111] font-medium leading-[125%] tracking-[0.04em]">
+              <p className="font-inter text-[26px] text-[#1E2124] font-normal leading-[125%] tracking-[0.04em]">
                 We combine human expertise, data and AI to deliver strategic
                 briefs, insight studies, performance analysis and ongoing
                 intelligence services that support better decisions.
               </p>
               <div className="space-y-4">
                 <p className="font-inter text-[16px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">You receive</p>
-                <p className="font-inter text-[24px] text-[#3A3A3A] font-medium leading-[125%] tracking-[0.04em]">
+                <p className="font-inter text-[24px] text-[#1E2124] font-normal leading-[125%] tracking-[0.04em]">
                   Research, situational assessments, action briefs, performance
                   reports and recommendations, as individual assignments or
                   managed services.

@@ -41,13 +41,13 @@ export default function ThreatSection() {
         fill
         aria-hidden="true"
         sizes="100vw"
-        className="pointer-events-none -z-20 object-cover object-center"
+        className="pointer-events-none -z-20 object-cover object-center opacity-15"
       />
       <div
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           backgroundImage:
-            "linear-gradient(123.87deg, rgba(0, 0, 0, 0.2) 29.92%, rgba(102, 102, 102, 0.2) 100%)",
+            "linear-gradient(123.87deg, rgba(0, 0, 0, 0.4) 29.92%, rgba(102, 102, 102, 0.4) 100%)",
           mixBlendMode: "overlay",
         }}
         aria-hidden="true"
@@ -63,7 +63,7 @@ export default function ThreatSection() {
           <h2 className="font-eb-garamond text-[72px] font-medium leading-[1.08] text-[#FFFFFF]">
             Human ingenuity changes the approach.
           </h2>
-          <p className="font-['Font_1']  text-[28px] font-medium leading-[1.5] text-[#FFFFFF]">
+          <p className="font-inter  text-[28px] font-medium leading-[1.5] text-[#FFFFFF]">
             Better questions before better tools.
           </p>
         </header>
@@ -82,7 +82,7 @@ export default function ThreatSection() {
               <h3 className="mt-7 font-eb-garamond text-[30px] font-normal leading-[1.1] text-white">
                 {step.title}
               </h3>
-              <p className="mt-3 font-['Font_1'] text-[22px] leading-[1.45] text-white/75">
+              <p className="mt-3 font-inter text-[22px] leading-[1.45] text-white/75">
                 {step.description}
               </p>
             </article>
@@ -110,7 +110,7 @@ export default function ThreatSection() {
           </div>
         </div>
 
-        <p className="max-w-[1200px] font-['Font_1'] text-[26px] font-medium leading-[1.5] text-white/75">
+        <p className="max-w-[1200px] font-inter text-[26px] font-medium leading-[1.5] text-white/75">
           Good judgement starts with the right problem. We test the causes,
           establish what needs to change and help put the right response to
           work. We measure the improvements our work can substantiate.
@@ -119,3 +119,4 @@ export default function ThreatSection() {
     </section>
   );
 }
+
