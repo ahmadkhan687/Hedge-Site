@@ -1481,7 +1481,7 @@ export default function DottedGlobe({
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span
                   style={{
-                    fontFamily: "var(--font-inter), sans-serif",
+                    fontFamily: "var(--font-inter-loaded), sans-serif",
                     fontSize: "9px",
                     fontWeight: 800,
                     letterSpacing: "0.14em",
@@ -1497,7 +1497,7 @@ export default function DottedGlobe({
                   style={{
                     display: "none",
                     alignItems: "center",
-                    fontFamily: "var(--font-inter), sans-serif",
+                    fontFamily: "var(--font-inter-loaded), sans-serif",
                     fontSize: "8px",
                     fontWeight: 800,
                     letterSpacing: "0.12em",
@@ -1521,7 +1521,7 @@ export default function DottedGlobe({
               >
                 <span
                   style={{
-                    fontFamily: "var(--font-inter), sans-serif",
+                    fontFamily: "var(--font-inter-loaded), sans-serif",
                     fontSize: "9px",
                     fontWeight: 700,
                     letterSpacing: "0.1em",
@@ -1571,7 +1571,7 @@ export default function DottedGlobe({
               <span
                 ref={tooltipCountryRef}
                 style={{
-                  fontFamily: "var(--font-inter), sans-serif",
+                  fontFamily: "var(--font-inter-loaded), sans-serif",
                   fontSize: "10px",
                   fontWeight: 600,
                   letterSpacing: "0.06em",
@@ -1596,7 +1596,7 @@ export default function DottedGlobe({
                 className="globe-signal-scroll"
                 style={{
                   margin: 0,
-                  fontFamily: "var(--font-inter), sans-serif",
+                  fontFamily: "var(--font-inter-loaded), sans-serif",
                   fontSize: "13px",
                   fontWeight: 400,
                   fontStyle: "normal",

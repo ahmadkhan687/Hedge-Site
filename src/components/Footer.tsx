@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { WordReveal } from "@/components/ui/text-reveal";
 
 const exploreLinks = [
   { label: "What We Deliver", href: "/#operating-model" },
@@ -27,9 +28,11 @@ export default function Footer() {
     <footer className="w-full bg-black text-white">
       <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-15 px-6 py-7 sm:px-8 sm:py-8 lg:gap-16 lg:px-16 lg:py-12">
         <div className="flex flex-col items-start gap-4 border-b border-white/15 pb-16 sm:gap-15 sm:pb-17">
-          <h2 className="mt-20 font-eb-garamond text-[92px] font-medium leading-[1.1] text-white">
-            What problem are you trying to solve?
-          </h2>
+          <WordReveal
+            as="h2"
+            className="mt-20 font-eb-garamond text-[92px] font-medium leading-[1.1] text-white"
+            segments={[{ text: "What problem are you trying to solve?" }]}
+          />
           <p className="max-w-[880px] font-inter font-medium text-[28px] leading-[1.5] text-white/75">
             Tell us what&apos;s at stake. We&apos;ll help you make better
             decisions about what comes next.

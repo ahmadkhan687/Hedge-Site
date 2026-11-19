@@ -24,11 +24,11 @@ export type TextSegment = {
 };
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-/** Fire well before the section is on screen; catch-up snaps if already mid-viewport. */
+/** Reveal as text enters the viewport; catch-up snaps after a fast scroll. */
 const VIEWPORT = {
   once: true,
   amount: 0.05,
-  margin: "0px 0px 55% 0px",
+  margin: "0px",
 } as const;
 
 type RevealTag = "h1" | "h2" | "h3" | "p" | "span";
@@ -62,9 +62,14 @@ function shouldSnapIn(el: Element | null): boolean {
   return el.getBoundingClientRect().top < window.innerHeight * 0.55;
 }
 
-function plainText(segments: TextSegment[], Tag: RevealTag, className?: string) {
+function plainText(
+  segments: TextSegment[],
+  Tag: RevealTag,
+  className?: string,
+  id?: string,
+) {
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       {segments.map((seg, si) => (
         <span key={si} className={seg.className}>
           {seg.text.split("\n").map((line, li) => (
@@ -128,25 +133,26 @@ function renderChars(text: string, variants: Variants) {
 type RevealProps = {
   as?: RevealTag;
   className?: string;
+  id?: string;
   segments: TextSegment[];
 };
 
 /** Reveals text word by word: staggered fade-in with slight upward movement. */
-export function WordReveal({ as = "h2", className, segments }: RevealProps) {
+export function WordReveal({ as = "h2", className, id, segments }: RevealProps) {
   const reduceMotion = useReducedMotion();
   const Tag = as;
   const ref = useRef<HTMLElement | null>(null);
   const inView = useInView(ref, VIEWPORT);
 
-  if (reduceMotion) return plainText(segments, Tag, className);
+  if (reduceMotion) return plainText(segments, Tag, className, id);
 
   const snap = inView && shouldSnapIn(ref.current);
-  const variants = unitVariants(snap ? 0.15 : 0.4);
+  const variants = unitVariants(snap ? 0.5 : 1.2);
 
   return (
-    <Tag ref={ref as never} className={className}>
+    <Tag id={id} ref={ref as never} className={className}>
       <motion.span
-        variants={containerVariants(snap ? 0 : 0.03)}
+        variants={containerVariants(snap ? 0.05 : 0.12)}
         initial="hidden"
         animate={inView ? "visible" : "hidden"}
       >
@@ -167,6 +173,7 @@ export function WordReveal({ as = "h2", className, segments }: RevealProps) {
 export function CharReveal({
   as = "h2",
   className,
+  id,
   segments,
   blur: _blur = false,
 }: RevealProps & { blur?: boolean }) {
@@ -175,13 +182,13 @@ export function CharReveal({
   const ref = useRef<HTMLElement | null>(null);
   const inView = useInView(ref, VIEWPORT);
 
-  if (reduceMotion) return plainText(segments, Tag, className);
+  if (reduceMotion) return plainText(segments, Tag, className, id);
 
   const snap = inView && shouldSnapIn(ref.current);
   const variants = unitVariants(snap ? 0.12 : 0.35, false);
 
   return (
-    <Tag ref={ref as never} className={className}>
+    <Tag id={id} ref={ref as never} className={className}>
       <motion.span
         variants={containerVariants(snap ? 0 : 0.012)}
         initial="hidden"
@@ -198,13 +205,13 @@ export function CharReveal({
 }
 
 /** Reveals text character by character with a 3D Y-axis rotation. Use for one dramatic line per page. */
-export function Char3DReveal({ as = "h2", className, segments }: RevealProps) {
+export function Char3DReveal({ as = "h2", className, id, segments }: RevealProps) {
   const reduceMotion = useReducedMotion();
   const Tag = as;
   const ref = useRef<HTMLElement | null>(null);
   const inView = useInView(ref, VIEWPORT);
 
-  if (reduceMotion) return plainText(segments, Tag, className);
+  if (reduceMotion) return plainText(segments, Tag, className, id);
 
   const snap = inView && shouldSnapIn(ref.current);
   const variants: Variants = {
@@ -218,6 +225,7 @@ export function Char3DReveal({ as = "h2", className, segments }: RevealProps) {
 
   return (
     <Tag
+      id={id}
       ref={ref as never}
       className={className}
       style={{ perspective: "800px" }}
@@ -242,12 +250,16 @@ function BlockReveal({
   className,
   children,
   delay = 0,
+  duration = 0.4,
+  snapDuration = 0.15,
   from,
 }: {
   as?: "div" | "p" | "span" | "article";
   className?: string;
   children: ReactNode;
   delay?: number;
+  duration?: number;
+  snapDuration?: number;
   from: { opacity?: number; x?: number; y?: number; scale?: number };
 }) {
   const reduceMotion = useReducedMotion();
@@ -280,7 +292,7 @@ function BlockReveal({
               y: 0,
               scale: 1,
               transition: {
-                duration: snap ? 0.15 : 0.4,
+                duration: snap ? snapDuration : duration,
                 ease: EASE,
                 delay: snap ? 0 : delay,
               },
@@ -323,6 +335,8 @@ export function FadeUp({
   className,
   children,
   delay = 0,
+  duration = 0.4,
+  snapDuration = 0.15,
   y = 24,
   once: _once = true,
   amount: _amount = 0.05,
@@ -332,6 +346,8 @@ export function FadeUp({
   className?: string;
   children: ReactNode;
   delay?: number;
+  duration?: number;
+  snapDuration?: number;
   y?: number;
   once?: boolean;
   amount?: number;
@@ -342,6 +358,8 @@ export function FadeUp({
       as={as}
       className={className}
       delay={delay}
+      duration={duration}
+      snapDuration={snapDuration}
       from={{ opacity: 0, y }}
     >
       {children}

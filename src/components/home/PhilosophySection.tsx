@@ -1,5 +1,6 @@
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
 import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
+import { WordReveal } from "@/components/ui/text-reveal";
 
 const iconClasses =
   "flex h-[46px] w-[46px] p-2 shrink-0 items-center justify-center border border-[#333] bg-transparent rounded-[5px] text-[30px] font-medium leading-none text-[#111]";
@@ -20,11 +21,11 @@ export default function PhilosophySection() {
 
       <div className={`${HOME_CONTENT_SHELL} relative z-10`}>
         <div className="w-full max-w-[1540px] space-y-15">
-          <h2 className="font-eb-garamond text-[clamp(3rem,6.25vw,106px)] font-normal leading-[103%] tracking-normal text-[#111]">
-            Intelligence is everywhere.
-            <br />
-            Judgement is rare.
-          </h2>
+          <WordReveal
+            as="h2"
+            className="font-eb-garamond text-[clamp(3rem,6.25vw,106px)] font-normal leading-[103%] tracking-normal text-[#111]"
+            segments={[{ text: "Intelligence is everywhere.\nJudgement is rare." }]}
+          />
 
           <p className="font-eb-garamond text-[clamp(1.25rem,2.4vw,2.5rem)] font-normal leading-[1.15] text-[#E83387]">
             We strengthen judgement when it matters most.
@@ -110,10 +111,15 @@ export default function PhilosophySection() {
               their existing work faster.
             </p>
 
-            <p className="max-w-[760px] font-eb-garamond text-[58px] font-normal leading-[103%] tracking-normal text-[#111]">
-              At Hedge, we ask whether the work needs to be done that way in the
-              first place.
-            </p>
+            <WordReveal
+              as="p"
+              className="max-w-[760px] font-eb-garamond text-[58px] font-normal leading-[103%] tracking-normal text-[#111]"
+              segments={[
+                {
+                  text: "At Hedge, we ask whether the work needs to be done that way in the first place.",
+                },
+              ]}
+            />
 
             <p className="mt-[120px] text-left font-inter text-[26px] font-medium leading-[125%] tracking-normal text-[#111]">
               Question convention. Reimagine what&apos;s possible.

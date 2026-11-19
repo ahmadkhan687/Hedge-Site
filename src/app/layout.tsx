@@ -20,7 +20,7 @@ const cookieConsentVisibilityScript = `try {
 } catch {}`;
 
 const inter = Inter({
-  variable: "--font-inter",
+  variable: "--font-inter-loaded",
   subsets: ["latin"],
   weight: ["400", "500", "800"],
   display: "swap",

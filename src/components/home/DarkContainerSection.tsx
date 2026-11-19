@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
+import { WordReveal } from "@/components/ui/text-reveal";
 import { coverImageAlt, type Article } from "@/lib/articles";
 import { getPublishedArticlesListing } from "@/lib/articles-api";
 
@@ -105,12 +106,12 @@ export default async function DarkContainerSection() {
           </div>
 
           <div className="flex min-w-0 flex-col items-start gap-13 sm:gap-10">
-            <h2
+            <WordReveal
               id="independence-heading"
+              as="h2"
               className="font-eb-garamond text-[66px] font-normal leading-[1.08] text-[#111]"
-            >
-              Progress should strengthen independence.
-            </h2>
+              segments={[{ text: "Progress should strengthen independence." }]}
+            />
             <p className="mt-5 max-w-[760px] font-inter text-[26px] font-medium leading-[1.5] text-[#333]">
               Better systems should strengthen your capability, not your
               dependence. We design around your needs for data control, human
@@ -132,12 +133,12 @@ export default async function DarkContainerSection() {
             <p className="font-inter text-[18px] font-medium uppercase leading-[1.3] tracking-[0.04em] text-[#6B665F]">
               Perspectives
             </p>
-            <h2
+            <WordReveal
               id="perspectives-heading"
+              as="h2"
               className="mt-4 font-eb-garamond text-[72px] font-medium leading-[1.08] text-[#111]"
-            >
-              Thinking beyond the obvious.
-            </h2>
+              segments={[{ text: "Thinking beyond the obvious." }]}
+            />
             <p className="mt-5 max-w-[1060px] font-inter text-[26px] font-medium leading-[1.5] text-[#6B665F]">
               Our thinking on difficult questions, Decision Intelligence and
               the technologies changing what organisations can achieve.

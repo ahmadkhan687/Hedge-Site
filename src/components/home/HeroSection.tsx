@@ -1,5 +1,6 @@
 import HeroGlobe from "@/components/home/HeroGlobeLazy";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
+import { FadeIn, WordReveal } from "@/components/ui/text-reveal";
 
 export default function HeroSection() {
   return (
@@ -8,25 +9,25 @@ export default function HeroSection() {
         className={`${HOME_CONTENT_SHELL} grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-8 xl:gap-10 2xl:grid-cols-[730px_auto] 2xl:gap-12`}
       >
         <div className="relative z-10 w-full max-w-[580px] lg:max-w-[600px] xl:max-w-[700px] 2xl:max-w-[850px]">
-          <p className="font-archivo-narrow text-xs font-semibold uppercase leading-normal text-[#6B665F] sm:text-sm lg:text-base">
+          <p className="mt-20 font-archivo-narrow text-xs font-semibold uppercase leading-normal text-[#6B665F] sm:text-sm lg:text-base">
             Human Ingenuity · Intelligence · Technology
           </p>
 
-          {/* Static H1 — no Motion opacity:0 (LCP must paint immediately on mobile) */}
-          <h1 className="mt-3 font-eb-garamond text-[clamp(2.75rem,12vw,7.5rem)] font-normal leading-[0.9] text-[#111] sm:mt-5 lg:text-[clamp(2.25rem,4vw,3.5rem)] xl:text-[clamp(2.75rem,4.5vw,4.5rem)] 2xl:text-[clamp(4rem,6vw,7.5rem)]">
-            Systems for
-            <br />
-            serious
-            <br />
-            outcomes.
-          </h1>
+          <WordReveal
+            as="h1"
+            className="mt-3 font-eb-garamond text-[clamp(2.75rem,12vw,7.5rem)] font-normal leading-[0.9] text-[#111] sm:mt-5 lg:text-[clamp(2.25rem,4vw,3.5rem)] xl:text-[clamp(2.75rem,4.5vw,4.5rem)] 2xl:text-[clamp(4rem,6vw,7.5rem)]"
+            segments={[{ text: "Systems for\nserious\noutcomes." }]}
+          />
 
-          <p className="mt-7 max-w-full font-inter text-[20px] font-normal leading-[155%] tracking-[0.01em] text-[#272521] sm:mt-[30px] lg:text-[20px] xl:text-[20px] 2xl:text-[20px]">
+          <FadeIn
+            as="p"
+            className="mt-7 max-w-full font-inter text-[20px] font-normal leading-[155%] tracking-[0.01em] text-[#272521] sm:mt-[30px] lg:text-[20px] xl:text-[20px] 2xl:text-[20px]"
+          >
             We start with the problem, not the technology. We combine human
             ingenuity, data and AI to rethink how work is done, build
             intelligent systems and help organisations make better decisions,
             increase productivity and deliver measurable gains.
-          </p>
+          </FadeIn>
           <p className="mt-10 max-w-[620px] font-eb-garamond text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[120%] text-[#272521] sm:mt-[36px] lg:mt-12 lg:text-[2.25rem] xl:text-[2.5rem] 2xl:text-[2.5rem]">
             We call it Decision Intelligence.
           </p>

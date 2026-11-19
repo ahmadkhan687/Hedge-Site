@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
+import { WordReveal } from "@/components/ui/text-reveal";
 
 const methodSteps = [
   {
@@ -60,9 +61,11 @@ export default function ThreatSection() {
           <p className="font-inter text-[18px] font-medium uppercase leading-[1.25] tracking-[0.04em] text-[#FFFFFF]">
             The Hedge Method
           </p>
-          <h2 className="font-eb-garamond text-[72px] font-medium leading-[1.08] text-[#FFFFFF]">
-            Human ingenuity changes the approach.
-          </h2>
+          <WordReveal
+            as="h2"
+            className="font-eb-garamond text-[72px] font-medium leading-[1.08] text-[#FFFFFF]"
+            segments={[{ text: "Human ingenuity changes the approach." }]}
+          />
           <p className="font-inter  text-[28px] font-medium leading-[1.5] text-[#FFFFFF]">
             Better questions before better tools.
           </p>

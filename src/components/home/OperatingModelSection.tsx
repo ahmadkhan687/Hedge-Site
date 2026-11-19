@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { HOME_CONTENT_SHELL } from "@/components/home/homeLayout";
+import { FadeUp, WordReveal } from "@/components/ui/text-reveal";
 
 const descriptionClasses =
   "font-inter text-sm leading-[1.5] text-[#333] sm:text-base";
@@ -34,9 +35,11 @@ export default function OperatingModelSection() {
       <div className={HOME_CONTENT_SHELL}>
         <header className="max-w-[1180px] space-y-8 pb-8 sm:pb-10">
           <p className="font-inter text-[18px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">What we deliver</p>
-          <h2 className="font-eb-garamond text-[72px] font-normal leading-[1.05] text-[#111]">
-            Different problems. Different answers.
-          </h2>
+          <WordReveal
+            as="h2"
+            className="font-eb-garamond text-[72px] font-normal leading-[1.05] text-[#111]"
+            segments={[{ text: "Different problems. Different answers." }]}
+          />
           <p className="font-inter text-[26px] text-[#6B665F] font-medium leading-[125%] tracking-[0.04em]">
             Three ways to work with Hedge. Each begins with the problem and the
             outcomes that matter, not a preset product.
@@ -46,9 +49,26 @@ export default function OperatingModelSection() {
         <div className="border-t border-[#111]/15">
           <article className="mt-20 grid gap-7 py-7 sm:gap-9 sm:py-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:py-8">
             <div className="space-y-10">
-              <p className="font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">01 / AI Transformation Consultancy</p>
-              <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">Rethink.</h3>
-              <div className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden shadow-[0px_4px_4px_0px_#00000040]">
+              <FadeUp
+                as="p"
+                duration={0.65}
+                snapDuration={0.3}
+                className="font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]"
+              >
+                01 / AI Transformation Consultancy
+              </FadeUp>
+              <FadeUp as="div" delay={0.08} duration={0.65} snapDuration={0.3}>
+                <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">
+                  Rethink.
+                </h3>
+              </FadeUp>
+              <FadeUp
+                as="div"
+                delay={0.16}
+                duration={0.65}
+                snapDuration={0.3}
+                className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden shadow-[0px_4px_4px_0px_#00000040]"
+              >
                 <Image
                   src="/Home/rethink.jpg"
                   alt="A person considering possible routes across a drawn map"
@@ -65,7 +85,7 @@ export default function OperatingModelSection() {
                   }}
                   aria-hidden="true"
                 />
-              </div>
+              </FadeUp>
             </div>
 
             <div className="flex flex-col items-start gap-15 lg:pt-1">
@@ -103,9 +123,26 @@ export default function OperatingModelSection() {
             </div>
 
             <div className="mt-15 space-y-4 lg:pl-8">
-              <p className="font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">02 / AI Systems &amp; Automation</p>
-              <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">Build.</h3>
-              <div className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden shadow-[0px_4px_4px_0px_#00000040]">
+              <FadeUp
+                as="p"
+                duration={0.65}
+                snapDuration={0.3}
+                className="font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]"
+              >
+                02 / AI Systems &amp; Automation
+              </FadeUp>
+              <FadeUp as="div" delay={0.08} duration={0.65} snapDuration={0.3}>
+                <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">
+                  Build.
+                </h3>
+              </FadeUp>
+              <FadeUp
+                as="div"
+                delay={0.16}
+                duration={0.65}
+                snapDuration={0.3}
+                className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden shadow-[0px_4px_4px_0px_#00000040]"
+              >
                 <Image
                   src="/Home/build.jpg"
                   alt="Connected components illustrating an intelligent system"
@@ -122,15 +159,32 @@ export default function OperatingModelSection() {
                   }}
                   aria-hidden="true"
                 />
-              </div>
+              </FadeUp>
             </div>
           </article>
 
           <article className="mt-20 grid gap-25 border-t border-[#111]/15 py-7 sm:gap-9 sm:py-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:py-8">
             <div className="space-y-10">
-              <p className="mt-15 font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]">03 / Intelligence &amp; Insight Services</p>
-              <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">Run.</h3>
-              <div className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden">
+              <FadeUp
+                as="p"
+                duration={0.65}
+                snapDuration={0.3}
+                className="mt-15 font-inter text-[19px] font-medium uppercase tracking-[0.04em] text-[#6B665F]"
+              >
+                03 / Intelligence &amp; Insight Services
+              </FadeUp>
+              <FadeUp as="div" delay={0.08} duration={0.65} snapDuration={0.3}>
+                <h3 className="font-eb-garamond text-[100px] font-normal leading-[1.05] text-[#111]">
+                  Run.
+                </h3>
+              </FadeUp>
+              <FadeUp
+                as="div"
+                delay={0.16}
+                duration={0.65}
+                snapDuration={0.3}
+                className="relative aspect-[62/21] w-full max-w-[620px] overflow-hidden"
+              >
                 <Image
                   src="/Home/run.jpg"
                   alt="Research notes beside a laptop displaying data"
@@ -138,7 +192,7 @@ export default function OperatingModelSection() {
                   sizes="(max-width: 1024px) 100vw, 620px"
                   className="object-cover"
                 />
-              </div>
+              </FadeUp>
             </div>
 
             <div className="mt-15 flex flex-col items-start gap-15 lg:pt-1">
