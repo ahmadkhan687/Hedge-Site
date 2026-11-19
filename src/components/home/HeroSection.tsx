@@ -21,7 +21,7 @@ export default function HeroSection() {
             outcomes.
           </h1>
 
-          <p className="mt-7 max-w-[1320px] font-inter text-[20px] font-normal leading-[155%] tracking-[0.01em] text-[#272521] sm:mt-[30px] lg:text-[20px] xl:text-[20px] 2xl:text-[20px]">
+          <p className="mt-7 max-w-full font-inter text-[20px] font-normal leading-[155%] tracking-[0.01em] text-[#272521] sm:mt-[30px] lg:text-[20px] xl:text-[20px] 2xl:text-[20px]">
             We start with the problem, not the technology. We combine human
             ingenuity, data and AI to rethink how work is done, build
             intelligent systems and help organisations make better decisions,
