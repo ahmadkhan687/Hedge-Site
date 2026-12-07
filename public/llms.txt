@@ -1,0 +1,21 @@
+# The Hedge Collective
+
+> The Hedge Collective combines strategic insight and advanced technology to help organisations understand emerging risks and make informed decisions.
+
+The Hedge Collective works on strategic intelligence for the AI era, including artificial intelligence risks, synthetic media, geopolitical change, digital sovereignty and strategic foresight. Its public site describes its organisation, areas of focus, technology and published perspectives.
+
+## Main pages
+
+- [Home](https://thehedgecollective.co.uk/): Overview of The Hedge Collective and its strategic intelligence work.
+- [About](https://thehedgecollective.co.uk/about): The organisation's approach to strategic insight and technology for navigating digital risks.
+- [Domains](https://thehedgecollective.co.uk/domains): Focus areas including synthetic media and brand trust, coordinated online activity and emerging digital risks.
+- [Sovereignty](https://thehedgecollective.co.uk/sovereignty): Technology designed around organisational requirements and greater control over information, analysis and decisions.
+- [Varro](https://thehedgecollective.co.uk/varro): The Hedge Collective's intelligence platform, which connects chosen information sources, identifies patterns and surfaces developments for teams to review.
+- [Perspectives](https://thehedgecollective.co.uk/perspectives): Published articles on artificial intelligence, synthetic media, cyber signals, supply chains and geopolitical change.
+- [Request access](https://thehedgecollective.co.uk/request-access): Request access or start a conversation with The Hedge Collective.
+- [Privacy](https://thehedgecollective.co.uk/privacy): Privacy information for site visitors.
+
+## Discovery
+
+- [XML sitemap](https://thehedgecollective.co.uk/sitemap.xml): Public pages and published Perspectives articles.
+- [Robots instructions](https://thehedgecollective.co.uk/robots.txt): Crawler access rules and sitemap location.

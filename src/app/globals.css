@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f0ea;
+  --foreground: #000000;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-inter: var(--font-inter), sans-serif;
+  --font-barlow-condensed: var(--font-barlow-condensed), sans-serif;
+  --font-eb-garamond: var(--font-eb-garamond), serif;
+  --font-archivo-narrow: var(--font-archivo-narrow), sans-serif;
+  --font-schibsted-grotesk: var(--font-schibsted-grotesk), sans-serif;
+
+  /* Desktop typography scale (mobile sizes TBD) */
+  --text-hero: 120px;
+  --text-h1: 64px;
+  --text-h3: 28px;
+  --text-body-lg: 20px;
+  --text-body: 16px;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+}
+
+@media (max-width: 1023px) {
+  .mobile-static-reveal,
+  .mobile-static-reveal * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+html[data-cookie-consent="decided"] .cookie-consent-banner {
+  display: none;
+}
+
+/* Skip layout/paint for far off-screen sections (smoother fast scroll) */
+.scroll-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Globe signal tooltip — custom sticky scrollbar (always visible on mobile) */
+.globe-signal-scroll-wrap {
+  position: relative;
+  height: 6.25em;
+}
+
+.globe-signal-scroll {
+  height: 100%;
+  padding-right: 14px;
+  /* Hide native bar; custom track stays visible on iOS/Android */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.globe-signal-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.globe-signal-scroll-track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  border-radius: 4px;
+  background: #e8e4dc;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.globe-signal-scroll-thumb {
+  width: 100%;
+  min-height: 18px;
+  border-radius: 4px;
+  background: #8a857f;
+  will-change: transform, height;
+}
+
+.globe-signal-scroll a {
+  color: #8a7020;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+
+.globe-signal-scroll a:hover {
+  color: #c6a02c;
+}
