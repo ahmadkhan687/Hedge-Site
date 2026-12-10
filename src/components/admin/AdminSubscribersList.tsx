@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Subscriber, SubscriberStatus } from "@/lib/subscribers";
 import { createClient } from "@/lib/supabase/client";
 
@@ -11,14 +11,19 @@ type AdminSubscribersListProps = {
 
 type Tab = SubscriberStatus;
 
+const PAGE_SIZE = 10;
+
 export default function AdminSubscribersList({
   subscribers,
 }: AdminSubscribersListProps) {
   const router = useRouter();
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [bulkBusy, setBulkBusy] = useState(false);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<Tab>("confirmed");
+  const [page, setPage] = useState(1);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
   const confirmedCount = useMemo(
     () => subscribers.filter((s) => s.status === "confirmed").length,
@@ -38,6 +43,46 @@ export default function AdminSubscribersList({
     });
   }, [subscribers, query, tab]);
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const pageItems = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE;
+    return filtered.slice(start, start + PAGE_SIZE);
+  }, [filtered, safePage]);
+
+  const rangeStart = filtered.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1;
+  const rangeEnd = Math.min(safePage * PAGE_SIZE, filtered.length);
+
+  const pageIds = useMemo(() => pageItems.map((s) => s.id), [pageItems]);
+  const selectedOnPage = pageIds.filter((id) => selectedIds.includes(id));
+  const allPageSelected =
+    pageIds.length > 0 && selectedOnPage.length === pageIds.length;
+  const somePageSelected =
+    selectedOnPage.length > 0 && selectedOnPage.length < pageIds.length;
+
+  useEffect(() => {
+    setPage(1);
+    setSelectedIds([]);
+  }, [tab, query]);
+
+  useEffect(() => {
+    if (page !== safePage) setPage(safePage);
+  }, [page, safePage]);
+
+  function toggleOne(id: string) {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  }
+
+  function togglePage() {
+    if (allPageSelected) {
+      setSelectedIds((prev) => prev.filter((id) => !pageIds.includes(id)));
+      return;
+    }
+    setSelectedIds((prev) => [...new Set([...prev, ...pageIds])]);
+  }
+
   async function handleDelete(id: string, email: string) {
     if (!window.confirm(`Remove “${email}” from the briefing list?`)) return;
 
@@ -55,6 +100,33 @@ export default function AdminSubscribersList({
       return;
     }
 
+    setSelectedIds((prev) => prev.filter((x) => x !== id));
+    router.refresh();
+  }
+
+  async function handleBulkRemove() {
+    if (selectedIds.length === 0) return;
+    const label =
+      selectedIds.length === 1
+        ? "1 selected subscriber"
+        : `${selectedIds.length} selected subscribers`;
+    if (!window.confirm(`Remove ${label} from the briefing list?`)) return;
+
+    setBulkBusy(true);
+    setError("");
+    const supabase = createClient();
+    const { error: deleteError } = await supabase
+      .from("subscribers")
+      .delete()
+      .in("id", selectedIds);
+    setBulkBusy(false);
+
+    if (deleteError) {
+      setError(deleteError.message);
+      return;
+    }
+
+    setSelectedIds([]);
     router.refresh();
   }
 
@@ -62,6 +134,8 @@ export default function AdminSubscribersList({
     { id: "confirmed", label: "Confirmed", count: confirmedCount },
     { id: "pending", label: "Pending", count: pendingCount },
   ];
+
+  const actionsDisabled = bulkBusy || busyId !== null;
 
   return (
     <div className="flex flex-col gap-10">
@@ -132,34 +206,116 @@ export default function AdminSubscribersList({
               : "No confirmed subscribers yet. After someone confirms their email, they will appear here."}
         </p>
       ) : (
-        <div className="flex flex-col" role="tabpanel">
-          {filtered.map((subscriber, index) => (
-            <div key={subscriber.id}>
-              <div className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-[1fr_140px_auto] sm:items-center sm:gap-6">
-                <p className="font-inter text-base text-[#111]">
-                  {subscriber.email}
-                </p>
-                <p className="font-inter text-sm text-[#6B665F]">
-                  {new Date(subscriber.created_at).toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </p>
-                <button
-                  type="button"
-                  disabled={busyId === subscriber.id}
-                  onClick={() => handleDelete(subscriber.id, subscriber.email)}
-                  className="justify-self-start font-inter text-xs font-semibold uppercase tracking-[0.06em] text-[#B3261E] transition-opacity hover:opacity-70 disabled:opacity-40 sm:justify-self-end"
-                >
-                  {busyId === subscriber.id ? "Removing…" : "Remove"}
-                </button>
-              </div>
-              {index < filtered.length - 1 ? (
-                <div className="h-px w-full bg-[#111]/[0.08]" />
-              ) : null}
+        <div className="flex flex-col gap-8" role="tabpanel">
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#111]/10 bg-[#FBFAF7] px-4 py-3">
+            <label className="flex cursor-pointer items-center gap-3 font-inter text-sm text-[#111]">
+              <input
+                type="checkbox"
+                checked={allPageSelected}
+                ref={(el) => {
+                  if (el) el.indeterminate = somePageSelected;
+                }}
+                onChange={togglePage}
+                disabled={actionsDisabled}
+                className="size-4 accent-[#111]"
+              />
+              <span>
+                {allPageSelected ? "Deselect All" : "Select All"} (
+                {pageItems.length})
+              </span>
+            </label>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="font-inter text-sm text-[#6B665F]">
+                {selectedIds.length} selected
+              </p>
+              <button
+                type="button"
+                disabled={selectedIds.length === 0 || actionsDisabled}
+                onClick={handleBulkRemove}
+                className="h-10 bg-[#B3261E] px-4 font-inter text-xs font-semibold uppercase tracking-[0.06em] text-white transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {bulkBusy ? "Removing…" : "Remove selected"}
+              </button>
             </div>
-          ))}
+          </div>
+
+          <div className="flex flex-col">
+            {pageItems.map((subscriber, index) => {
+              const checked = selectedIds.includes(subscriber.id);
+              return (
+                <div key={subscriber.id}>
+                  <div className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-[auto_1fr_140px_auto] sm:items-center sm:gap-6">
+                    <label className="flex cursor-pointer items-center">
+                      <span className="sr-only">
+                        Select {subscriber.email}
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleOne(subscriber.id)}
+                        disabled={actionsDisabled}
+                        className="size-4 accent-[#111]"
+                      />
+                    </label>
+                    <p className="font-inter text-base text-[#111]">
+                      {subscriber.email}
+                    </p>
+                    <p className="font-inter text-sm text-[#6B665F]">
+                      {new Date(subscriber.created_at).toLocaleDateString(
+                        "en-US",
+                        {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        },
+                      )}
+                    </p>
+                    <button
+                      type="button"
+                      disabled={actionsDisabled}
+                      onClick={() =>
+                        handleDelete(subscriber.id, subscriber.email)
+                      }
+                      className="justify-self-start font-inter text-xs font-semibold uppercase tracking-[0.06em] text-[#B3261E] transition-opacity hover:opacity-70 disabled:opacity-40 sm:justify-self-end"
+                    >
+                      {busyId === subscriber.id ? "Removing…" : "Remove"}
+                    </button>
+                  </div>
+                  {index < pageItems.length - 1 ? (
+                    <div className="h-px w-full bg-[#111]/[0.08]" />
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#111]/10 pt-6">
+            <p className="font-inter text-sm text-[#6B665F]">
+              Showing {rangeStart}–{rangeEnd} of {filtered.length}
+            </p>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                disabled={safePage <= 1 || actionsDisabled}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="h-10 px-4 font-inter text-xs font-semibold uppercase tracking-[0.06em] text-[#111] transition-opacity hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                Previous
+              </button>
+              <p className="min-w-[5rem] text-center font-inter text-sm text-[#111]">
+                {safePage} / {totalPages}
+              </p>
+              <button
+                type="button"
+                disabled={safePage >= totalPages || actionsDisabled}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="h-10 px-4 font-inter text-xs font-semibold uppercase tracking-[0.06em] text-[#111] transition-opacity hover:opacity-70 disabled:cursor-not-allowed disabled:opacity-30"
+              >
+                Next
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
