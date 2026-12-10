@@ -142,41 +142,83 @@ export async function notifySubscribersOfArticle(
   const articleUrl = `${siteUrl}/perspectives/${article.slug}`;
   const excerpt = article.subtitle?.trim() || "A new briefing is available.";
 
+  // Resend default is ~10 requests/sec; stay well under and retry 429s.
+  const SEND_GAP_MS = 200;
+  const RATE_LIMIT_RETRIES = 3;
+  const RATE_LIMIT_BACKOFF_MS = 1000;
+
   let sent = 0;
   const failures: string[] = [];
+  let rateLimitedLeft = 0;
 
   for (const subscriber of subscribers) {
-    try {
-      const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(
-        createUnsubscribeToken(subscriber.email),
-      )}`;
+    const unsubscribeUrl = `${siteUrl}/api/unsubscribe?token=${encodeURIComponent(
+      createUnsubscribeToken(subscriber.email),
+    )}`;
 
-      const { error } = await resend.emails.send({
-        from,
-        to: subscriber.email,
-        subject: `New briefing: ${article.title}`,
-        html: buildBriefingEmailHtml({
-          siteUrl,
-          articleUrl,
-          unsubscribeUrl,
-          title: article.title,
-          excerpt,
-        }),
-      });
+    const html = buildBriefingEmailHtml({
+      siteUrl,
+      articleUrl,
+      unsubscribeUrl,
+      title: article.title,
+      excerpt,
+    });
 
-      if (error) {
-        failures.push(`${subscriber.email}: ${error.message}`);
-      } else {
-        sent += 1;
+    let delivered = false;
+    let lastError: string | null = null;
+    let hitRateLimit = false;
+
+    for (let attempt = 0; attempt < RATE_LIMIT_RETRIES; attempt++) {
+      try {
+        const { error } = await resend.emails.send({
+          from,
+          to: subscriber.email,
+          subject: `New briefing: ${article.title}`,
+          html,
+        });
+
+        if (!error) {
+          delivered = true;
+          break;
+        }
+
+        lastError = error.message;
+        if (isRateLimitError(error.message) && attempt < RATE_LIMIT_RETRIES - 1) {
+          hitRateLimit = true;
+          await sleep(RATE_LIMIT_BACKOFF_MS);
+          continue;
+        }
+
+        hitRateLimit = isRateLimitError(error.message);
+        break;
+      } catch (err) {
+        lastError =
+          err instanceof Error ? err.message : "send failed";
+        if (isRateLimitError(lastError) && attempt < RATE_LIMIT_RETRIES - 1) {
+          hitRateLimit = true;
+          await sleep(RATE_LIMIT_BACKOFF_MS);
+          continue;
+        }
+        hitRateLimit = isRateLimitError(lastError);
+        break;
       }
-    } catch (err) {
-      failures.push(
-        `${subscriber.email}: ${err instanceof Error ? err.message : "send failed"}`,
-      );
     }
+
+    if (delivered) {
+      sent += 1;
+    } else {
+      failures.push(
+        `${subscriber.email}: ${lastError ?? "send failed"}`,
+      );
+      if (hitRateLimit) rateLimitedLeft += 1;
+    }
+
+    await sleep(SEND_GAP_MS);
   }
 
-  if (sent > 0 || failures.length === 0) {
+  // Don't lock the article if rate limits still blocked some recipients —
+  // publish/notify can be tried again for the remainder.
+  if (rateLimitedLeft === 0 && (sent > 0 || failures.length === 0)) {
     await supabase
       .from("articles")
       .update({ subscribers_notified_at: new Date().toISOString() })
@@ -199,6 +241,20 @@ export async function notifySubscribersOfArticle(
         ? `Sent ${sent}, but ${failures.length} failed.`
         : null,
   };
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRateLimitError(message: string): boolean {
+  const msg = message.toLowerCase();
+  return (
+    msg.includes("429") ||
+    msg.includes("rate_limit") ||
+    msg.includes("rate limit") ||
+    msg.includes("too many requests")
+  );
 }
 
 function escapeHtml(value: string): string {
