@@ -13,6 +13,66 @@ type Tab = SubscriberStatus;
 
 const PAGE_SIZE = 10;
 
+function startOfDay(dateStr: string): number | null {
+  if (!dateStr) return null;
+  const d = new Date(`${dateStr}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? null : d.getTime();
+}
+
+function endOfDay(dateStr: string): number | null {
+  if (!dateStr) return null;
+  const d = new Date(`${dateStr}T23:59:59.999`);
+  return Number.isNaN(d.getTime()) ? null : d.getTime();
+}
+
+function formatExportDate(value: string | null): string {
+  if (!value) return "";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toISOString();
+}
+
+function escapeCsvCell(value: string): string {
+  if (/[",\n\r]/.test(value)) {
+    return `"${value.replaceAll('"', '""')}"`;
+  }
+  return value;
+}
+
+function downloadSubscribersCsv(
+  rows: Subscriber[],
+  tab: Tab,
+  dateFrom: string,
+  dateTo: string,
+) {
+  const header = ["Email", "Status", "Created at", "Confirmed at"];
+  const lines = [
+    header.join(","),
+    ...rows.map((s) =>
+      [
+        escapeCsvCell(s.email),
+        escapeCsvCell(s.status),
+        escapeCsvCell(formatExportDate(s.created_at)),
+        escapeCsvCell(formatExportDate(s.confirmed_at)),
+      ].join(","),
+    ),
+  ];
+  // BOM so Excel opens UTF-8 correctly
+  const csv = `\uFEFF${lines.join("\r\n")}`;
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const stamp = new Date().toISOString().slice(0, 10);
+  const range =
+    dateFrom || dateTo
+      ? `_${dateFrom || "start"}_to_${dateTo || "end"}`
+      : "";
+  a.href = url;
+  a.download = `subscribers-${tab}${range}_${stamp}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 export default function AdminSubscribersList({
   subscribers,
 }: AdminSubscribersListProps) {
@@ -21,27 +81,46 @@ export default function AdminSubscribersList({
   const [bulkBusy, setBulkBusy] = useState(false);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const [tab, setTab] = useState<Tab>("confirmed");
   const [page, setPage] = useState(1);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
+  const fromMs = startOfDay(dateFrom);
+  const toMs = endOfDay(dateTo);
+
+  const inDateRange = (createdAt: string) => {
+    const t = new Date(createdAt).getTime();
+    if (Number.isNaN(t)) return false;
+    if (fromMs !== null && t < fromMs) return false;
+    if (toMs !== null && t > toMs) return false;
+    return true;
+  };
+
+  const dateScoped = useMemo(() => {
+    if (fromMs === null && toMs === null) return subscribers;
+    return subscribers.filter((s) => inDateRange(s.created_at));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fromMs/toMs capture range
+  }, [subscribers, fromMs, toMs]);
+
   const confirmedCount = useMemo(
-    () => subscribers.filter((s) => s.status === "confirmed").length,
-    [subscribers],
+    () => dateScoped.filter((s) => s.status === "confirmed").length,
+    [dateScoped],
   );
   const pendingCount = useMemo(
-    () => subscribers.filter((s) => s.status === "pending").length,
-    [subscribers],
+    () => dateScoped.filter((s) => s.status === "pending").length,
+    [dateScoped],
   );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return subscribers.filter((s) => {
+    return dateScoped.filter((s) => {
       if (s.status !== tab) return false;
       if (!q) return true;
       return s.email.toLowerCase().includes(q);
     });
-  }, [subscribers, query, tab]);
+  }, [dateScoped, query, tab]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(Math.max(1, page), totalPages);
@@ -63,7 +142,7 @@ export default function AdminSubscribersList({
   useEffect(() => {
     setPage(1);
     setSelectedIds([]);
-  }, [tab, query]);
+  }, [tab, query, dateFrom, dateTo]);
 
   useEffect(() => {
     if (page !== safePage) setPage(safePage);
@@ -130,12 +209,27 @@ export default function AdminSubscribersList({
     router.refresh();
   }
 
+  function handleDownload() {
+    if (filtered.length === 0) {
+      setError("Nothing to download for the current filters.");
+      return;
+    }
+    setError("");
+    downloadSubscribersCsv(filtered, tab, dateFrom, dateTo);
+  }
+
+  function clearDates() {
+    setDateFrom("");
+    setDateTo("");
+  }
+
   const tabs: { id: Tab; label: string; count: number }[] = [
     { id: "confirmed", label: "Confirmed", count: confirmedCount },
     { id: "pending", label: "Pending", count: pendingCount },
   ];
 
   const actionsDisabled = bulkBusy || busyId !== null;
+  const hasDateFilter = Boolean(dateFrom || dateTo);
 
   return (
     <div className="flex flex-col gap-10">
@@ -152,16 +246,62 @@ export default function AdminSubscribersList({
           </p>
         </div>
 
-        <label className="w-full sm:w-auto sm:min-w-[240px]">
-          <span className="sr-only">Search subscribers</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search emails…"
-            className="h-11 w-full border-0 border-b border-[#111]/20 bg-transparent font-inter text-base text-[#111] outline-none placeholder:text-[#111]/35 focus:border-[#111]/50"
-          />
-        </label>
+        <div className="flex w-full flex-col gap-4 sm:w-auto sm:items-end">
+          <label className="w-full sm:min-w-[240px]">
+            <span className="sr-only">Search subscribers</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search emails…"
+              className="h-11 w-full border-0 border-b border-[#111]/20 bg-transparent font-inter text-base text-[#111] outline-none placeholder:text-[#111]/35 focus:border-[#111]/50"
+            />
+          </label>
+
+          <div className="flex w-full flex-wrap items-end gap-3 sm:justify-end">
+            <label className="flex flex-col gap-1">
+              <span className="font-inter text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B665F]">
+                From
+              </span>
+              <input
+                type="date"
+                value={dateFrom}
+                max={dateTo || undefined}
+                onChange={(e) => setDateFrom(e.target.value)}
+                className="h-10 border border-[#111]/15 bg-transparent px-3 font-inter text-sm text-[#111] outline-none focus:border-[#111]/40"
+              />
+            </label>
+            <label className="flex flex-col gap-1">
+              <span className="font-inter text-[11px] font-semibold uppercase tracking-[0.06em] text-[#6B665F]">
+                To
+              </span>
+              <input
+                type="date"
+                value={dateTo}
+                min={dateFrom || undefined}
+                onChange={(e) => setDateTo(e.target.value)}
+                className="h-10 border border-[#111]/15 bg-transparent px-3 font-inter text-sm text-[#111] outline-none focus:border-[#111]/40"
+              />
+            </label>
+            {hasDateFilter ? (
+              <button
+                type="button"
+                onClick={clearDates}
+                className="h-10 px-3 font-inter text-xs font-semibold uppercase tracking-[0.06em] text-[#6B665F] transition-opacity hover:opacity-70"
+              >
+                Clear dates
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={handleDownload}
+              disabled={filtered.length === 0 || actionsDisabled}
+              className="h-10 bg-[#111] px-4 font-inter text-xs font-semibold uppercase tracking-[0.06em] text-white transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Download Excel
+            </button>
+          </div>
+        </div>
       </div>
 
       <div
@@ -199,8 +339,8 @@ export default function AdminSubscribersList({
 
       {filtered.length === 0 ? (
         <p className="font-inter text-base text-[#6B665F]">
-          {query.trim()
-            ? "No subscribers match your search."
+          {query.trim() || hasDateFilter
+            ? "No subscribers match your filters."
             : tab === "pending"
               ? "No pending confirmations. People who subscribed but have not clicked the email link will appear here."
               : "No confirmed subscribers yet. After someone confirms their email, they will appear here."}
