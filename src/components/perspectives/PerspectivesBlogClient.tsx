@@ -352,6 +352,7 @@ export default function PerspectivesBlogClient({
       const data = (await res.json()) as {
         ok?: boolean;
         already?: boolean;
+        pending?: boolean;
         message?: string;
         error?: string;
       };
@@ -364,9 +365,10 @@ export default function PerspectivesBlogClient({
 
       setSubscribeStatus("success");
       setSubscribeMessage(
-        data.already
-          ? "You are already on the briefing list."
-          : "You are subscribed to briefings.",
+        data.message ||
+          (data.already
+            ? "You are already on the briefing list."
+            : "Check your email to confirm your subscription."),
       );
       setEmail("");
       if (!data.already) {

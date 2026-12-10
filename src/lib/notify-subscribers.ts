@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { createClient } from "@/lib/supabase/server";
-import { getAllSubscribers } from "@/lib/subscribers-api";
+import { getConfirmedSubscribers } from "@/lib/subscribers-api";
 import { createUnsubscribeToken } from "@/lib/unsubscribe-token";
 
 export type NotifyArticlePayload = {
@@ -123,7 +123,7 @@ export async function notifySubscribersOfArticle(
     };
   }
 
-  const subscribers = await getAllSubscribers();
+  const subscribers = await getConfirmedSubscribers();
   if (subscribers.length === 0) {
     await supabase
       .from("articles")

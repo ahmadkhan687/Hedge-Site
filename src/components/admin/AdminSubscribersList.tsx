@@ -2,12 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import type { Subscriber } from "@/lib/subscribers";
+import type { Subscriber, SubscriberStatus } from "@/lib/subscribers";
 import { createClient } from "@/lib/supabase/client";
 
 type AdminSubscribersListProps = {
   subscribers: Subscriber[];
 };
+
+type Tab = SubscriberStatus;
 
 export default function AdminSubscribersList({
   subscribers,
@@ -16,12 +18,25 @@ export default function AdminSubscribersList({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
+  const [tab, setTab] = useState<Tab>("confirmed");
+
+  const confirmedCount = useMemo(
+    () => subscribers.filter((s) => s.status === "confirmed").length,
+    [subscribers],
+  );
+  const pendingCount = useMemo(
+    () => subscribers.filter((s) => s.status === "pending").length,
+    [subscribers],
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return subscribers;
-    return subscribers.filter((s) => s.email.toLowerCase().includes(q));
-  }, [subscribers, query]);
+    return subscribers.filter((s) => {
+      if (s.status !== tab) return false;
+      if (!q) return true;
+      return s.email.toLowerCase().includes(q);
+    });
+  }, [subscribers, query, tab]);
 
   async function handleDelete(id: string, email: string) {
     if (!window.confirm(`Remove “${email}” from the briefing list?`)) return;
@@ -43,6 +58,11 @@ export default function AdminSubscribersList({
     router.refresh();
   }
 
+  const tabs: { id: Tab; label: string; count: number }[] = [
+    { id: "confirmed", label: "Confirmed", count: confirmedCount },
+    { id: "pending", label: "Pending", count: pendingCount },
+  ];
+
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -54,9 +74,7 @@ export default function AdminSubscribersList({
             Subscribers
           </h1>
           <p className="font-inter text-sm text-[#6B665F]">
-            {subscribers.length}{" "}
-            {subscribers.length === 1 ? "person" : "people"} on the list.
-            They get an email when you publish a new article.
+            Only confirmed subscribers get email when you publish.
           </p>
         </div>
 
@@ -72,6 +90,33 @@ export default function AdminSubscribersList({
         </label>
       </div>
 
+      <div
+        role="tablist"
+        aria-label="Subscriber status"
+        className="flex flex-wrap gap-2 border-b border-[#111]/10 pb-0"
+      >
+        {tabs.map((item) => {
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(item.id)}
+              className={`-mb-px border-b-2 px-4 py-3 font-inter text-xs font-semibold uppercase tracking-[0.08em] transition-colors ${
+                active
+                  ? "border-[#111] text-[#111]"
+                  : "border-transparent text-[#6B665F] hover:text-[#111]"
+              }`}
+            >
+              {item.label}
+              <span className="ml-2 text-[#6B665F]">({item.count})</span>
+            </button>
+          );
+        })}
+      </div>
+
       {error ? (
         <p role="alert" className="font-inter text-sm text-[#B3261E]">
           {error}
@@ -82,13 +127,15 @@ export default function AdminSubscribersList({
         <p className="font-inter text-base text-[#6B665F]">
           {query.trim()
             ? "No subscribers match your search."
-            : "No subscribers yet. People who use Subscribe to Briefings on Perspectives will appear here."}
+            : tab === "pending"
+              ? "No pending confirmations. People who subscribed but have not clicked the email link will appear here."
+              : "No confirmed subscribers yet. After someone confirms their email, they will appear here."}
         </p>
       ) : (
-        <div className="flex flex-col">
+        <div className="flex flex-col" role="tabpanel">
           {filtered.map((subscriber, index) => (
             <div key={subscriber.id}>
-              <div className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-[1fr_160px_auto] sm:items-center sm:gap-6">
+              <div className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-[1fr_140px_auto] sm:items-center sm:gap-6">
                 <p className="font-inter text-base text-[#111]">
                   {subscriber.email}
                 </p>
