@@ -15,7 +15,7 @@ The Hedge Collective works on strategic intelligence for the AI era, including a
 - [Request access](https://thehedgecollective.co.uk/request-access): Request access or start a conversation with The Hedge Collective.
 - [Privacy](https://thehedgecollective.co.uk/privacy): Privacy information for site visitors.
 
-## Discovery
+## Discovery 
 
 - [XML sitemap](https://thehedgecollective.co.uk/sitemap.xml): Public pages and published Perspectives articles.
 - [Robots instructions](https://thehedgecollective.co.uk/robots.txt): Crawler access rules and sitemap location.
