@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import MobileOptimizedImage from "@/components/ui/MobileOptimizedImage";
+import SubscribeFeedbackModal from "@/components/perspectives/SubscribeFeedbackModal";
 import {
   ARTICLE_CATEGORIES,
   coverImageAlt,
@@ -338,6 +339,11 @@ export default function PerspectivesBlogClient({
     ...categoriesWithArticles.map((c) => ({ label: c, value: c })),
   ];
 
+  function closeSubscribeFeedback() {
+    setSubscribeStatus("idle");
+    setSubscribeMessage("");
+  }
+
   async function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
     setSubscribeStatus("loading");
@@ -379,6 +385,10 @@ export default function PerspectivesBlogClient({
       setSubscribeMessage("Unable to subscribe right now.");
     }
   }
+
+  const showSubscribeModal =
+    (subscribeStatus === "success" || subscribeStatus === "error") &&
+    Boolean(subscribeMessage);
 
   return (
     <div className="relative flex size-full flex-col items-start bg-[#F4F0EA]">
@@ -757,25 +767,20 @@ export default function PerspectivesBlogClient({
                   </button>
                 </form>
 
-                {subscribeMessage ? (
-                  <p
-                    role="status"
-                    className={`font-inter text-[11px] sm:text-xs ${
-                      subscribeStatus === "error"
-                        ? "text-[#ff8f8f]"
-                        : "text-[#d7a92c]"
-                    }`}
-                  >
-                    {subscribeMessage}
-                  </p>
-                ) : (
-                  <p className="font-inter text-[10px] text-[#f3f1ea] opacity-40 sm:text-[11px]">
-                    SUBMISSION SECURED // AES-256 ENCRYPTED PATHWAY
-                  </p>
-                )}
+                <p className="font-inter text-[10px] text-[#f3f1ea] opacity-40 sm:text-[11px]">
+                  SUBMISSION SECURED // AES-256 ENCRYPTED PATHWAY
+                </p>
               </div>
             </div>
           </section>
+
+          {showSubscribeModal ? (
+            <SubscribeFeedbackModal
+              variant={subscribeStatus === "error" ? "error" : "success"}
+              message={subscribeMessage}
+              onClose={closeSubscribeFeedback}
+            />
+          ) : null}
         </>
       )}
     </div>

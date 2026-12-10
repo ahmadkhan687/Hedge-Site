@@ -139,10 +139,15 @@ export default function AdminSubscribersList({
   const somePageSelected =
     selectedOnPage.length > 0 && selectedOnPage.length < pageIds.length;
 
+  // Reset page on filter changes. Keep selection across search/date so
+  // previously checked users are not cleared when refining the list.
   useEffect(() => {
     setPage(1);
-    setSelectedIds([]);
   }, [tab, query, dateFrom, dateTo]);
+
+  useEffect(() => {
+    setSelectedIds([]);
+  }, [tab]);
 
   useEffect(() => {
     if (page !== safePage) setPage(safePage);
